@@ -2,6 +2,9 @@ import Link from 'next/link';
 import { languageAlternates, localeTag } from '../../../i18n-config';
 import { getPage, groups, indexes, labels, standalone, tr } from '../../../data/interior.mjs';
 import styles from '../styles/interior.module.css';
+import SetuGuruFeature from './SetuGuruFeature';
+
+const finaveliOpen={en:'Open Finaveli',hi:'Finaveli खोलें',ka:'გახსენით Finaveli',ru:'Открыть Finaveli'};
 
 const siteOrigin = 'https://www.setugroups.com';
 
@@ -89,7 +92,7 @@ function Hero({ locale, path, entry, actions, finaveli }) {
         <div className={`${styles.heroBody} ${entry.image ? styles.heroWithImage : ''}`}>
           <div>
             {finaveli && (
-              <span className={styles.finaveliMark}><img src="/ecosystem/finaveli-mark.webp" width="1290" height="220" alt="Finaveli" /></span>
+              <span className={styles.finaveliMark}><img src="/ecosystem/finaveli-icon-3d.webp" width="42" height="42" alt="" /><img src="/ecosystem/finaveli-wordmark.webp" className={styles.finaveliWordmark} width="132" height="27" alt="Finaveli" /></span>
             )}
             <p className={styles.eyebrow}>{tr(locale, entry.eyebrow ?? entry.title)}</p>
             <h1 className={styles.h1}>{tr(locale, entry.heading)}</h1>
@@ -174,8 +177,9 @@ export function DetailPage({ locale, group, slug, entry }) {
     <>
       <Hero locale={locale} path={path} entry={entry} finaveli={isFinaveli} actions={
         <>
-          <ContactLink locale={locale} walkthrough={isProduct} pilot={isFinaveli} />
-          {entry.external && <a className={styles.quiet} href={entry.external}>{tr(locale, labels.productSites)} <Arrow /></a>}
+          {isFinaveli && <a className={styles.cta} href={new URL(['ka','ru'].includes(locale)?locale:'',entry.external).href}>{finaveliOpen[locale]||finaveliOpen.en} <Arrow /></a>}
+          {isFinaveli ? <Link className={styles.quiet} href={`/${locale}/contact`}>{tr(locale,labels.pilot)} <Arrow /></Link> : <ContactLink locale={locale} walkthrough={isProduct} />}
+          {!isFinaveli && entry.external && <a className={styles.quiet} href={entry.external}>{tr(locale, labels.productSites)} <Arrow /></a>}
         </>
       } />
       {type && <JsonLd value={{
@@ -205,6 +209,7 @@ export function DetailPage({ locale, group, slug, entry }) {
           )}
         </div>
       </div>
+      {isProduct && slug === 'setu-flow' && <SetuGuruFeature locale={locale} />}
       <RelatedLinks locale={locale} paths={entry.related} />
     </>
   );

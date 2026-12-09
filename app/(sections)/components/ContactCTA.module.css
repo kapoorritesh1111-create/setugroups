@@ -14,3 +14,5 @@
 
 .heading:lang(ka),.mail h2:lang(ka){font-family:SetuGeorgian,Manrope,Inter,system-ui,sans-serif;letter-spacing:-.025em}
 .heading:lang(ka),.heading:lang(ru){max-width:17ch;line-height:1.14;text-wrap:balance}
+
+.copyBox{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:8px}.copyButton{font:inherit;font-weight:670;cursor:pointer;min-height:44px;padding:8px 14px;color:var(--fg);background:var(--porcelain);border:1px solid var(--border);border-radius:6px}.copyButton:hover{border-color:var(--link-ink)}.copyStatus{font-size:.875rem;color:var(--muted)}

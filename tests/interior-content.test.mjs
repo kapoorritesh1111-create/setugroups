@@ -26,14 +26,15 @@ test('historical case study URLs remain and explicitly mark the workflows as ill
   }
 });
 
-test('Finaveli calls out the pilot, offline backup, languages and isolated client export', () => {
+test('Finaveli calls out web access, offline backup, languages and isolated client export', () => {
   const finaveli = getPage('/products/finaveli');
   const features = finaveli.features.map((item) => item[0]).join(' ');
-  assert.match(finaveli.description[0], /currently in pilot/);
+  assert.match(finaveli.description[0], /phone or computer/);
+  for(const locale of ['en','hi','ka','ru']) assert.doesNotMatch(tr(locale,finaveli.description), /\bPersonal\b|व्यक्तिगत|პერსონალური|Персональная/u);
   assert.match(features, /English, Georgian, Russian or Ukrainian/);
   assert.match(features, /without including other businesses/);
   assert.match(features, /no automatic cross-device sync/);
-  assert.equal(finaveli.external, undefined);
+  assert.equal(finaveli.external, 'https://finaveli.com/');
 });
 
 test('every translated editorial string has valid Georgian and Russian copy', () => {

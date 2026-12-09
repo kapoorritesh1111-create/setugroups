@@ -14,6 +14,7 @@ export const metadata = {
     description: 'Software, enterprise consulting and practical AI for the way business works.',
     images: [{ url: '/story/open-graph.jpg', width: 1200, height: 630, alt: 'SETU Groups: Connecting business. Engineering progress.' }]
   },
+  icons: { icon: '/story/setu-favicon.ico' },
   robots: {
     index: true,
     follow: true

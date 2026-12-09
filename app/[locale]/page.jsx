@@ -137,7 +137,7 @@ export default async function HomePage({params}){
      {products.map(([name,slug,asset],i)=><article className={s.productCard} data-product={asset} key={slug}>
       <div className={s.productCopy}>
        <span className={s.productKicker}>{t.titles[i]}</span>
-       <h3 className={s.productName}><img src={`/ecosystem/${asset}-mark.${asset==='flow'?'svg':'webp'}`} alt="" width="38" height="38" loading="lazy"/>{name}</h3><p>{t.descriptions[i]}</p>
+       <h3 className={s.productName}><img src={asset==='finaveli'?'/ecosystem/finaveli-icon-3d.webp':`/ecosystem/${asset}-mark.${asset==='flow'?'svg':'webp'}`} alt="" width="38" height="38" loading="lazy"/>{name}</h3><p>{t.descriptions[i]}</p>
        <Link href={path('/products/'+slug)} className={s.textLink}>{t.discover} {name} <Arrow/></Link>
       </div>
       <div className={s.productArt}><Picture asset={`/ecosystem/${asset}.webp`} alt={(productAlt[locale]||productAlt.en)(name)} /></div>
@@ -167,7 +167,7 @@ export default async function HomePage({params}){
    <div className={`${s.wrap} ${s.editorial}`}>
     <div>
      <Caption index={4}>{t.sections[3]}</Caption><Heading second={t.innovation[1]}>{t.innovation[0]}</Heading>
-     <p className={s.intro}>{t.innovation[2]}</p><ul className={s.chips}>{t.chips.map(label=><li key={label}>{label}</li>)}</ul>
+     <p className={s.intro}>{t.innovation[2]}</p><ul className={s.chips}>{t.chips.map((label,i)=><li key={label}>{i===0?<Link className={s.guruChip} href={path('/products/setu-flow#setu-guru')}>{label}</Link>:label}</li>)}</ul>
      <Link href={path('/innovation')} className={s.textLink}>{t.innovation[3]} <Arrow/></Link>
     </div>
     <div className={s.network} aria-hidden="true"><Picture asset="/story/network.svg" alt=""/></div>

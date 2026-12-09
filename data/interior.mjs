@@ -81,7 +81,8 @@ export const products = {
     title: ['Finaveli', 'Finaveli'],
     eyebrow: ['Financial Workflows · Pilot', 'वित्तीय कार्यप्रवाह · पायलट'],
     heading: ['Invoicing that speaks your language.', 'आपकी भाषा में इनवॉइस।'],
-    description: ['Finaveli is an offline-first invoicing workspace for businesses and accounting firms. The Personal and Accounting Partner editions are currently in pilot.', 'Finaveli व्यवसायों और लेखा फर्मों के लिए ऑफ़लाइन इनवॉइस कार्यस्थल है। व्यक्तिगत और लेखा भागीदार संस्करण अभी पायलट में हैं।'],
+    description: ['Finaveli is an offline-first invoicing workspace for businesses and accounting firms. Open the web app on a phone or computer.', 'Finaveli व्यवसायों और लेखा फ़र्मों के लिए ऑफ़लाइन इनवॉइस कार्यस्थल है। फ़ोन या कंप्यूटर पर वेब ऐप खोलें।'],
+    external: 'https://finaveli.com/',
     image: '/ecosystem/finaveli.webp',
     width: 1320,
     height: 775,
@@ -90,7 +91,7 @@ export const products = {
       ['Work in English, Georgian, Russian or Ukrainian. Invoice labels follow the selected language; an invoice can also be bilingual.', 'अंग्रेज़ी, जॉर्जियाई, रूसी या यूक्रेनी में काम करें। इनवॉइस के लेबल चुनी हुई भाषा में आते हैं; इनवॉइस द्विभाषी भी हो सकता है।'],
       ['Set up business details, payment instructions and optional branding; print invoices or save them as PDFs.', 'व्यवसाय का विवरण, भुगतान निर्देश और वैकल्पिक ब्रांडिंग सेट करें; इनवॉइस प्रिंट करें या PDF में सहेजें।'],
       ['Accounting firms can export a personalized offline workspace for one business without including other businesses or the firm’s invoice history.', 'लेखा फर्म किसी एक व्यवसाय के लिए अलग ऑफ़लाइन कार्यस्थल निर्यात कर सकती हैं। इसमें दूसरे व्यवसायों की जानकारी या फर्म का इनवॉइस इतिहास शामिल नहीं होता।'],
-      ['Records stay in the browser profile used for that file. Download a backup to move or restore data; there is no automatic cross-device sync.', 'रिकॉर्ड उस फ़ाइल के लिए इस्तेमाल किए गए ब्राउज़र प्रोफ़ाइल में रहते हैं। डेटा स्थानांतरित या बहाल करने के लिए बैकअप डाउनलोड करें; डिवाइसों के बीच अपने आप सिंक नहीं होता।'],
+      ['Records stay in the browser or installed app where you create them. Use a backup to move or restore data; there is no automatic cross-device sync.', 'रिकॉर्ड उसी ब्राउज़र या इंस्टॉल किए गए ऐप में रहते हैं जहाँ उन्हें बनाया गया है। डेटा ले जाने या वापस लाने के लिए बैकअप का इस्तेमाल करें; डिवाइस अपने आप सिंक नहीं होते।'],
     ],
     outcomes: [
       ['Create and manage invoices without a continuous internet connection.', 'लगातार इंटरनेट के बिना इनवॉइस बनाएँ और संभालें।'],

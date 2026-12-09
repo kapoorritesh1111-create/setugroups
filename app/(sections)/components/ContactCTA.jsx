@@ -1,4 +1,5 @@
 import s from './ContactCTA.module.css';
+import CopyEmail from './CopyEmail';
 
 const email='hello@setugroups.com';
 const copy = {
@@ -21,6 +22,7 @@ export default function ContactCTA({locale='en'}) {
     <h2 id="direct-email">{mailHeading}</h2>
     <p>{mailHelp}</p>
     <a href={`mailto:${email}`}>{email}<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></a>
+    <CopyEmail locale={locale} email={email} />
    </aside>
   </div>
  </section>;

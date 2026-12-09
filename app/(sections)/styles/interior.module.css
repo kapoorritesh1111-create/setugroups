@@ -71,7 +71,8 @@
   margin-bottom: 20px;
   padding: 7px 10px;
 }
-.finaveliMark img { display: block; width: 160px; height: auto; max-width: 100%; }
+.finaveliMark { align-items:center; gap:8px; font:750 1.2rem Manrope,Inter,system-ui,sans-serif; color:#173e30; }
+.finaveliMark img { display:block; width:42px; height:42px; }
 .endorsement { margin: 18px 0 0; color: #c6cfda; font-size: .85rem; text-decoration: underline; text-underline-offset: 3px; display: inline-block; }
 .band { padding: clamp(50px, 7vw, 94px) 0; background: var(--bg, #fff); color: var(--fg, #101c30); }
 .band + .band { border-top: 1px solid var(--border, #d4dce5); }
@@ -113,3 +114,7 @@
 :global([data-theme='dark']) .band a:focus-visible { outline-color: #ffa846; }
 .cardLink:focus-visible { outline-offset: -4px !important; }
 :lang(hi) .h1, :lang(hi) .h2, :lang(hi) .card h3, :lang(hi) .eyebrow { letter-spacing: normal; line-height: 1.22; }
+
+.guruFeature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(1.6rem,6vw,5rem);padding:clamp(1.25rem,4vw,3rem);background:var(--surface);border:1px solid var(--border);border-radius:16px}.guruIntro{display:flex;align-items:flex-start;gap:1.15rem}.guruIntro img{flex:0 0 auto;width:clamp(62px,8vw,108px);height:auto}.guruIntro .eyebrow{margin-top:0}.guruProof{margin:0;min-width:0}.guruProof img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--border)}.guruProof figcaption{margin-top:.65rem;color:var(--muted);font-size:.86rem;line-height:1.4}@media(max-width:790px){.guruFeature{grid-template-columns:1fr}.guruIntro{gap:.75rem}}@media(max-width:380px){.guruIntro{display:grid}}
+
+.finaveliMark img.finaveliWordmark{width:132px;height:auto}

@@ -73,3 +73,5 @@
  .stats:lang(ka) div:last-child dt,.stats:lang(ru) div:last-child dt{font-size:clamp(1rem,4.45vw,1.3rem)}
  .stats:lang(ka) dd,.stats:lang(ru) dd{overflow-wrap:anywhere;padding-inline-end:3px}
 }
+
+.guruChip{text-decoration:underline;text-underline-offset:3px}.guruChip:hover{text-decoration-thickness:2px}

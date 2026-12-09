@@ -9,7 +9,7 @@ import s from '../styles/header.module.css';
 
 export function Brand({locale}) {
  return <Link className={s.brand} href={`/${locale}`} >
-  <img src="/story/setu-bridge-mark.webp" alt="" width="43" height="29" />
+  <img src="/story/setu-bridge-3d.webp" alt="" width="43" height="29" />
   <span>SETU <small>GROUPS</small></span>
  </Link>;
 }

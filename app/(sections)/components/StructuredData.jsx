@@ -7,7 +7,7 @@ export default function StructuredData() {
     '@type': 'Organization',
     name: 'SETU Groups LLC',
     url: siteUrl,
-    logo: `${siteUrl}/logo.png`,
+    logo: `${siteUrl}/story/setu-bridge-3d.webp`,
     description: 'SETU Groups builds intelligent software and helps enterprises modernize technology and operations.',
     slogan: 'Connecting business. Engineering progress.'
   };
