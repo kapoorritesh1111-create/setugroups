@@ -57,3 +57,19 @@
 
 @media(min-width:1120px){.hero h1{white-space:nowrap;text-wrap:initial}}
 :global([lang=hi]) .hero h1,.wrap:lang(hi) .heading{font-family:Manrope,Inter,SetuDevanagari,system-ui,sans-serif;letter-spacing:-.02em}
+
+/* Keep the original grid and image proportions; let longer localized lines wrap. */
+.hero h1:lang(ka),.heading:lang(ka),.service h3:lang(ka),.industry h3:lang(ka){font-family:SetuGeorgian,Manrope,Inter,system-ui,sans-serif;letter-spacing:-.025em}
+.hero h1:lang(ka),.hero h1:lang(ru){white-space:normal;text-wrap:balance}
+.hero h1:lang(ka),.heading:lang(ka){line-height:1.16}
+.hero h1:lang(ru),.heading:lang(ru){letter-spacing:-.045em}
+
+.editorial:lang(ka)>div,.editorial:lang(ru)>div{min-width:0}
+.heading:lang(ka),.heading:lang(ru){overflow-wrap:anywhere}
+@media(min-width:1120px){.hero h1:lang(ka){font-size:clamp(2.65rem,4vw,3.6rem)}}
+@media(max-width:450px){
+ .stats:lang(ka),.stats:lang(ru){grid-template-columns:minmax(0,.92fr) minmax(0,.96fr) minmax(0,1.22fr)}
+ .stats:lang(ka) div+div,.stats:lang(ru) div+div{padding-inline-start:7px}
+ .stats:lang(ka) div:last-child dt,.stats:lang(ru) div:last-child dt{font-size:clamp(1rem,4.45vw,1.3rem)}
+ .stats:lang(ka) dd,.stats:lang(ru) dd{overflow-wrap:anywhere;padding-inline-end:3px}
+}

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { languageAlternates, localeTag } from '../../../i18n-config';
 import { getPage, groups, indexes, labels, standalone, tr } from '../../../data/interior.mjs';
 import styles from '../styles/interior.module.css';
 
@@ -12,7 +13,7 @@ export function interiorMetadata(locale, pathname, entry) {
     description,
     alternates: {
       canonical: `/${locale}${pathname}`,
-      languages: { en: `/en${pathname}`, hi: `/hi${pathname}`, 'x-default': `/en${pathname}` },
+      languages: languageAlternates(pathname),
     },
     openGraph: {
       title,
@@ -20,7 +21,8 @@ export function interiorMetadata(locale, pathname, entry) {
       url: `/${locale}${pathname}`,
       type: 'website',
       siteName: 'SETU Groups',
-      locale: locale === 'hi' ? 'hi_IN' : 'en_US',
+      locale: localeTag[locale] ?? localeTag.en,
+      alternateLocale: Object.entries(localeTag).filter(([lang]) => lang !== locale).map(([, value]) => value),
       images: [{ url: '/og-image.png', alt: 'SETU Groups' }],
     },
   };
@@ -35,7 +37,7 @@ function Arrow() {
 }
 
 function ContactLink({ locale, walkthrough = false, pilot = false }) {
-  const text = pilot ? ['Ask about the pilot', 'पायलट के बारे में पूछें'] : walkthrough ? labels.walkthrough : labels.discuss;
+  const text = pilot ? labels.pilot : walkthrough ? labels.walkthrough : labels.discuss;
   return <Link className={styles.cta} href={`/${locale}/contact`}>{tr(locale, text)} <Arrow /></Link>;
 }
 
@@ -49,7 +51,7 @@ function Breadcrumb({ locale, path, entry }) {
   ];
   return (
     <>
-      <nav aria-label={tr(locale, ['Breadcrumb', 'पृष्ठ क्रम'])} className={styles.crumb}>
+      <nav aria-label={tr(locale, labels.breadcrumb)} className={styles.crumb}>
         <ol>{items.map(({ href, label }, i) => (
           <li key={href}>{i === items.length - 1 ? <span aria-current="page">{label}</span> : <Link href={href}>{label}</Link>}</li>
         ))}</ol>
@@ -93,7 +95,7 @@ function Hero({ locale, path, entry, actions, finaveli }) {
             <h1 className={styles.h1}>{tr(locale, entry.heading)}</h1>
             <p className={styles.description}>{tr(locale, entry.description)}</p>
             {actions && <div className={styles.actions}>{actions}</div>}
-            {finaveli && <a className={styles.endorsement} href="https://setugroups.com">Powered by SETU Groups LLC</a>}
+            {finaveli && <a className={styles.endorsement} href="https://setugroups.com">{tr(locale, labels.endorsement)}</a>}
           </div>
           {entry.image && <figure className={styles.heroPhoto}><ProductImage locale={locale} entry={entry} hero /></figure>}
         </div>

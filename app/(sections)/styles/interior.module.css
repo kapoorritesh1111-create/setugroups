@@ -34,7 +34,7 @@
 .crumb a { text-decoration: underline; text-underline-offset: 3px; }
 .eyebrow { color: #ffc076; font-size: .75rem; text-transform: uppercase; letter-spacing: .15em; font-weight: 700; margin: 0 0 16px; }
 .h1, .h2, .card h3 {
-  font-family: var(--font-heading, Manrope), Inter, system-ui, sans-serif;
+  font-family: var(--font-heading, Manrope), Inter, SetuDevanagari, SetuGeorgian, system-ui, sans-serif;
   font-weight: 700;
   letter-spacing: -.045em;
   line-height: 1.08;

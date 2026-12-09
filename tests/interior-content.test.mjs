@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { getPage, groups, indexes, standalone, tr } from '../data/interior.mjs';
+import { getPage, groups, indexes, labels, standalone, tr } from '../data/interior.mjs';
 
 const routePaths = [
   ...Object.keys(indexes).map((slug) => `/${slug}`),
@@ -8,12 +8,12 @@ const routePaths = [
   ...Object.entries(groups).flatMap(([group, entries]) => Object.keys(entries).map((slug) => `/${group}/${slug}`)),
 ];
 
-test('interior route content is complete and bilingual', () => {
+test('interior route content is complete in all four languages', () => {
   assert.equal(routePaths.length, 24);
   for (const path of routePaths) {
     const page = getPage(path);
     assert(page, path);
-    for (const lang of ['en', 'hi']) {
+    for (const lang of ['en', 'hi', 'ka', 'ru']) {
       for (const field of ['title', 'heading', 'description']) assert(tr(lang, page[field])?.trim(), `${lang}${path}: ${field}`);
     }
     for (const link of page.related ?? []) assert(getPage(link)?.title, `${path}: ${link}`);
@@ -34,4 +34,27 @@ test('Finaveli calls out the pilot, offline backup, languages and isolated clien
   assert.match(features, /without including other businesses/);
   assert.match(features, /no automatic cross-device sync/);
   assert.equal(finaveli.external, undefined);
+});
+
+test('every translated editorial string has valid Georgian and Russian copy', () => {
+  const pairs = new Map();
+  const brands = new Set(['SETU Flow', 'SETU Track', 'Finaveli', 'SETU Guru']);
+
+  function collect(node) {
+    if (Array.isArray(node)) {
+      const pair = node.length === 2 && node.every(item => typeof item === 'string');
+      if (pair && !node[0].startsWith('/')) pairs.set(node[0], node);
+      else node.forEach(collect);
+    } else if (node && typeof node === 'object') {
+      Object.values(node).forEach(collect);
+    }
+  }
+  collect(labels);
+  for (const route of routePaths) collect(getPage(route));
+  assert.equal(pairs.size, 180);
+  for (const [source, pair] of pairs) {
+    if (brands.has(source)) continue;
+    assert.match(tr('ka', pair), /\p{Script=Georgian}/u, source);
+    assert.match(tr('ru', pair), /\p{Script=Cyrillic}/u, source);
+  }
 });

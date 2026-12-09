@@ -1,23 +1,25 @@
 import Link from 'next/link';
 import {Brand} from './Header';
+import chrome from './site-chrome.mjs';
 import s from '../styles/header.module.css';
 
 export default function Footer({locale='en'}) {
- const hi=locale==='hi';
+ const t=chrome[locale]||chrome.en;
+ const f=t.footer;
  const groups=[
-  [hi?'उत्पाद':'Products',[['SETU Flow','/products/setu-flow'],['SETU Track','/products/setu-track'],['Finaveli','/products/finaveli']]],
-  [hi?'विशेषज्ञता':'Expertise',[[hi?'परामर्श':'Consulting','/expertise/enterprise-transformation'],[hi?'इंजीनियरिंग':'Engineering','/expertise/product-engineering'],[hi?'व्यावहारिक AI':'Applied AI','/expertise/applied-ai-automation']]],
-  [hi?'कंपनी':'Company',[[hi?'हमारी कहानी':'Our story','/company#our-story'],[hi?'नेतृत्व':'Leadership','/company#leadership'],[hi?'संपर्क':'Contact','/contact']]],
-  [hi?'और जानें':'Explore',[[hi?'उद्योग':'Industries','/industries'],[hi?'उपयोग के उदाहरण':'Use cases','/case-studies'],[hi?'समाचार':'Newsroom','/newsroom']]]
+  [t.nav[0],[['SETU Flow','/products/setu-flow'],['SETU Track','/products/setu-track'],['Finaveli','/products/finaveli']]],
+  [t.nav[1],[[f[0],'/expertise/enterprise-transformation'],[f[1],'/expertise/product-engineering'],[f[2],'/expertise/applied-ai-automation']]],
+  [t.nav[3],[[f[3],'/company#our-story'],[f[4],'/company#leadership'],[f[5],'/contact']]],
+  [f[6],[[t.nav[2],'/industries'],[f[7],'/case-studies'],[f[8],'/newsroom']]]
  ];
  return <footer className={s.footer}>
   <div className={s.footerGrid}>
-   <div className={s.footerBrand}><Brand locale={locale}/><p>{hi?'कारोबार, तकनीक और बुद्धिमत्ता को जोड़ते हैं।':'Connecting business, technology and intelligence.'}</p></div>
+   <div className={s.footerBrand}><Brand locale={locale}/><p>{f[9]}</p></div>
    {groups.map(([label,links])=><div key={label}><h2>{label}</h2>{links.map(([name,url])=><Link href={`/${locale}${url}`} key={url}>{name}</Link>)}</div>)}
   </div>
   <div className={s.legal}><span>© {new Date().getFullYear()} SETU Groups LLC.</span>
-   <Link href={`/${locale}/privacy`}>{hi?'गोपनीयता':'Privacy'}</Link>
-   <Link href={`/${locale}/terms`}>{hi?'शर्तें':'Terms'}</Link>
+   <Link href={`/${locale}/privacy`}>{f[10]}</Link>
+   <Link href={`/${locale}/terms`}>{f[11]}</Link>
   </div>
  </footer>;
 }

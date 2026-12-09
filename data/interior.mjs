@@ -1,4 +1,12 @@
-export const tr = (locale, pair) => pair?.[locale === 'hi' ? 1 : 0];
+import { interiorLocales } from './interior-locales.mjs';
+
+export function tr(locale, pair) {
+  if (!pair) return undefined;
+  if (locale === 'ka' || locale === 'ru') {
+    return interiorLocales[pair[0]]?.[locale === 'ka' ? 0 : 1] ?? pair[0];
+  }
+  return pair[locale === 'hi' ? 1 : 0];
+}
 export const labels = {
   home: ['Home', 'होम'],
   products: ['Products', 'उत्पाद'],
@@ -18,6 +26,9 @@ export const labels = {
   includes: ['What it includes', 'इसमें क्या शामिल है'],
   engagement: ['Ways to work together', 'मिलकर काम करने के तरीके'],
   related: ['Related pages', 'संबंधित पृष्ठ'],
+  breadcrumb: ['Breadcrumb', 'पृष्ठ क्रम'],
+  pilot: ['Ask about the pilot', 'पायलट के बारे में पूछें'],
+  endorsement: ['Powered by SETU Groups LLC', 'SETU Groups LLC द्वारा समर्थित'],
 };
 
 export const products = {
@@ -237,7 +248,7 @@ export const standalone = {
     description: ['This notice covers the SETU Groups LLC corporate website. Individual SETU products can have their own privacy information.', 'यह सूचना SETU Groups LLC की कॉर्पोरेट वेबसाइट पर लागू है। अलग SETU उत्पादों की अपनी गोपनीयता जानकारी हो सकती है।'],
     sections: [
       { id: 'contact-data', title: ['Information you submit', 'आपकी भेजी हुई जानकारी'], body: ['If you email us, we use the information you choose to include to respond to your inquiry. The link opens your own email app; our site does not collect a form submission. Please do not email passwords, account numbers or confidential client data.', 'यदि आप हमें ईमेल करते हैं, तो हम आपके संदेश में दी गई जानकारी का इस्तेमाल आपकी पूछताछ का जवाब देने के लिए करते हैं। लिंक आपके अपने ईमेल ऐप में खुलता है; वेबसाइट कोई फ़ॉर्म नहीं लेती। ईमेल से पासवर्ड, खाता नंबर या गोपनीय ग्राहक डेटा न भेजें।'] },
-      { id: 'site-operation', title: ['Running the site', 'वेबसाइट का संचालन'], body: ['Website hosting and security providers can process technical information such as request times and network addresses to deliver, troubleshoot and protect the site. The site may save your theme preference in your browser.', 'होस्टिंग और सुरक्षा प्रदाता वेबसाइट चलाने, समस्या सुलझाने और सुरक्षा के लिए अनुरोध के समय और नेटवर्क पते जैसी तकनीकी जानकारी संसाधित कर सकते हैं। वेबसाइट आपकी थीम पसंद ब्राउज़र में सहेज सकती है।'] },
+      { id: 'site-operation', title: ['Running the site', 'वेबसाइट का संचालन'], body: ['Website hosting and security providers can process technical information such as request times and network addresses to deliver, troubleshoot and protect the site. The site may save your language and theme preferences in your browser.', 'होस्टिंग और सुरक्षा प्रदाता वेबसाइट चलाने, समस्या सुलझाने और सुरक्षा के लिए अनुरोध के समय और नेटवर्क पते जैसी तकनीकी जानकारी संसाधित कर सकते हैं। वेबसाइट आपकी भाषा और थीम की पसंद ब्राउज़र में सहेज सकती है।'] },
       { id: 'privacy-contact', title: ['Privacy questions', 'गोपनीयता के सवाल'], body: ['Contact SETU Groups LLC for questions about this notice or requests concerning information you submitted.', 'इस सूचना के सवालों या आपके भेजे हुए डेटा से जुड़े अनुरोधों के लिए SETU Groups LLC से संपर्क करें।'], email: true },
     ],
     related: ['/terms'],

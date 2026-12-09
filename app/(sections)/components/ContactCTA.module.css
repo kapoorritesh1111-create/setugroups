@@ -11,3 +11,6 @@
 .mail a{display:inline-flex;align-items:center;gap:8px;color:var(--link-ink);font-weight:720;min-height:44px;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:4px}
 .mail a svg{flex:none}
 @media(max-width:700px){.container{width:calc(100% - 36px);grid-template-columns:1fr;gap:23px}}
+
+.heading:lang(ka),.mail h2:lang(ka){font-family:SetuGeorgian,Manrope,Inter,system-ui,sans-serif;letter-spacing:-.025em}
+.heading:lang(ka),.heading:lang(ru){max-width:17ch;line-height:1.14;text-wrap:balance}

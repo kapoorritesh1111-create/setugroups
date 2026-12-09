@@ -1,4 +1,4 @@
-import {i18n} from '../i18n-config';
+import {i18n, languageAlternates} from '../i18n-config';
 import {groups} from '../data/interior.mjs';
 
 const routes = [
@@ -15,6 +15,6 @@ export default function sitemap() {
  const base=(process.env.NEXT_PUBLIC_SITE_URL||'https://www.setugroups.com').replace(/\/$/,'');
  return i18n.locales.flatMap(locale=>routes.map(path=>({
   url:`${base}/${locale}${path}`,
-  alternates:{languages:{en:`${base}/en${path}`,hi:`${base}/hi${path}`,'x-default':`${base}/en${path}`}}
+  alternates:{languages:languageAlternates(path, base)}
  })));
 }
