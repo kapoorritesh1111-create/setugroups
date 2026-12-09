@@ -1,30 +1,18 @@
-import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
+import { createContactHandler } from '../../../lib/contact-handler.mjs';
 
-const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
+const formEnabled = process.env.CONTACT_FORM_ENABLED === 'true';
+const resend = formEnabled && process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
+const handleContact = createContactHandler({
+  send: resend ? (message) => resend.emails.send(message) : null,
+  from: process.env.FROM_EMAIL || 'noreply@setugroups.com',
+  to: process.env.TO_EMAIL || 'hello@setugroups.com',
+  trustedProxy: process.env.VERCEL === '1'
+});
+
+export const runtime = 'nodejs';
 
 export async function POST(request) {
-  try {
-    const data = await request.json();
-    const { name = '', email = '', company = '', message = '' } = data || {};
-    if (!email) {
-      return NextResponse.json({ ok: false, error: 'Email required' }, { status: 400 });
-    }
-
-    if (!resend) {
-      return NextResponse.json({ ok: true, note: 'Resend is not configured yet.' });
-    }
-
-    await resend.emails.send({
-      from: process.env.FROM_EMAIL || 'noreply@setugroups.com',
-      to: process.env.TO_EMAIL || 'hello@setugroups.com',
-      replyTo: email,
-      subject: 'New inquiry — SETU Groups',
-      text: `Name: ${name}\nEmail: ${email}\nCompany: ${company}\n\nMessage:\n${message}`
-    });
-
-    return NextResponse.json({ ok: true });
-  } catch (error) {
-    return NextResponse.json({ ok: false, error: 'Server error' }, { status: 500 });
-  }
+  if (!formEnabled) return Response.json({ok:false,error:"Contact form disabled. Email hello@setugroups.com directly."},{status:410});
+  return handleContact(request);
 }

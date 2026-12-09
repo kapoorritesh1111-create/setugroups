@@ -5,18 +5,18 @@ export default function StructuredData() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'SETU Groups',
+    name: 'SETU Groups LLC',
     url: siteUrl,
     logo: `${siteUrl}/logo.png`,
-    description: 'SETU Groups combines trade execution, SaaS products, and connected operational systems.',
-    slogan: 'Intertwining Trade & Technology'
+    description: 'SETU Groups builds intelligent software and helps enterprises modernize technology and operations.',
+    slogan: 'Connecting business. Engineering progress.'
   };
 
   return (
     <Script
       id="setu-org-jsonld"
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
     />
   );
 }

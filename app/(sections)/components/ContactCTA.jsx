@@ -1,53 +1,21 @@
-'use client';
-import { useState } from 'react';
-import { siteCopy } from '../../../data/copy';
+import s from './ContactCTA.module.css';
 
-export default function ContactCTA() {
-  const [status, setStatus] = useState('idle');
+const email='hello@setugroups.com';
 
-  async function handleSubmit(event) {
-    event.preventDefault();
-    setStatus('loading');
-    const payload = Object.fromEntries(new FormData(event.currentTarget).entries());
-    try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      setStatus(response.ok ? 'success' : 'error');
-      if (response.ok) event.currentTarget.reset();
-    } catch (error) {
-      setStatus('error');
-    }
-  }
-
-  return (
-    <section className="section sectionBorder">
-      <div className="container grid2">
-        <div>
-          <div className="eyebrow">Contact</div>
-          <h2 className="h2" style={{ marginTop: 10 }}>{siteCopy.contact.title}</h2>
-          <p className="lead" style={{ marginTop: 12 }}>{siteCopy.contact.body}</p>
-          <div className="inlineMeta" style={{ marginTop: 18 }}>
-            <span>hello@setugroups.com</span>
-            <span>Strategy-first conversations</span>
-          </div>
-        </div>
-        <form className="card" onSubmit={handleSubmit}>
-          <div style={{ display: 'grid', gap: 14 }}>
-            <input className="formField" name="name" placeholder="Full name" required />
-            <input className="formField" name="email" type="email" placeholder="Work email" required />
-            <input className="formField" name="company" placeholder="Company" />
-            <textarea className="formField" name="message" placeholder="What are you building or trying to improve?" required />
-            <button className="btn btnPrimary" type="submit" disabled={status === 'loading'}>
-              {status === 'loading' ? 'Sending…' : siteCopy.contact.primary}
-            </button>
-            {status === 'success' && <div className="copy">Thanks — your message was submitted.</div>}
-            {status === 'error' && <div className="copy">There was an issue. Please email hello@setugroups.com.</div>}
-          </div>
-        </form>
-      </div>
-    </section>
-  );
+export default function ContactCTA({locale='en'}) {
+ const hi=locale==='hi';
+ return <section className={s.contact} aria-labelledby="contact-heading">
+  <div className={s.container}>
+   <div>
+    <p className={s.kicker}>{hi?'SETU Groups से संपर्क':'Contact SETU Groups'}</p>
+    <h1 className={s.heading} id="contact-heading">{hi?'आइए बातचीत शुरू करें।':"Let’s start a conversation."}</h1>
+    <p className={s.intro}>{hi?'सॉफ़्टवेयर, उद्यम परिवर्तन या साझेदारी के बारे में हमें सीधे ईमेल करें।':'Tell us what you’re working on, whether it’s software, enterprise transformation or a new partnership.'}</p>
+   </div>
+   <aside className={s.mail} aria-labelledby="direct-email">
+    <h2 id="direct-email">{hi?'सीधे ईमेल करें':'Email us directly'}</h2>
+    <p>{hi?'लिंक आपके ईमेल ऐप में खुलेगा। आप ईमेल पता कॉपी भी कर सकते हैं।':'Open your email app using the link below, or copy the address into your inbox.'}</p>
+    <a href={`mailto:${email}`}>{email}<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></a>
+   </aside>
+  </div>
+ </section>;
 }

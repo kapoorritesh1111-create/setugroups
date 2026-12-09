@@ -1,35 +1,17 @@
-# SETU Groups — marketing site repo
+# SETU Groups corporate site
 
-This repo is a rebuilt Next.js App Router site for SETU Groups.
+Next.js App Router website for SETU Groups LLC. Production is served by the existing Vercel project at www.setugroups.com. Set Node.js 24, use the committed npm lockfile, and run:
 
-## What is included
-- Parent brand website for SETU Groups
-- Product pages for SETU Track and SETU CRM
-- Locale routing for `en` and `hi`
-- SEO basics: metadata, robots, sitemap, JSON-LD
-- Theme toggle with persistence
-- Contact form API route with optional Resend integration
-- Case studies and newsroom pages
-- Logo usage notes and starter asset pack in `public/`
+```sh
+npm ci
+npm run lint
+npm test
+npm run build
+npm start
+```
 
-## Chosen logo direction
-Use the intertwined bridge symbol as the master corporate mark.
+The site supports English and Hindi. Corporate imagery and font licenses are under `public/story` and `public/fonts`; keep the official SETU symbol unchanged. Product screenshots under `public/ecosystem` are the SETU Flow Academy demo, SETU Track's actual UI with a synthetic local workspace, and the current offline Finaveli Partner edition with a fictional invoice. Never copy customer records, private offline HTML, credentials, or an internal workspace capture into this repository.
 
-Why:
-- It expresses the meaning of SETU as a bridge.
-- It visually supports data flow, supply chain routes, and interconnected systems.
-- It can scale into product icons for SETU Track and SETU CRM.
+The launch uses direct email to hello@setugroups.com. The contact form is not rendered and the old API route returns HTTP 410 unless explicitly enabled. The optional future contact route requires `CONTACT_FORM_ENABLED=true` and uses Resend's `RESEND_API_KEY`, `FROM_EMAIL` and `TO_EMAIL` (see `.env.example`). An unconfigured or rejected provider response returns failure, rather than implying a message was sent. The endpoint throttles per service instance; it is not a global abuse quota. There is no CRM write integration.
 
-## Asset usage
-- `public/logo.png` → main horizontal logo lockup
-- `public/symbol.png` → symbol only for app-style use, favicon generation, and product branding
-
-## Quick start
-1. `npm install`
-2. Copy `.env.example` to `.env.local`
-3. Add your production domain and Resend credentials if needed
-4. `npm run dev`
-5. Open `http://localhost:3000`
-
-## Deploy
-Deploy on Vercel. The middleware will redirect root traffic to `/en` or `/hi`.
+Old `/products/setu-crm` URLs permanently redirect to the localized SETU Flow product page. Keep older case-study URLs when editing the route inventory.

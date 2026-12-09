@@ -1,28 +1,25 @@
 import { notFound } from 'next/navigation';
-import { caseStudies } from '../../../../data/copy';
+import { DetailPage, interiorMetadata } from '../../../(sections)/components/InteriorPages';
+import { groups } from '../../../../data/interior.mjs';
 
-export async function generateStaticParams() {
-  return caseStudies.map((item) => ({ slug: item.slug }));
+const entries = groups['case-studies'];
+function findEntry(slug) {
+  if (!Object.hasOwn(entries, slug)) notFound();
+  return entries[slug];
 }
 
-export default function Page({ params }) {
-  const item = caseStudies.find((entry) => entry.slug === params.slug);
-  if (!item) return notFound();
+export const dynamicParams = false;
 
-  return (
-    <section className="section">
-      <div className="container" style={{ maxWidth: 900 }}>
-        <div className="badge">Case study</div>
-        <h1 className="h1" style={{ marginTop: 18 }}>{item.title}</h1>
-        <p className="lead" style={{ marginTop: 16 }}>{item.body}</p>
-        <div className="grid3" style={{ marginTop: 28 }}>
-          {item.metrics.map((metric) => (
-            <div key={metric} className="card">
-              <div className="copy">{metric}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
+export function generateStaticParams() {
+  return Object.keys(entries).map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({ params }) {
+  const { locale, slug } = await params;
+  return interiorMetadata(locale, `/case-studies/${slug}`, findEntry(slug));
+}
+
+export default async function Page({ params }) {
+  const { locale, slug } = await params;
+  return <DetailPage locale={locale} group="case-studies" slug={slug} entry={findEntry(slug)} />;
 }

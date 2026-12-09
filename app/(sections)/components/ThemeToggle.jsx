@@ -1,27 +1,25 @@
 'use client';
-import { useEffect, useState } from 'react';
+import {useEffect,useState} from 'react';
+import s from '../styles/header.module.css';
 
-export default function ThemeToggle({ label = 'Theme' }) {
-  const [theme, setTheme] = useState('light');
-
-  useEffect(() => {
-    const stored = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const initial = stored || (prefersDark ? 'dark' : 'light');
-    setTheme(initial);
-    document.documentElement.setAttribute('data-theme', initial);
-  }, []);
-
-  function toggle() {
-    const next = theme === 'light' ? 'dark' : 'light';
-    setTheme(next);
-    document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('theme', next);
+export default function ThemeToggle({label='Dark mode'}) {
+ const [dark,setDark]=useState(false);
+ useEffect(()=>{
+  const system=window.matchMedia('(prefers-color-scheme: dark)');
+  function read(){
+   let saved;
+   try{saved=localStorage.getItem('theme');}catch{/* Theme still works when storage is blocked. */}
+   const next=saved==='dark'||(saved!=='light'&&system.matches);
+   document.documentElement.dataset.theme=next?'dark':'light';setDark(next);
   }
-
-  return (
-    <button className="btn btnSecondary" onClick={toggle} aria-label={label} type="button">
-      {theme === 'light' ? '☀️' : '🌙'} {label}
-    </button>
-  );
+  read();system.addEventListener('change',read);
+  return()=>system.removeEventListener('change',read);
+ },[]);
+ function toggle(){
+  const next=dark?'light':'dark';document.documentElement.dataset.theme=next;setDark(!dark);
+  try{localStorage.setItem('theme',next);}catch{/* Theme still works when storage is blocked. */}
+ }
+ return <button className={s.theme} type="button" aria-pressed={dark} aria-label={label} title={label} onClick={toggle}>
+  {dark?<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M15.9 13.1A6.8 6.8 0 0 1 6.9 4a6.4 6.4 0 1 0 9 9Z" stroke="currentColor" fill="none" strokeWidth="1.4"/></svg>:<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.3" stroke="currentColor" fill="none" strokeWidth="1.4"/><path d="M10 1.5V4m0 12v2.5M1.5 10H4m12 0h2.5M3.9 3.9l1.8 1.8m8.6 8.6 1.8 1.8M16.1 3.9l-1.8 1.8m-8.6 8.6-1.8 1.8" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/></svg>}
+ </button>;
 }

@@ -1,22 +1,12 @@
-import SolutionsSection from '../../(sections)/components/SolutionsSection';
-import ContactCTA from '../../(sections)/components/ContactCTA';
+import { StandalonePage, interiorMetadata } from '../../(sections)/components/InteriorPages';
+import { standalone } from '../../../data/interior.mjs';
 
-export const metadata = { title: 'Solutions — SETU Groups' };
+export async function generateMetadata({ params }) {
+  const { locale } = await params;
+  return interiorMetadata(locale, '/solutions', standalone['solutions']);
+}
 
-export default function Page() {
-  return (
-    <>
-      <section className="section productHero">
-        <div className="container" style={{ maxWidth: 900 }}>
-          <div className="badge">Solutions</div>
-          <h1 className="h1" style={{ marginTop: 18 }}>SETU fits where operations cross people, trade, reporting, and execution.</h1>
-          <p className="lead" style={{ marginTop: 16 }}>
-            The right positioning is not “software for everyone.” It is software and systems for businesses whose operating reality is more complex than standard tools assume.
-          </p>
-        </div>
-      </section>
-      <SolutionsSection />
-      <ContactCTA />
-    </>
-  );
+export default async function Page({ params }) {
+  const { locale } = await params;
+  return <StandalonePage locale={locale} name="solutions" />;
 }

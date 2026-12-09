@@ -1,0 +1,13 @@
+.contact{min-height:57vh;display:grid;align-items:center;padding-block:clamp(3.5rem,9vw,8rem);background:var(--porcelain);color:var(--fg)}
+.container{width:min(100% - 3rem,1120px);margin-inline:auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:clamp(2rem,7vw,7rem)}
+.kicker{margin:0;color:var(--accent-ink);font-size:.77rem;font-weight:750;letter-spacing:.14em;text-transform:uppercase}
+.heading,.mail h2{font-family:Manrope,Inter,SetuDevanagari,system-ui,sans-serif}
+.heading{margin:15px 0 0;font-size:clamp(2.5rem,6vw,4.8rem);font-weight:740;letter-spacing:-.06em;line-height:1.06;max-width:14ch}
+.intro,.mail p{color:var(--muted);line-height:1.7}
+.intro{max-width:45ch;margin:20px 0 0}
+.mail{min-width:0;border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:clamp(22px,4vw,47px);box-shadow:var(--shadow-sm)}
+.mail h2{font-size:clamp(1.35rem,2.1vw,1.8rem);margin:0}
+.mail p{margin:12px 0}
+.mail a{display:inline-flex;align-items:center;gap:8px;color:var(--link-ink);font-weight:720;min-height:44px;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:4px}
+.mail a svg{flex:none}
+@media(max-width:700px){.container{width:calc(100% - 36px);grid-template-columns:1fr;gap:23px}}

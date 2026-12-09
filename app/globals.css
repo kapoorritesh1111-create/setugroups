@@ -46,7 +46,7 @@ html { scroll-behavior: smooth; }
 html, body {
   padding: 0;
   margin: 0;
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: Inter, ui-sans-serif, SetuDevanagari, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   background: var(--bg);
   color: var(--fg);
 }
@@ -221,3 +221,15 @@ textarea.formField { min-height: 140px; resize: vertical; }
   }
   .section { padding: 72px 0; }
 }
+
+@font-face{font-family:Inter;src:url('/fonts/inter-latin.woff2') format('woff2');font-style:normal;font-weight:400 700;font-display:swap}
+@font-face{font-family:Manrope;src:url('/fonts/manrope-latin.woff2') format('woff2');font-style:normal;font-weight:400 800;font-display:swap}
+:root{--porcelain:#f6f6f3;--silver-bg:#eaeef1;--flow-card:#eef2f8;--fin-card:#eef2eb;--link-ink:#0c2d6a;--accent-ink:#8e4400;--muted:#4e5a69;--focus:#1766c1;scroll-padding-top:82px;color-scheme:light}
+[data-theme=dark]{--porcelain:#111d2d;--silver-bg:#1a2737;--flow-card:#202f47;--fin-card:#192e2a;--link-ink:#c1d7ff;--accent-ink:#ffc17c;--muted:#c0cbd9;--focus:#82baff;color-scheme:dark}
+.h1,.h2,.h3{font-family:Manrope,Inter,SetuDevanagari,system-ui,sans-serif}
+.eyebrow{color:var(--accent-ink)}
+.btnPrimary{background:#f39200;color:#131c29;box-shadow:none}
+:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+@font-face{font-family:SetuDevanagari;src:url("/fonts/noto-devanagari.woff2") format("woff2");font-style:normal;font-weight:400 800;font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CF4,U+1CF7-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B0A}

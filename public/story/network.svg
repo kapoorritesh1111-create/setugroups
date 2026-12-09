@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 420">
+<defs><radialGradient id="fog"><stop stop-color="#325078" stop-opacity=".40"/><stop offset="1" stop-color="#101c30" stop-opacity="0"/></radialGradient><linearGradient id="thread"><stop stop-color="#6e8ab8" stop-opacity=".1"/><stop offset=".6" stop-color="#c6cfda"/><stop offset="1" stop-color="#6e8ab8" stop-opacity=".1"/></linearGradient></defs>
+<ellipse cx="290" cy="210" rx="272" ry="194" fill="url(#fog)"/>
+<g transform="rotate(-17 290 210)" fill="none" stroke="url(#thread)" stroke-width=".9">
+<ellipse cx="290" cy="210" rx="235" ry="96"/><ellipse cx="290" cy="210" rx="227" ry="76"/><ellipse cx="290" cy="210" rx="219" ry="56"/><ellipse cx="290" cy="210" rx="211" ry="36"/><ellipse cx="290" cy="210" rx="203" ry="16"/>
+<ellipse cx="290" cy="210" rx="210" ry="86" transform="rotate(55 290 210)"/><ellipse cx="290" cy="210" rx="196" ry="66" transform="rotate(55 290 210)"/><ellipse cx="290" cy="210" rx="182" ry="44" transform="rotate(55 290 210)"/>
+<path d="m57 210 61-37 103-58 69 95 94-74 102 18 39 56m-401 56 96 30 70-86 75 98 85-36 55-91"/>
+</g>
+<g fill="#c6cfda"><circle cx="190" cy="211" r="2.6"/><circle cx="275" cy="165" r="3.1"/><circle cx="416" cy="177" r="2.5"/><circle cx="327" cy="229" r="3.2"/><circle cx="230" cy="280" r="3.1"/></g><g fill="#f8a94e"><circle cx="290" cy="210" r="4.5"/><circle cx="436" cy="235" r="3.3"/><circle cx="139" cy="212" r="2.9"/></g>
+</svg>
