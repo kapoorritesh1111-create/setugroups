@@ -516,45 +516,45 @@ export const interiorLocales = {
     "დაკავშირებული გვერდები",
     "Связанные страницы"
   ],
-  "Built on experience. Driven by possibilities.": [
-    "გამოცდილებაზე დაფუძნებული. შესაძლებლობებზე ორიენტირებული.",
-    "Опираемся на опыт. Смотрим вперёд."
+  "Technology that makes the next step clearer.": [
+    "ტექნოლოგია, რომელიც მომდევნო ნაბიჯს უფრო ნათელს ხდის.",
+    "Технологии, с которыми следующий шаг понятен."
   ],
-  "SETU means bridge. We bridge business, technology and people through software, enterprise consulting and practical innovation.": [
-    "SETU ნიშნავს ხიდს. პროგრამული უზრუნველყოფით, კორპორაციული კონსულტაციებითა და პრაქტიკული ინოვაციებით ბიზნესს, ტექნოლოგიასა და ადამიანებს ვაკავშირებთ.",
-    "SETU означает «мост». Мы соединяем бизнес, технологии и людей с помощью программных продуктов, корпоративного консалтинга и практических инноваций."
+  "SETU means bridge. We help organizations deliver complex technology changes and build practical software that keeps work moving between people and systems.": [
+    "SETU ხიდს ნიშნავს. ჩვენ ორგანიზაციებს რთული ტექნოლოგიური ცვლილებების განხორციელებაში ვეხმარებით და ვქმნით პრაქტიკულ პროგრამებს, რომლითაც სამუშაო ადამიანებსა და სისტემებს შორის შეუფერხებლად გადადის.",
+    "SETU означает «мост». Мы помогаем компаниям внедрять сложные технологические изменения и создаём практичное ПО, с которым работа не застревает между людьми и системами."
   ],
   "Our story": [
     "ჩვენი ისტორია",
     "Наша история"
   ],
-  "We bring experience in international trade, brand development and enterprise technology to the software we build. We start with a simple question: what would make the next step easier for the people doing the work?": [
-    "პროგრამულ პროდუქტებს საერთაშორისო ვაჭრობის, ბრენდების განვითარებისა და კორპორაციული ტექნოლოგიების გამოცდილებაზე დაყრდნობით ვქმნით. მუშაობას მარტივი კითხვით ვიწყებთ: რა გაუმარტივებს შემდეგ ნაბიჯს იმ ადამიანებს, რომლებიც ამ საქმეს ასრულებენ?",
-    "Разрабатывая программные продукты, мы опираемся на опыт в международной торговле, развитии брендов и корпоративных технологиях. Мы начинаем с простого вопроса: что облегчит следующий шаг для людей, которые выполняют эту работу?"
+  "SETU grew out of experience in international trade, brand development and enterprise technology. Founder Ritesh Kapoor saw the same problem in each: even good systems leave gaps when work passes from one team to another. We started SETU to close those gaps, first by understanding the work as people do it, then by improving the systems they rely on.": [
+    "SETU საერთაშორისო ვაჭრობის, ბრენდების განვითარებისა და კორპორაციული ტექნოლოგიების გამოცდილებაზე შეიქმნა. დამფუძნებელმა რიტეშ კაპურმა სამივე სფეროში ერთი და იგივე პრობლემა დაინახა: კარგ სისტემებშიც კი ჩნდება ხარვეზები, როცა სამუშაო ერთი გუნდიდან მეორეზე გადადის. ამ ხარვეზების აღმოსაფხვრელად ჯერ ვსწავლობთ, როგორ მუშაობენ ადამიანები ყოველდღიურად, შემდეგ კი ვაუმჯობესებთ სისტემებს, რომლებსაც ისინი ეყრდნობიან.",
+    "SETU выросла из опыта в международной торговле, развитии брендов и корпоративных технологиях. Основатель Ритеш Капур видел в этих сферах одну и ту же проблему: даже хорошие системы дают сбой на стыке команд. Поэтому мы сначала разбираемся, как люди работают на практике, а затем совершенствуем системы, на которые они опираются."
   ],
-  "Founding leadership": [
-    "დამფუძნებელი გუნდი",
-    "Команда основателей"
+  "From consulting to products": [
+    "კონსალტინგიდან პროდუქტებამდე",
+    "От консалтинга к продуктам"
   ],
-  "Our founding leadership brings 25+ years of leadership experience and 10+ years in international trade, spanning enterprise technology, program management, software and SaaS development, brand development, and import and export. These figures describe experience, not the age of SETU Groups LLC.": [
-    "დამფუძნებელ გუნდს აქვს ხელმძღვანელობის 25 წელზე მეტი და საერთაშორისო ვაჭრობის 10 წელზე მეტი გამოცდილება. ეს მოიცავს კორპორაციულ ტექნოლოგიებს, პროგრამების მართვას, პროგრამული უზრუნველყოფისა და SaaS-ის შექმნას, ბრენდების განვითარებას, იმპორტსა და ექსპორტს. ეს ციფრები გამოცდილებას ასახავს და არა SETU Groups LLC-ის ასაკს.",
-    "У основателей более 25 лет управленческого опыта и более 10 лет работы в международной торговле. Их опыт охватывает корпоративные технологии, управление программами, разработку ПО и SaaS, развитие брендов, импорт и экспорт. Эти цифры относятся к опыту команды, а не к возрасту SETU Groups LLC."
+  "Enterprise project work showed us where teams repeatedly lose time: re-entering details, chasing approvals and reconstructing decisions. SETU Tech carries those lessons into client engagements. We apply them in our own products too, from quote-to-order handoffs in SETU Flow to time approvals in SETU Track and invoicing in Finaveli.": [
+    "კორპორაციულმა პროექტებმა გვაჩვენა, სად კარგავენ გუნდები დროს: მონაცემების ხელახლა შეყვანისას, თანხმობის მოლოდინში და მიღებული გადაწყვეტილებების მიზეზების მოძიებისას. SETU Tech ამ გამოცდილებას კლიენტებთან მუშაობისას იყენებს. იგივე გამოცდილება აისახება ჩვენს პროდუქტებშიც: SETU Flow-ში შეთავაზებიდან შეკვეთაზე გადასვლისას, SETU Track-ში სამუშაო საათების დამტკიცებისას და Finaveli-ში ინვოისების მომზადებისას.",
+    "Корпоративные проекты показали нам, на что команды снова и снова тратят время: повторный ввод данных, ожидание согласований и поиск причин уже принятых решений. SETU Tech применяет этот опыт в проектах клиентов. Он отражён и в наших продуктах: от передачи согласованного предложения в работу в SETU Flow до утверждения рабочего времени в SETU Track и выставления счетов в Finaveli."
   ],
   "Mission & vision": [
     "მისია და ხედვა",
     "Миссия и видение"
   ],
-  "Our mission is to bridge the gap between business complexity and technological possibility through intelligent software, enterprise expertise and practical innovation. Our vision is to build products that matter, transform enterprise operations and help businesses work smarter worldwide.": [
-    "ჩვენი მისიაა, ინტელექტუალური პროგრამული უზრუნველყოფით, კორპორაციული ექსპერტიზითა და პრაქტიკული ინოვაციით რთული ბიზნესამოცანები ტექნოლოგიურ შესაძლებლობებთან დავაკავშიროთ. ჩვენი ხედვაა, შევქმნათ მნიშვნელოვანი პროდუქტები, შევცვალოთ კორპორაციული ოპერაციები და მთელ მსოფლიოში ბიზნესებს უკეთ მუშაობაში დავეხმაროთ.",
-    "Наша миссия — соединять сложные бизнес-задачи с технологическими возможностями с помощью интеллектуального ПО, корпоративной экспертизы и практических инноваций. Мы стремимся создавать полезные продукты, трансформировать операции компаний и помогать бизнесу по всему миру работать эффективнее."
+  "Our mission is to make complex work easier to run. We design systems so the next person knows what was decided, who owns the next action and where to find the information. We want businesses to be able to grow across teams and borders without making everyday work harder.": [
+    "ჩვენი მისიაა რთული სამუშაოს მართვის გამარტივება. სისტემებს ისე ვქმნით, რომ სამუშაოს მიმღებმა იცოდეს, რა გადაწყდა, ვინ აგებს პასუხს შემდეგ ნაბიჯზე და სად იპოვოს ინფორმაცია. გვინდა, ბიზნესი ისე გაიზარდოს და ახალ ქვეყნებში გადავიდეს, რომ ყოველდღიური სამუშაო არ გართულდეს.",
+    "Наша миссия — упростить управление сложной работой. Мы проектируем системы так, чтобы следующий исполнитель знал, что решили, кто отвечает за следующий шаг и где найти информацию. Мы хотим, чтобы компании могли расти, открывать новые команды и выходить на новые рынки, не усложняя повседневную работу."
   ],
   "How we work": [
     "როგორ ვმუშაობთ",
     "Как мы работаем"
   ],
-  "Understand the work before changing it. Keep technology understandable to the people who use it. Measure progress by what gets easier, clearer and more reliable.": [
-    "ცვლილებამდე ვიგებთ, როგორ სრულდება სამუშაო. ტექნოლოგია მისი მომხმარებლებისთვის გასაგები უნდა იყოს. პროგრესს ვაფასებთ იმით, თუ რა გახდა უფრო მარტივი, მკაფიო და საიმედო.",
-    "Сначала разбираемся, как устроена работа, и только потом меняем её. Делаем технологии понятными людям, которые ими пользуются. Оцениваем прогресс по тому, что стало проще, яснее и надёжнее."
+  "Observe how people work before changing their tools. Define who owns each handoff. Test the real workflow, including what happens when something goes wrong, before calling the work done.": [
+    "ინსტრუმენტების შეცვლამდე ვაკვირდებით, როგორ მუშაობენ ადამიანები. ვადგენთ, ვის ეკისრება პასუხისმგებლობა სამუშაოს გადაცემისას. დასრულებამდე რეალურ პროცესს ვამოწმებთ, მათ შორის იმასაც, რა ხდება შეფერხების შემთხვევაში.",
+    "Прежде чем менять инструменты, смотрим, как работают люди. Определяем, кто отвечает за передачу задачи. Прежде чем считать работу завершённой, проверяем реальный процесс, включая то, что происходит при сбое."
   ],
   "Intelligence. With purpose.": [
     "ინტელექტი მიზნისთვის.",

@@ -165,6 +165,10 @@
 .founderContent { max-width: 65ch; }
 .founderContent > p:not(.eyebrow) { line-height: 1.65; }
 .founderRole { margin: .35rem 0 .8rem; color: var(--muted); font-weight: 680; }
+.founderExperienceTitle { margin: 1.25rem 0 .5rem; font-size: 1.02rem; }
+.founderExperience { display: grid; gap: .65rem; list-style: none; margin: 0 0 1rem; padding: 0; }
+.founderExperience li { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); gap: .55rem; padding: .55rem 0 0; border-top: 1px solid var(--border); line-height: 1.5; }
+@media(max-width: 650px) { .founderExperience li { grid-template-columns: minmax(0, 1fr); gap: .1rem; } }
 .founderDetails { border-top: 1px solid var(--border); margin-top: .9rem; }
 .founderDetails summary { cursor: pointer; color: var(--link-ink); font-weight: 680; padding-block: .7rem; }
 .founderDetails summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
@@ -173,6 +177,7 @@
 .businessPhones svg,.regionList svg { flex: none; border: 1px solid var(--border); border-radius: 3px; }
 .companyEvidence { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); align-items: start; gap: clamp(1.4rem, 4vw, 3.4rem); }
 .companyEvidence p,.companyCase p { max-width: 65ch; line-height: 1.65; }
+.companyEvidence .eyebrow, .companyCase .eyebrow, .founderStoryLabel { color: var(--accent-ink); }
 .companyEvidence a { min-height: 44px; display: inline-flex; align-items: center; color: var(--link-ink); }
 .companyModelLinks { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
 .operatingLocations { margin-top: 1.4rem; }
