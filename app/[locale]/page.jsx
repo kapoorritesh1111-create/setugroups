@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import s from './home.module.css';
 import { languageAlternates, localeTag } from '../../i18n-config';
+import { products as productDetails, tr } from '../../data/interior.mjs';
 
 const words = {
  en: {
@@ -132,7 +133,7 @@ export default async function HomePage({params}){
        <h3 className={s.productName}><img src={asset==='finaveli'?'/ecosystem/finaveli-icon-3d.webp':asset==='track'?'/ecosystem/track-mark-v3.webp':`/ecosystem/${asset}-mark.${asset==='flow'?'svg':'webp'}`} alt="" width="38" height="38" loading="lazy"/>{name}</h3><p>{t.descriptions[i]}</p>
        <Link href={path('/products/'+slug)} className={s.textLink}>{t.discover} {name} <Arrow/></Link>
       </div>
-      <div className={s.productArt}><Picture asset={`/ecosystem/${asset}.webp`} alt={(productAlt[locale]||productAlt.en)(name)} /></div>
+      <div className={s.productArt}><Picture asset={asset==='finaveli'?'/ecosystem/finaveli.webp':productDetails[slug].image} alt={asset==='finaveli'?(productAlt[locale]||productAlt.en)(name):tr(locale,productDetails[slug].alt)} /></div>
      </article>)}
     </div>
    </div>
