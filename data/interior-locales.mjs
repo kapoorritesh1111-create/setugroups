@@ -528,9 +528,9 @@ export const interiorLocales = {
     "ჩვენი ისტორია",
     "Наша история"
   ],
-  "From international trade to enterprise technology and software development, our work starts with a simple question: what makes the next step easier for the people doing the work?": [
-    "საერთაშორისო ვაჭრობიდან კორპორაციულ ტექნოლოგიებსა და პროგრამების შექმნამდე, ჩვენი მუშაობა ერთი კითხვით იწყება: რა გაუმარტივებს შემდეგ ნაბიჯს იმ ადამიანებს, რომლებიც ამ სამუშაოს ასრულებენ?",
-    "От международной торговли до корпоративных технологий и разработки ПО — мы начинаем с простого вопроса: что облегчит следующий шаг для людей, выполняющих работу?"
+  "We bring experience in international trade, brand development and enterprise technology to the software we build. We start with a simple question: what would make the next step easier for the people doing the work?": [
+    "პროგრამულ პროდუქტებს საერთაშორისო ვაჭრობის, ბრენდების განვითარებისა და კორპორაციული ტექნოლოგიების გამოცდილებაზე დაყრდნობით ვქმნით. მუშაობას მარტივი კითხვით ვიწყებთ: რა გაუმარტივებს შემდეგ ნაბიჯს იმ ადამიანებს, რომლებიც ამ საქმეს ასრულებენ?",
+    "Разрабатывая программные продукты, мы опираемся на опыт в международной торговле, развитии брендов и корпоративных технологиях. Мы начинаем с простого вопроса: что облегчит следующий шаг для людей, которые выполняют эту работу?"
   ],
   "Founding leadership": [
     "დამფუძნებელი გუნდი",

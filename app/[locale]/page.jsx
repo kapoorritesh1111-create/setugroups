@@ -5,6 +5,7 @@ import { languageAlternates, localeTag } from '../../i18n-config';
 
 const words = {
  en: {
+  innovationNote:'AI that helps teams make decisions and cuts repeated work.', innovationLink:'Explore SETU innovation',
   eye:'Global perspective. Purposeful technology.', hero:['Connecting business.','Engineering progress.'],
   deck:'Intelligent software, enterprise transformation and industry-specific innovation, built around the way the world does business.',
   explore:'Explore our ecosystem', partner:'Partner with us', stats:['Years of leadership experience','Years in global trade','Technology perspective'],
@@ -16,12 +17,10 @@ const words = {
   services:[['Enterprise Transformation','Modernize platforms and operating models without losing sight of the people who use them.'],['Applied AI','Put reliable assistive intelligence and automation inside real workflows.'],['Product Engineering','Build and evolve software around the work your teams actually do.'],['Program Delivery','Keep complex technology programs aligned, accountable and moving.']],
   industry:['Technology that understands your business.','Purpose-built technology starts with knowing how the work gets done.'],
   markets:[['Packaging & Manufacturing','Industry-specific sales, pricing and operational intelligence.'],['International Trade','Connect commercial operations and global supply chains.'],['Accounting & Finance','Multilingual financial workflows and invoicing.'],['Enterprise Technology','Digital transformation and operational modernization.']],
-  innovation:['Intelligence.','With purpose.','Artificial intelligence should simplify the way businesses operate, not add another layer of complexity.','Explore SETU innovation'],
-  chips:['SETU Guru','Automation','Applied AI','Business intelligence','Workflow orchestration'],
-  story:['Built on experience.','Driven by possibilities.','SETU means bridge. We connect business expertise, technology and people to make meaningful progress.','Our founding leadership brings over 25 years of experience across enterprise technology, software, brand development and international business.','Discover our story'],
   final:["Let’s build",'what’s next.',"Whether you’re transforming an enterprise, growing a business or building something entirely new, we’re ready to connect.",'Start a conversation']
  },
  hi: {
+  innovationNote:'ऐसा एआई जो फ़ैसले लेने में मदद करे और बार-बार होने वाला काम घटाए।', innovationLink:'SETU के नवाचार देखें',
   eye:'वैश्विक दृष्टिकोण। उद्देश्यपूर्ण तकनीक।', hero:['कारोबार को जोड़ें।','प्रगति को आकार दें।'],
   deck:'बुद्धिमान सॉफ़्टवेयर, उद्यम परिवर्तन और उद्योग के लिए विशेष नवाचार, दुनिया के काम करने के तरीके को ध्यान में रखकर।',
   explore:'हमारे उत्पाद देखें', partner:'हमसे साझेदारी करें', stats:['वर्षों का नेतृत्व अनुभव','वर्षों का वैश्विक व्यापार अनुभव','तकनीकी दृष्टिकोण'],
@@ -33,12 +32,10 @@ const words = {
   services:[['उद्यम परिवर्तन','प्लेटफ़ॉर्म और काम के तरीकों का आधुनिकीकरण।'],['व्यावहारिक AI','दैनिक काम में भरोसेमंद सहायता और स्वचालन।'],['उत्पाद इंजीनियरिंग','टीमों के वास्तविक काम के लिए सॉफ़्टवेयर।'],['कार्यक्रम क्रियान्वयन','जटिल तकनीकी कार्यक्रमों को सही दिशा में रखें।']],
   industry:['ऐसी तकनीक जो आपके कारोबार को समझे।','सही तकनीक की शुरुआत काम को समझने से होती है।'],
   markets:[['पैकेजिंग और निर्माण','उद्योग के अनुसार बिक्री, मूल्य और संचालन।'],['अंतरराष्ट्रीय व्यापार','व्यापार और वैश्विक आपूर्ति शृंखलाओं को जोड़ें।'],['लेखा और वित्त','बहुभाषी वित्तीय कार्यप्रवाह और चालान।'],['उद्यम तकनीक','डिजिटल परिवर्तन और संचालन का आधुनिकीकरण।']],
-  innovation:['बुद्धिमत्ता।','एक उद्देश्य के साथ।','कृत्रिम बुद्धिमत्ता को काम सरल बनाना चाहिए, जटिल नहीं।','SETU नवाचार देखें'],
-  chips:['SETU Guru','स्वचालन','व्यावहारिक AI','कारोबारी विश्लेषण','कार्यप्रवाह समन्वय'],
-  story:['अनुभव की नींव।','संभावनाओं की ओर।','SETU का अर्थ है पुल। हम कारोबारी अनुभव, तकनीक और लोगों को जोड़ते हैं।','संस्थापक नेतृत्व को उद्यम तकनीक, सॉफ़्टवेयर, ब्रांड विकास और अंतरराष्ट्रीय कारोबार में 25 से अधिक वर्षों का अनुभव है।','हमारी कहानी जानें'],
   final:['आइए मिलकर बनाएं','एक बेहतर भविष्य।','उद्यम परिवर्तन, कारोबार का विस्तार या किसी नई शुरुआत के लिए हमसे जुड़ें।','बातचीत शुरू करें']
  },
  ka: {
+  innovationNote:'ხელოვნური ინტელექტი, რომელიც გუნდებს გადაწყვეტილებების მიღებაში ეხმარება და განმეორებით სამუშაოს ამცირებს.', innovationLink:'გაეცანით SETU-ს ინოვაციებს',
   eye:'გლობალური ხედვა. ტექნოლოგია მიზნისთვის.', hero:['ვაკავშირებთ ბიზნესს.','ვქმნით პროგრესს.'],
   deck:'ინტელექტუალური პროგრამები, საწარმოთა გარდაქმნა და დარგობრივი ინოვაციები — იმის გათვალისწინებით, თუ როგორ მუშაობს ბიზნესი.',
   explore:'გაიცანით ჩვენი ეკოსისტემა', partner:'ითანამშრომლეთ ჩვენთან', stats:['წლიანი ლიდერული გამოცდილება','წელი გლობალურ ვაჭრობაში','ხედვა ტექნოლოგიებზე'],
@@ -50,12 +47,10 @@ const words = {
   services:[['საწარმოთა გარდაქმნა','განაახლეთ პლატფორმები და სამუშაო მოდელები ისე, რომ მომხმარებელთა საჭიროებები არ გამოგრჩეთ.'],['გამოყენებითი ხელოვნური ინტელექტი','დანერგეთ საიმედო AI დახმარება და ავტომატიზაცია ყოველდღიურ საქმიანობაში.'],['პროდუქტის ინჟინერია','შექმენით და განავითარეთ პროგრამები, რომლებიც თქვენი გუნდების რეალურ საჭიროებებს შეესაბამება.'],['პროგრამების მართვა','ტექნოლოგიურ პროგრამებს მკაფიო მიზნები, პასუხისმგებლობები და შესრულების გეგმა შეუნარჩუნეთ.']],
   industry:['ტექნოლოგია, რომელსაც თქვენი ბიზნესი ესმის.','მიზნობრივი ტექნოლოგიის შექმნა სამუშაო პროცესების ცოდნით იწყება.'],
   markets:[['შეფუთვა და წარმოება','დარგზე მორგებული გაყიდვები, ფასების განსაზღვრა და საოპერაციო ანალიტიკა.'],['საერთაშორისო ვაჭრობა','დააკავშირეთ კომერციული პროცესები და გლობალური მიწოდების ჯაჭვები.'],['ბუღალტერია და ფინანსები','მრავალენოვანი ფინანსური პროცესები და ინვოისების შექმნა.'],['საწარმოთა ტექნოლოგიები','ციფრული გარდაქმნა და საოპერაციო პროცესების განახლება.']],
-  innovation:['ინტელექტი.','მკაფიო მიზნისთვის.','ხელოვნურმა ინტელექტმა ბიზნესის საქმიანობა უნდა გაამარტივოს და არა გაართულოს.','გაეცანით SETU-ს ინოვაციებს'],
-  chips:['SETU Guru','ავტომატიზაცია','გამოყენებითი AI','ბიზნესანალიტიკა','სამუშაო პროცესების კოორდინაცია'],
-  story:['გამოცდილებას ვეყრდნობით.','ვქმნით შესაძლებლობებს.','SETU ხიდს ნიშნავს. პროგრესისთვის ერთმანეთს ვაკავშირებთ ბიზნესის გამოცდილებას, ტექნოლოგიასა და ადამიანებს.','ჩვენს დამფუძნებლებს საწარმოთა ტექნოლოგიებში, პროგრამული უზრუნველყოფის შექმნაში, ბრენდების განვითარებასა და საერთაშორისო ბიზნესში 25 წელზე მეტი გამოცდილება აქვთ.','გაიცანით ჩვენი ისტორია'],
   final:['მომავალი','ერთად შევქმნათ.','თუ საწარმოს გარდაქმნით, ბიზნესს აფართოებთ ან სრულიად ახალ საქმეს იწყებთ, მზად ვართ სასაუბროდ.','დავიწყოთ საუბარი'],
  },
  ru: {
+  innovationNote:'ИИ помогает командам принимать решения и сокращает рутинную работу.', innovationLink:'Инновации SETU',
   eye:'Глобальный взгляд. Технологии для дела.', hero:['Соединяем бизнес.','Ускоряем развитие.'],
   deck:'Интеллектуальные программы, трансформация предприятий и отраслевые инновации с учётом того, как бизнес работает на практике.',
   explore:'Наша экосистема', partner:'Стать партнёром', stats:['лет опыта руководства','лет в мировой торговле','взгляд на технологии'],
@@ -67,9 +62,6 @@ const words = {
   services:[['Трансформация предприятий','Обновляйте платформы и операционные модели с учётом потребностей людей, которые с ними работают.'],['Прикладной ИИ','Внедряйте надёжных ИИ-помощников и автоматизацию в повседневную работу.'],['Разработка продуктов','Создавайте и развивайте программы под реальные задачи ваших команд.'],['Реализация программ','Следите, чтобы команды в сложных технологических программах понимали цели, ответственность и сроки.']],
   industry:['Технологии, которые понимают ваш бизнес.','Чтобы создать нужную технологию, сначала нужно понять, как устроена работа.'],
   markets:[['Упаковка и производство','Продажи, ценообразование и операционная аналитика для отрасли.'],['Международная торговля','Связывайте коммерческие процессы и глобальные цепочки поставок.'],['Бухгалтерия и финансы','Многоязычные финансовые процессы и выставление счетов.'],['Корпоративные технологии','Цифровая трансформация и модернизация операций.']],
-  innovation:['Интеллект.','На практике.','Искусственный интеллект должен упрощать работу бизнеса, а не усложнять её.','Инновации SETU'],
-  chips:['SETU Guru','Автоматизация','Прикладной ИИ','Бизнес-аналитика','Координация процессов'],
-  story:['Опираемся на опыт.','Смотрим вперёд.','SETU означает «мост». Мы объединяем бизнес-экспертизу, технологии и людей, чтобы двигаться вперёд.','У наших основателей более 25 лет опыта в корпоративных технологиях, разработке программ, развитии брендов и международном бизнесе.','Наша история'],
   final:['Создадим будущее','вместе.','Меняете работу предприятия, развиваете бизнес или начинаете что-то новое? Давайте обсудим задачу.','Связаться с нами'],
  }
 };
@@ -163,20 +155,10 @@ export default async function HomePage({params}){
     </Link>)}</div>
    </div>
   </section>
-  <section className={s.innovation}>
-   <div className={`${s.wrap} ${s.editorial}`}>
-    <div>
-     <Caption index={4}>{t.sections[3]}</Caption><Heading second={t.innovation[1]}>{t.innovation[0]}</Heading>
-     <p className={s.intro}>{t.innovation[2]}</p><ul className={s.chips}>{t.chips.map((label,i)=><li key={label}>{i===0?<Link className={s.guruChip} href={path('/products/setu-flow#setu-guru')}>{label}</Link>:label}</li>)}</ul>
-     <Link href={path('/innovation')} className={s.textLink}>{t.innovation[3]} <Arrow/></Link>
-    </div>
-    <div className={s.network} aria-hidden="true"><Picture asset="/story/network.svg" alt=""/></div>
-   </div>
-  </section>
-  <section className={s.porcelain}>
-   <div className={`${s.wrap} ${s.editorial} ${s.story}`}>
-    <div><Caption index={5}>{t.sections[4]}</Caption><Heading second={t.story[1]}>{t.story[0]}</Heading><p className={s.intro}>{t.story[2]}</p><p className={s.intro}>{t.story[3]}</p><Link href={path('/company#our-story')} className={s.textLink}>{t.story[4]} <Arrow/></Link></div>
-    <div className={s.editorialArt}><Picture asset="/story/bridge.webp" alt=""/></div>
+  <section className={s.innovationBrief} aria-label={t.sections[3]}>
+   <div className={`${s.wrap} ${s.briefInner}`}>
+    <p>{t.innovationNote}</p>
+    <Link href={path('/innovation')} className={s.textLink}>{t.innovationLink} <Arrow/></Link>
    </div>
   </section>
   <section className={s.final}>

@@ -3,6 +3,7 @@ import { languageAlternates, localeTag } from '../../../i18n-config';
 import { getPage, groups, indexes, labels, standalone, tr } from '../../../data/interior.mjs';
 import styles from '../styles/interior.module.css';
 import SetuGuruFeature from './SetuGuruFeature';
+import SetuFlowClientProof from './SetuFlowClientProof';
 
 const finaveliOpen={en:'Open Finaveli',hi:'Finaveli खोलें',ka:'გახსენით Finaveli',ru:'Открыть Finaveli'};
 
@@ -172,6 +173,7 @@ export function DetailPage({ locale, group, slug, entry }) {
   const path = `/${group}/${slug}`;
   const isProduct = group === 'products';
   const isFinaveli = slug === 'finaveli';
+  const isFlow = isProduct && slug === 'setu-flow';
   const type = isProduct ? 'SoftwareApplication' : group === 'expertise' ? 'Service' : null;
   return (
     <>
@@ -192,12 +194,13 @@ export function DetailPage({ locale, group, slug, entry }) {
           ? { applicationCategory: 'BusinessApplication', operatingSystem: 'Web browser', publisher: { '@type': 'Organization', name: 'SETU Groups LLC' } }
           : { provider: { '@type': 'Organization', name: 'SETU Groups LLC' }, serviceType: tr(locale, entry.title) }),
       }} />}
+      {isFlow && <SetuFlowClientProof locale={locale} />}
       <div className={styles.band} lang={locale}>
-        <div className={`${styles.wrap} ${styles.split}`}>
+        <div className={`${styles.wrap} ${isFlow ? styles.flowFeatures : styles.split}`}>
           {isProduct ? (
             <>
               <DetailPanel locale={locale} title={labels.includes} items={entry.features} />
-              <DetailPanel locale={locale} title={labels.outcomes} items={entry.outcomes} />
+              {!isFlow && <DetailPanel locale={locale} title={labels.outcomes} items={entry.outcomes} />}
             </>
           ) : (
             <>
@@ -209,7 +212,7 @@ export function DetailPage({ locale, group, slug, entry }) {
           )}
         </div>
       </div>
-      {isProduct && slug === 'setu-flow' && <SetuGuruFeature locale={locale} />}
+      {isFlow && <SetuGuruFeature locale={locale} />}
       <RelatedLinks locale={locale} paths={entry.related} />
     </>
   );

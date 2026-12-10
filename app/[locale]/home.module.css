@@ -75,3 +75,5 @@
 }
 
 .guruChip{text-decoration:underline;text-underline-offset:3px}.guruChip:hover{text-decoration-thickness:2px}
+
+.innovationBrief{background:var(--porcelain);padding-block:clamp(21px,4vw,40px)}.briefInner{display:flex;gap:0 1.5rem;flex-wrap:wrap;justify-content:space-between;align-items:center}.briefInner p{margin:0;color:var(--fg);font-weight:620;line-height:1.5}.briefInner a{margin:0;padding-block:10px}
