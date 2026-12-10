@@ -98,6 +98,7 @@ function Hero({ locale, path, entry, actions, finaveli, children }) {
             {finaveli && (
               <span className={styles.finaveliMark}><img src="/ecosystem/finaveli-icon-3d.webp" width="42" height="42" alt="" /><img src="/ecosystem/finaveli-wordmark.webp" className={styles.finaveliWordmark} width="132" height="27" alt="Finaveli" /></span>
             )}
+            {entry.mark && <div className={styles.productMark}><img src={entry.mark} alt="" width="40" height="40" />{tr(locale, entry.title)}</div>}
             <p className={styles.eyebrow}>{tr(locale, entry.eyebrow ?? entry.title)}</p>
             <h1 className={styles.h1}>{tr(locale, entry.heading)}</h1>
             <p className={styles.description}>{tr(locale, entry.description)}</p>
@@ -158,7 +159,7 @@ export function CatalogPage({ locale, name }) {
                 <Link href={`/${locale}${path}/${slug}`} className={styles.cardLink}>
                   <div className={styles.cardContent}>
                     {entry.eyebrow && <p className={styles.cardMeta}>{tr(locale, entry.eyebrow)}</p>}
-                    <h3 className={styles.cardName}>{tr(locale, entry.title)}</h3>
+                    <h3 className={styles.cardName}>{entry.mark && <img className={styles.cardProductMark} src={entry.mark} alt="" width="28" height="28" />}{tr(locale, entry.title)}</h3>
                     <p className={styles.cardDescription}>{tr(locale, entry.description)}</p>
                     <span className={styles.cardMore}>{tr(locale, labels.learn)} <Arrow /></span>
                   </div>

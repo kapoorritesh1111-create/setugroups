@@ -57,13 +57,14 @@ export const products = {
   },
   'setu-track': {
     title: ['SETU Track', 'SETU Track'],
+    mark: '/ecosystem/track-mark-v3.webp',
     eyebrow: ['Workforce & Operations', 'कार्यबल और संचालन'],
     heading: ['See where work, time and approvals stand.', 'काम, समय और मंज़ूरियों की स्थिति देखें।'],
     description: ['Organize people, projects, timesheets and approvals, and prepare the records your finance team needs for payroll.', 'लोगों, परियोजनाओं, टाइमशीट और मंज़ूरियों को व्यवस्थित करें, और पेरोल के लिए वित्त टीम की ज़रूरत के रिकॉर्ड तैयार करें।'],
-    image: '/ecosystem/track.webp',
-    width: 1320,
-    height: 790,
-    alt: ['SETU Track dashboard showing hours, payroll readiness and pending approvals with sample records', 'नमूना रिकॉर्ड के साथ समय, पेरोल तैयारी और लंबित मंज़ूरियाँ दिखाता SETU Track डैशबोर्ड'],
+    image: '/ecosystem/track-workspace-v3.webp',
+    width: 1120,
+    height: 680,
+    alt: ['SETU Track weekly timesheet with example project hours and the time-entry editor', 'उदाहरण परियोजना घंटों और समय दर्ज करने के फ़ॉर्म के साथ SETU Track की साप्ताहिक टाइमशीट'],
     features: [
       ['Record time by person, project and period.', 'व्यक्ति, परियोजना और अवधि के अनुसार समय दर्ज करें।'],
       ['Give managers a defined timesheet review and approval process.', 'प्रबंधकों को टाइमशीट की समीक्षा और मंज़ूरी की स्पष्ट प्रक्रिया दें।'],

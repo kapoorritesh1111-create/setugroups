@@ -45,8 +45,8 @@ export default function CompanyUniverse({ locale }) {
       <h2 className={styles.h2} id="universe-heading">{t.title}</h2>
       <figure className={styles.universeFigure}>
         <img
-          src="/story/setu-universe-office-1672.webp"
-          srcSet="/story/setu-universe-office-840.webp 840w, /story/setu-universe-office-1672.webp 1672w"
+          src="/story/setu-universe-office-track-v3-1672.webp"
+          srcSet="/story/setu-universe-office-track-v3-840.webp 840w, /story/setu-universe-office-track-v3-1672.webp 1672w"
           sizes="(max-width: 780px) 92vw, (max-width: 1280px) 90vw, 1200px"
           width="1672" height="941" alt={t.alt} decoding="async"
         />

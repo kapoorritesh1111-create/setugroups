@@ -129,7 +129,7 @@ export default async function HomePage({params}){
      {products.map(([name,slug,asset],i)=><article className={s.productCard} data-product={asset} key={slug}>
       <div className={s.productCopy}>
        <span className={s.productKicker}>{t.titles[i]}</span>
-       <h3 className={s.productName}><img src={asset==='finaveli'?'/ecosystem/finaveli-icon-3d.webp':`/ecosystem/${asset}-mark.${asset==='flow'?'svg':'webp'}`} alt="" width="38" height="38" loading="lazy"/>{name}</h3><p>{t.descriptions[i]}</p>
+       <h3 className={s.productName}><img src={asset==='finaveli'?'/ecosystem/finaveli-icon-3d.webp':asset==='track'?'/ecosystem/track-mark-v3.webp':`/ecosystem/${asset}-mark.${asset==='flow'?'svg':'webp'}`} alt="" width="38" height="38" loading="lazy"/>{name}</h3><p>{t.descriptions[i]}</p>
        <Link href={path('/products/'+slug)} className={s.textLink}>{t.discover} {name} <Arrow/></Link>
       </div>
       <div className={s.productArt}><Picture asset={`/ecosystem/${asset}.webp`} alt={(productAlt[locale]||productAlt.en)(name)} /></div>
