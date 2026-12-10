@@ -8,7 +8,7 @@ const words = {
   innovationNote:'AI that helps teams make decisions and cuts repeated work.', innovationLink:'Explore SETU innovation',
   eye:'Global perspective. Purposeful technology.', hero:['Connecting business.','Engineering progress.'],
   deck:'Intelligent software, enterprise transformation and industry-specific innovation, built around the way the world does business.',
-  explore:'Explore our ecosystem', partner:'Partner with us', stats:['Years of leadership experience','Years in global trade','Technology perspective'],
+  explore:'Explore products', hireTech:'Hire SETU Tech', stats:['Years of leadership experience','Years in global trade','Technology perspective'],
   sections:['The SETU ecosystem','Enterprise expertise','Industry intelligence','Innovation','Our story'],
   product:['Different challenges.','One connected vision.','Purpose-built platforms that simplify complexity and help businesses grow.'],
   titles:['Sales & business intelligence','Workforce & operations','Financial workflows'],
@@ -23,7 +23,7 @@ const words = {
   innovationNote:'ऐसा एआई जो फ़ैसले लेने में मदद करे और बार-बार होने वाला काम घटाए।', innovationLink:'SETU के नवाचार देखें',
   eye:'वैश्विक दृष्टिकोण। उद्देश्यपूर्ण तकनीक।', hero:['कारोबार को जोड़ें।','प्रगति को आकार दें।'],
   deck:'बुद्धिमान सॉफ़्टवेयर, उद्यम परिवर्तन और उद्योग के लिए विशेष नवाचार, दुनिया के काम करने के तरीके को ध्यान में रखकर।',
-  explore:'हमारे उत्पाद देखें', partner:'हमसे साझेदारी करें', stats:['वर्षों का नेतृत्व अनुभव','वर्षों का वैश्विक व्यापार अनुभव','तकनीकी दृष्टिकोण'],
+  explore:'हमारे उत्पाद देखें', hireTech:'SETU Tech की सेवाएँ लें', stats:['वर्षों का नेतृत्व अनुभव','वर्षों का वैश्विक व्यापार अनुभव','तकनीकी दृष्टिकोण'],
   sections:['SETU उत्पाद परिवार','उद्यम विशेषज्ञता','उद्योग की समझ','नवाचार','हमारी कहानी'],
   product:['अलग चुनौतियाँ।','एक साझा दृष्टि।','ऐसे प्लेटफ़ॉर्म जो जटिलता कम करें और कारोबार को बढ़ने में मदद दें।'],
   titles:['बिक्री और कारोबारी विश्लेषण','कार्यबल और संचालन','वित्तीय कार्यप्रवाह'],
@@ -38,7 +38,7 @@ const words = {
   innovationNote:'ხელოვნური ინტელექტი, რომელიც გუნდებს გადაწყვეტილებების მიღებაში ეხმარება და განმეორებით სამუშაოს ამცირებს.', innovationLink:'გაეცანით SETU-ს ინოვაციებს',
   eye:'გლობალური ხედვა. ტექნოლოგია მიზნისთვის.', hero:['ვაკავშირებთ ბიზნესს.','ვქმნით პროგრესს.'],
   deck:'ინტელექტუალური პროგრამები, საწარმოთა გარდაქმნა და დარგობრივი ინოვაციები — იმის გათვალისწინებით, თუ როგორ მუშაობს ბიზნესი.',
-  explore:'გაიცანით ჩვენი ეკოსისტემა', partner:'ითანამშრომლეთ ჩვენთან', stats:['წლიანი ლიდერული გამოცდილება','წელი გლობალურ ვაჭრობაში','ხედვა ტექნოლოგიებზე'],
+  explore:'გაეცანით პროდუქტებს', hireTech:'იმუშავეთ SETU Tech-თან', stats:['წლიანი ლიდერული გამოცდილება','წელი გლობალურ ვაჭრობაში','ხედვა ტექნოლოგიებზე'],
   sections:['SETU-ს ეკოსისტემა','საწარმოთა განვითარების გამოცდილება','დარგობრივი ცოდნა','ინოვაცია','ჩვენი ისტორია'],
   product:['სხვადასხვა გამოწვევა.','ერთი საერთო ხედვა.','სპეციალურად შექმნილი პლატფორმები, რომლებიც ბიზნესს საქმიანობის გამარტივებასა და ზრდაში ეხმარება.'],
   titles:['გაყიდვები და ბიზნესანალიტიკა','გუნდები და ოპერაციები','ფინანსური პროცესები'],
@@ -53,7 +53,7 @@ const words = {
   innovationNote:'ИИ помогает командам принимать решения и сокращает рутинную работу.', innovationLink:'Инновации SETU',
   eye:'Глобальный взгляд. Технологии для дела.', hero:['Соединяем бизнес.','Ускоряем развитие.'],
   deck:'Интеллектуальные программы, трансформация предприятий и отраслевые инновации с учётом того, как бизнес работает на практике.',
-  explore:'Наша экосистема', partner:'Стать партнёром', stats:['лет опыта руководства','лет в мировой торговле','взгляд на технологии'],
+  explore:'Наши продукты', hireTech:'Работать с SETU Tech', stats:['лет опыта руководства','лет в мировой торговле','взгляд на технологии'],
   sections:['Экосистема SETU','Экспертиза для предприятий','Знание отраслей','Инновации','Наша история'],
   product:['Разные задачи.','Единое видение.','Платформы, которые упрощают сложные процессы и помогают бизнесу расти.'],
   titles:['Продажи и бизнес-аналитика','Команды и операционная работа','Финансовые процессы'],
@@ -113,7 +113,7 @@ export default async function HomePage({params}){
       <p className={s.dek}>{t.deck}</p>
       <div className={s.actions}>
        <Link href="#ecosystem" className={s.primary}>{t.explore} <Arrow/></Link>
-       <Link href={path('/contact')} className={s.secondary}>{t.partner}</Link>
+       <a href="https://tech.setugroups.com/" className={s.secondary}>{t.hireTech}</a>
       </div>
      </div>
      <div className={s.heroImage}><Picture priority asset="/story/bridge-sculpture.webp" alt=""/></div>

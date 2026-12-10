@@ -35,7 +35,7 @@ const copy = {
 export default function CompanyUniverse({ locale }) {
   const t = copy[locale] ?? copy.en;
   const pillars = [
-    ['SETU Tech', t.tech, '/expertise'],
+    ['SETU Tech', t.tech, 'https://tech.setugroups.com/'],
     ['SETU Flow', t.flow, '/products/setu-flow'],
     ['Finaveli', t.fin, '/products/finaveli'],
   ];
@@ -55,7 +55,7 @@ export default function CompanyUniverse({ locale }) {
       <ul className={styles.universePillars}>
         {pillars.map(([name, description, path]) => (
           <li key={name}>
-            <Link href={`/${locale}${path}`}>{name}</Link>
+            {path.startsWith('https://') ? <a href={path}>{name}</a> : <Link href={`/${locale}${path}`}>{name}</Link>}
             <p>{description}</p>
           </li>
         ))}
