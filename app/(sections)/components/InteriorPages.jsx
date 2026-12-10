@@ -5,6 +5,7 @@ import styles from '../styles/interior.module.css';
 import SetuGuruFeature from './SetuGuruFeature';
 import SetuFlowClientProof from './SetuFlowClientProof';
 import CompanyUniverse from './CompanyUniverse';
+import FounderStory from './FounderStory';
 
 const finaveliOpen={en:'Open Finaveli',hi:'Finaveli खोलें',ka:'გახსენით Finaveli',ru:'Открыть Finaveli'};
 
@@ -215,6 +216,7 @@ export function DetailPage({ locale, group, slug, entry }) {
         </div>
       </div>
       {isFlow && <SetuGuruFeature locale={locale} />}
+      {isFlow && <FounderStory locale={locale} flow />}
       <RelatedLinks locale={locale} paths={entry.related} />
     </>
   );
@@ -228,6 +230,7 @@ export function StandalonePage({ locale, name }) {
       <Hero locale={locale} path={`/${name}`} entry={entry} actions={showCta ? <ContactLink locale={locale} /> : null}>
         {name === 'company' && <CompanyUniverse locale={locale} />}
       </Hero>
+      {name === 'company' && <FounderStory locale={locale} />}
       {!!entry.sections.length && (
         <div className={styles.band} lang={locale}>
           <div className={`${styles.wrap} ${styles.split}`}>
