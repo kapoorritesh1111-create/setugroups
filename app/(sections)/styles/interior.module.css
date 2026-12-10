@@ -160,3 +160,13 @@
 .businessPhones li span { min-width: 8rem; }
 .businessPhones li a { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; text-decoration: underline; text-underline-offset: .2em; }
 .founderBand { scroll-margin-top: 6rem; }
+
+.founderCard { display: grid; grid-template-columns: minmax(160px, 240px) minmax(0, 1fr); gap: clamp(1.3rem, 4vw, 3rem); padding: clamp(1.1rem, 4vw, 2.6rem); background: var(--surface); border: 1px solid var(--border); border-radius: 16px; align-items: start; }
+.founderPhoto { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; }
+.founderContent { max-width: 65ch; }
+.founderContent > p:not(.eyebrow) { line-height: 1.65; }
+.founderRole { margin: .35rem 0 .8rem; color: var(--muted); font-weight: 680; }
+.founderDetails { border-top: 1px solid var(--border); margin-top: .9rem; }
+.founderDetails summary { cursor: pointer; color: var(--link-ink); font-weight: 680; padding-block: .7rem; }
+.founderDetails summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media(max-width:650px) { .founderCard { grid-template-columns: minmax(0, 1fr); gap: .95rem; } .founderPhoto { width: min(50%, 160px); } }
