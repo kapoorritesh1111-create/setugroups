@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import RegionFlag from './RegionFlag';
 import styles from '../styles/interior.module.css';
 
 const copy = {
@@ -35,8 +36,8 @@ const copy = {
 export function BusinessPhones({ locale = 'en' }) {
   const t = copy[locale] ?? copy.en;
   return <ul className={styles.businessPhones} aria-label={t.phones}>
-    <li><span>{t.us}</span><a href="tel:+17069936121">+1 706-993-6121</a></li>
-    <li><span>{t.ge}</span><a href="tel:+995551156868">+995 551 156 868</a></li>
+    <li><a href="tel:+17069936121" aria-label={`${t.us}: +1 706-993-6121`}><RegionFlag country="us"/>+1 706-993-6121</a></li>
+    <li><a href="tel:+995551156868" aria-label={`${t.ge}: +995 551 156 868`}><RegionFlag country="ge"/>+995 551 156 868</a></li>
   </ul>;
 }
 

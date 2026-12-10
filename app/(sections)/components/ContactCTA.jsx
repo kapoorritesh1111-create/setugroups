@@ -1,6 +1,7 @@
 import s from './ContactCTA.module.css';
 import CopyEmail from './CopyEmail';
 import { BusinessPhones } from './FounderStory';
+import { OperatingLocations } from './CompanyEvidence';
 
 const email='hello@setugroups.com';
 const copy = {
@@ -18,6 +19,7 @@ export default function ContactCTA({locale='en'}) {
     <p className={s.kicker}>{kicker}</p>
     <h1 className={s.heading} id="contact-heading">{heading}</h1>
     <p className={s.intro}>{intro}</p>
+    <OperatingLocations locale={locale} compact />
    </div>
    <aside className={s.mail} aria-labelledby="direct-email">
     <h2 id="direct-email">{mailHeading}</h2>
