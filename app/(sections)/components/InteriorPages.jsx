@@ -4,6 +4,7 @@ import { getPage, groups, indexes, labels, standalone, tr } from '../../../data/
 import styles from '../styles/interior.module.css';
 import SetuGuruFeature from './SetuGuruFeature';
 import SetuFlowClientProof from './SetuFlowClientProof';
+import CompanyUniverse from './CompanyUniverse';
 
 const finaveliOpen={en:'Open Finaveli',hi:'Finaveli खोलें',ka:'გახსენით Finaveli',ru:'Открыть Finaveli'};
 
@@ -85,7 +86,7 @@ function ProductImage({ locale, entry, hero = false }) {
   );
 }
 
-function Hero({ locale, path, entry, actions, finaveli }) {
+function Hero({ locale, path, entry, actions, finaveli, children }) {
   return (
     <section className={styles.hero} lang={locale}>
       <div className={styles.wrap}>
@@ -103,6 +104,7 @@ function Hero({ locale, path, entry, actions, finaveli }) {
           </div>
           {entry.image && <figure className={styles.heroPhoto}><ProductImage locale={locale} entry={entry} hero /></figure>}
         </div>
+        {children}
       </div>
     </section>
   );
@@ -223,7 +225,9 @@ export function StandalonePage({ locale, name }) {
   const showCta = !['privacy', 'terms', 'newsroom'].includes(name);
   return (
     <>
-      <Hero locale={locale} path={`/${name}`} entry={entry} actions={showCta ? <ContactLink locale={locale} /> : null} />
+      <Hero locale={locale} path={`/${name}`} entry={entry} actions={showCta ? <ContactLink locale={locale} /> : null}>
+        {name === 'company' && <CompanyUniverse locale={locale} />}
+      </Hero>
       {!!entry.sections.length && (
         <div className={styles.band} lang={locale}>
           <div className={`${styles.wrap} ${styles.split}`}>

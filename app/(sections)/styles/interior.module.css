@@ -121,3 +121,36 @@
 
 .clientProof{padding-block:clamp(22px,3.5vw,40px);border-bottom:1px solid var(--border);background:var(--porcelain)}.clientProof h2{margin:0 0 16px;color:var(--muted);text-align:center;font-size:.88rem;font-weight:700;letter-spacing:.06em}.clientLogos{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 14px;align-items:center;margin:0;padding:8px 14px;border:1px solid #dfe4e9;border-radius:10px;background:#fff}.clientLogos li{margin:0;display:flex;align-items:center;justify-content:center;min-height:59px;min-width:0;padding:0 4px}.clientLogos img{display:block;width:auto;height:auto;max-width:100%;max-height:44px;object-fit:contain}.flowFeatures ul{display:grid;grid-template-columns:1fr 1fr;gap:.55rem 2.2rem}@media(max-width:600px){.clientLogos{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px 8px}.clientLogos li{grid-column:span 2;min-height:48px}.clientLogos li:nth-last-child(2){grid-column:2 / span 2}.clientLogos img{max-height:40px}.flowFeatures ul{grid-template-columns:1fr}}
 .clientLogos img[src$="/ash-and-noir.png"]{background:#142338;border-radius:6px;padding:6px 10px;box-sizing:border-box}
+
+.universe {
+  margin-top: clamp(36px, 6vw, 86px);
+  padding-top: clamp(24px, 4vw, 52px);
+  border-top: 1px solid #c6cfda38;
+  scroll-margin-top: 94px;
+}
+.universeFigure { margin: clamp(16px, 2.5vw, 28px) 0 0; }
+.universeFigure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: clamp(6px, 1vw, 12px);
+  box-shadow: 0 15px 45px #03091455;
+}
+.universeFigure figcaption { margin-top: .55rem; font-size: .75rem; color: #bac7d9; }
+.universePillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 20px;
+  list-style: none;
+  padding: 0;
+  margin: clamp(18px, 3vw, 34px) 0 0;
+}
+.universePillars li { min-width: 0; border-top: 1px solid #c6cfda38; padding-top: 12px; }
+.universePillars a { font-weight: 700; color: #f6f6f3; }
+.universePillars p, .universeRelated { color: #cad4e5; margin: .35rem 0 0; font-size: .92rem; }
+.universeRelated { margin-top: clamp(14px, 2vw, 26px); }
+.universe a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 560px) {
+  .universePillars { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .universePillars li { padding-top: 8px; }
+}
