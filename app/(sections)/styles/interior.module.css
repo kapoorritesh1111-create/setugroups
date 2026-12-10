@@ -191,3 +191,6 @@
 .productMark { display: flex; align-items: center; gap: 10px; margin-bottom: 1.25rem; font-weight: 760; font-size: 1.125rem; }
 .productMark img, .cardProductMark { object-fit: contain; }
 .cardProductMark { vertical-align: middle; margin-inline-end: .5rem; }
+
+.h1:lang(en),.h1:lang(ru),.h1:lang(ka){font-family:SetuEditorial,Georgia,serif;font-weight:500;letter-spacing:-.04em}
+.h1:lang(ka){letter-spacing:-.018em}

@@ -77,3 +77,10 @@
 .guruChip{text-decoration:underline;text-underline-offset:3px}.guruChip:hover{text-decoration-thickness:2px}
 
 .innovationBrief{background:var(--porcelain);padding-block:clamp(21px,4vw,40px)}.briefInner{display:flex;gap:0 1.5rem;flex-wrap:wrap;justify-content:space-between;align-items:center}.briefInner p{margin:0;color:var(--fg);font-weight:620;line-height:1.5}.briefInner a{margin:0;padding-block:10px}
+
+.hero h1:lang(en),.hero h1:lang(ru),.hero h1:lang(ka),.heading:lang(en),.heading:lang(ru),.heading:lang(ka){font-family:SetuEditorial,Georgia,serif;font-weight:500;letter-spacing:-.04em}
+.hero h1:lang(en),.hero h1:lang(ru),.hero h1:lang(ka){white-space:normal;text-wrap:initial}
+.hero h1:lang(ka),.heading:lang(ka){letter-spacing:-.019em}
+.hero h1 span{color:#e2c6a3}
+.hero h1{font-weight:590;line-height:1.1}
+@media(max-width: 520px){.hero h1:lang(en){font-size:clamp(28px,8.65vw,40px)}}
