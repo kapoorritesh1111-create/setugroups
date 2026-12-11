@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { cookieCopy } from '../../../lib/cookie-policy.mjs';
 import {Brand} from './Header';
 import chrome from './site-chrome.mjs';
 import s from '../styles/header.module.css';
@@ -19,6 +20,7 @@ export default function Footer({locale='en'}) {
   </div>
   <div className={s.legal}><span>© {new Date().getFullYear()} SETU Groups LLC.</span>
    <Link href={`/${locale}/privacy`}>{f[10]}</Link>
+   <Link href={`/${locale}/privacy#cookies`}>{(cookieCopy[locale] || cookieCopy.en).link}</Link>
    <Link href={`/${locale}/terms`}>{f[11]}</Link>
   </div>
  </footer>;

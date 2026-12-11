@@ -1,0 +1,16 @@
+.banner {position:fixed; inset:auto max(1rem,env(safe-area-inset-right)) max(1rem,env(safe-area-inset-bottom)) auto; z-index:40; width:min(28rem,calc(100% - 2rem)); max-height:calc(100dvh - 2rem); overflow:auto; padding:1rem; border:1px solid var(--border); border-radius:var(--radius-sm); box-shadow:var(--shadow-lg); background:var(--surface); color:var(--fg)}
+.banner h2 {font:inherit; font-weight:700; margin:0 0 .35rem}
+.banner p {font-size:.9rem; line-height:1.55; margin:0}
+.actions,.reset {display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; padding-top:.55rem}
+.actions a,.actions button,.reset button {min-height:44px; display:inline-flex; align-items:center; line-height:1.35}
+.actions a {margin-inline-end:auto; text-decoration:underline; text-underline-offset:.2em}
+.actions button,.reset button {background:var(--brand-blue); color:#fff; border:0; border-radius:8px; padding:.5rem .85rem; font-weight:650}
+.actions a:focus-visible,.actions button:focus-visible,.reset button:focus-visible {outline:2px solid currentColor; outline-offset:3px}
+.policy {scroll-margin-top:6rem; width:min(100% - 2rem, 72rem); margin:1rem auto 4rem; padding:clamp(1rem,4vw,2rem); border:1px solid var(--border); border-radius:var(--radius-md)}
+.policy h2 {margin-top:0}
+.policy h3 {margin-top:1.5rem}
+.policy p,.policy dd {line-height:1.65}
+.policy dt {font-weight:700; overflow-wrap:anywhere}
+.policy dd {margin:0 0 1rem}
+.policy a {text-decoration:underline; overflow-wrap:anywhere}
+.reset span {font-size:.875rem}

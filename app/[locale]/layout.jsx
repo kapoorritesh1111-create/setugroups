@@ -1,5 +1,6 @@
 import Header from '../(sections)/components/Header';
 import Footer from '../(sections)/components/Footer';
+import { CookieNotice } from '../(sections)/components/CookieNotice';
 import StructuredData from '../(sections)/components/StructuredData';
 import '../globals.css';
 import { notFound } from 'next/navigation';
@@ -38,6 +39,7 @@ export default async function LocaleLayout({ children, params }) {
           <main id="main-content" tabIndex={-1}>{children}</main>
           <Footer locale={locale} />
           <StructuredData />
+          <CookieNotice locale={locale} />
         </div>
       </body>
     </html>
