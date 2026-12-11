@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import s from './home.module.css';
+import HeroMotion from './hero-motion';
 import { languageAlternates, localeTag } from '../../i18n-config';
 import { products as productDetails, tr } from '../../data/interior.mjs';
 
@@ -117,7 +118,7 @@ export default async function HomePage({params}){
        <a href="https://tech.setugroups.com/" className={s.secondary}>{t.hireTech}</a>
       </div>
      </div>
-     <div className={s.heroImage}><Picture priority asset="/story/bridge-sculpture.webp" alt=""/></div>
+     <HeroMotion locale={locale} />
     </div>
     <dl className={s.stats}>{['25+','10+',globalStat[locale]||globalStat.en].map((v,i)=><div key={v}><dt>{v}</dt><dd>{t.stats[i]}</dd></div>)}</dl>
    </div>
