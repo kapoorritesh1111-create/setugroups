@@ -61,7 +61,7 @@ export function BusinessPhones({ locale = 'en' }) {
   const t = copy[locale] ?? copy.en;
   return <ul className={styles.businessPhones} aria-label={t.phones}>
     <li><a href="tel:+17069936121" aria-label={`${t.us}: +1 706-993-6121`}><RegionFlag country="us"/>+1 706-993-6121</a></li>
-    <li><a href="tel:+995551156868" aria-label={`${t.ge}: +995 551 156 868`}><RegionFlag country="ge"/>+995 551 156 868</a></li>
+    <li><a href="tel:+995551156858" aria-label={`${t.ge}: +995 551 15 68 58`}><RegionFlag country="ge"/>+995 551 15 68 58</a></li>
   </ul>;
 }
 
