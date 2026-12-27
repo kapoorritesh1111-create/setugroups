@@ -1,5 +1,9 @@
 // Georgian and Russian editorial copy, keyed to the English source string.
 export const interiorLocales = {
+  "Communication & Collaboration": ["კომუნიკაცია და თანამშრომლობა", "Коммуникация и совместная работа"],
+  "One place to work together.": ["ერთი სივრცე ერთად მუშაობისთვის.", "Одно пространство для совместной работы."],
+  "Bring business email, calendars, meetings, files, contacts, team chat and assistive AI together, with a connected experience for SETU Flow users.": ["გააერთიანეთ საქმიანი ელფოსტა, კალენდრები, შეხვედრები, ფაილები, კონტაქტები, გუნდური ჩატი და AI ასისტენტი SETU Flow-ს მომხმარებლებისთვის ინტეგრირებულ გარემოში.", "Объедините деловую почту, календари, встречи, файлы, контакты, командный чат и ИИ-помощника в единой среде с интеграцией для пользователей SETU Flow."],
+  "SETU Workspace three-dimensional brand emblem": ["SETU Workspace-ის სამგანზომილებიანი ბრენდის სიმბოლო", "Трёхмерная эмблема SETU Workspace"],
   "Enterprise Transformation": [
     "საწარმოს ტრანსფორმაცია",
     "Трансформация предприятий"
@@ -420,9 +424,9 @@ export const interiorLocales = {
     "სხვადასხვა ამოცანა. ერთიანი ხედვა.",
     "Разные задачи. Единый взгляд."
   ],
-  "Purpose-built platforms for sales and trade, workforce operations, and multilingual invoicing.": [
-    "სპეციალურად შექმნილი პლატფორმები გაყიდვებისთვის, ვაჭრობისთვის, გუნდის მართვისა და მრავალენოვანი ინვოისებისთვის.",
-    "Специализированные платформы для продаж и торговли, управления командой и многоязычных счетов."
+  "Purpose-built platforms for sales and trade, team collaboration, workforce operations and multilingual invoicing.": [
+    "სპეციალურად შექმნილი პლატფორმები გაყიდვებისთვის, ვაჭრობისთვის, გუნდის თანამშრომლობისა და მართვისთვის და მრავალენოვანი ინვოისებისთვის.",
+    "Специализированные платформы для продаж и торговли, совместной работы, управления персоналом и многоязычных счетов."
   ],
   "Expertise": [
     "ექსპერტიზა",

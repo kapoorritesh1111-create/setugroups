@@ -67,7 +67,7 @@ const words = {
   final:['Создадим будущее','вместе.','Меняете работу предприятия, развиваете бизнес или начинаете что-то новое? Давайте обсудим задачу.','Связаться с нами'],
  }
 };
-const products=[['SETU Flow','setu-flow','flow'],['SETU Track','setu-track','track'],['Finaveli','finaveli','finaveli']];
+const products=[['SETU Flow','setu-flow','flow'],['SETU Workspace','setu-workspace','workspace'],['SETU Track','setu-track','track'],['Finaveli','finaveli','finaveli']];
 const services=['enterprise-transformation','applied-ai-automation','product-engineering','program-delivery'];
 const markets=[['packaging-manufacturing','packaging'],['global-trade','trade'],['accounting-professional-services','accounting'],['enterprise-technology','enterprise']];
 const homeTitles={
@@ -130,8 +130,8 @@ export default async function HomePage({params}){
     <div className={s.productGrid}>
      {products.map(([name,slug,asset],i)=><article className={s.productCard} data-product={asset} key={slug}>
       <div className={s.productCopy}>
-       <span className={s.productKicker}>{t.titles[i]}</span>
-       <h3 className={s.productName}><img src={asset==='finaveli'?'/ecosystem/finaveli-icon-3d.webp':asset==='track'?'/ecosystem/track-mark-v3.webp':`/ecosystem/${asset}-mark.${asset==='flow'?'svg':'webp'}`} alt="" width="38" height="38" loading="lazy"/>{name}</h3><p>{t.descriptions[i]}</p>
+       <span className={s.productKicker}>{asset==='workspace'?tr(locale,productDetails[slug].eyebrow):t.titles[i===0?0:i-1]}</span>
+       <h3 className={s.productName}><img src={asset==='finaveli'?'/ecosystem/finaveli-icon-3d.webp':asset==='track'?'/ecosystem/track-mark-v3.webp':asset==='workspace'?productDetails[slug].mark:`/ecosystem/${asset}-mark.${asset==='flow'?'svg':'webp'}`} alt="" width="38" height="38" loading="lazy"/>{name}</h3><p>{asset==='workspace'?tr(locale,productDetails[slug].description):t.descriptions[i===0?0:i-1]}</p>
        <Link href={path('/products/'+slug)} className={s.textLink}>{t.discover} {name} <Arrow/></Link>
       </div>
       <div className={s.productArt}><Picture asset={asset==='finaveli'?'/ecosystem/finaveli.webp':productDetails[slug].image} alt={asset==='finaveli'?(productAlt[locale]||productAlt.en)(name):tr(locale,productDetails[slug].alt)} /></div>

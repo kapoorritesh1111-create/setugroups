@@ -63,6 +63,7 @@ export default function CompanyUniverse({ locale }) {
       <p className={styles.universeRelated}>
         {t.more}: <Link href={`/${locale}/industries/global-trade`}>SETU Trade</Link>
         {' · '}<Link href={`/${locale}/products/setu-track`}>SETU Track</Link>
+        {' · '}<Link href={`/${locale}/products/setu-workspace`}>SETU Workspace</Link>
       </p>
     </section>
   );

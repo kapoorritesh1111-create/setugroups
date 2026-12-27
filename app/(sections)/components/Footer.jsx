@@ -8,7 +8,7 @@ export default function Footer({locale='en'}) {
  const t=chrome[locale]||chrome.en;
  const f=t.footer;
  const groups=[
-  [t.nav[0],[['SETU Flow','/products/setu-flow'],['SETU Track','/products/setu-track'],['Finaveli','/products/finaveli']]],
+  [t.nav[0],[['SETU Flow','/products/setu-flow'],['SETU Workspace','/products/setu-workspace'],['SETU Track','/products/setu-track'],['Finaveli','/products/finaveli']]],
   [t.nav[1],[[f[0],'/expertise/enterprise-transformation'],[f[1],'/expertise/product-engineering'],[f[2],'/expertise/applied-ai-automation']]],
   [t.nav[3],[[f[3],'/company#our-story'],[f[4],'/company#founder'],[f[5],'/contact']]],
   [f[6],[[t.nav[2],'/industries'],[f[7],'/case-studies'],[f[8],'/newsroom']]]

@@ -55,6 +55,19 @@ export const products = {
     ],
     related: ['/industries/packaging-manufacturing', '/industries/global-trade', '/innovation'],
   },
+  'setu-workspace': {
+    title: ['SETU Workspace', 'SETU Workspace'],
+    mark: '/ecosystem/workspace/workspace-icon.webp',
+    eyebrow: ['Communication & Collaboration', 'संचार और सहयोग'],
+    heading: ['One place to work together.', 'मिलकर काम करने की एक जगह।'],
+    description: ['Bring business email, calendars, meetings, files, contacts, team chat and assistive AI together, with a connected experience for SETU Flow users.', 'व्यावसायिक ईमेल, कैलेंडर, मीटिंग, फ़ाइलें, संपर्क, टीम चैट और सहायक AI को एक साथ लाएँ, SETU Flow उपयोगकर्ताओं के लिए जुड़े अनुभव के साथ।'],
+    image: '/ecosystem/workspace/emblem.webp',
+    width: 1200,
+    height: 800,
+    alt: ['SETU Workspace three-dimensional brand emblem', 'SETU Workspace का त्रिआयामी ब्रांड चिह्न'],
+    external: 'https://mail.setuflowcrm.com/',
+    related: ['/products/setu-flow', '/innovation'],
+  },
   'setu-track': {
     title: ['SETU Track', 'SETU Track'],
     mark: '/ecosystem/track-mark-v3.webp',
@@ -199,7 +212,7 @@ export const indexes = {
   products: {
     title: labels.products,
     heading: ['Different challenges. One connected vision.', 'चुनौतियाँ अलग। दृष्टि एक।'],
-    description: ['Purpose-built platforms for sales and trade, workforce operations, and multilingual invoicing.', 'बिक्री और व्यापार, कार्यबल संचालन और बहुभाषी इनवॉइस के लिए बनाए गए प्लेटफ़ॉर्म।'],
+    description: ['Purpose-built platforms for sales and trade, team collaboration, workforce operations and multilingual invoicing.', 'बिक्री और व्यापार, टीम सहयोग, कार्यबल संचालन और बहुभाषी इनवॉइस के लिए बनाए गए प्लेटफ़ॉर्म।'],
   },
   expertise: {
     title: labels.expertise,

@@ -1,0 +1,52 @@
+.page{--violet:#5c20ba;--pale:#eee3ff}
+.wrap{width:min(100% - clamp(36px,8vw,112px),1200px);margin-inline:auto}
+.hero{background:radial-gradient(ellipse at 79% 48%,#39306b 0%,#211d43 34%,#121c31 72%);color:#ffffff;overflow:hidden;border-top:1px solid #ffffff18}
+.breadcrumb{display:flex;flex-wrap:wrap;gap:9px;color:#d2d4e7;font-size:.81rem;padding-top:30px}
+.breadcrumb a{text-decoration:underline;text-underline-offset:3px}
+.heroGrid{display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);align-items:center;min-height:560px;gap:clamp(24px,5vw,80px);padding:48px 0 72px}
+.brand{display:flex;align-items:center;gap:13px;font-family:Manrope,Inter,system-ui,sans-serif;font-size:1.2rem;font-weight:760;letter-spacing:-.02em}
+.brand img{border-radius:12px;box-shadow:0 4px 18px #0003;flex-shrink:0}
+.hero h1,.page h2{font-family:Manrope,Inter,SetuDevanagari,SetuGeorgian,system-ui,sans-serif;letter-spacing:-.05em;font-weight:730;line-height:1.12;text-wrap:balance;margin:0}
+.hero h1{font-size:clamp(2.8rem,5.1vw,5rem);margin-top:25px}
+.heroCopy>p{font-size:clamp(1rem,1.8vw,1.16rem);line-height:1.75;color:#d1d0e8;margin:22px 0 0;max-width:54ch}
+.actions{display:flex;align-items:stretch;gap:12px;flex-wrap:wrap;margin-top:29px}
+.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:12px 20px;border-radius:7px;border:1px solid transparent;font-size:.9rem;line-height:1.35;font-weight:740}
+.primary{color:#241640;background:#e7d9ff}.primary:hover{background:#fff}
+.secondary{color:#fff;border-color:#a5a1c0;background:#ffffff08}.secondary:hover{background:#ffffff15}
+.heroNote{display:flex;gap:8px;align-items:center;font-size:.83rem;color:#d3c5ef;margin-top:23px}.heroNote span{height:7px;width:7px;border-radius:50%;background:#a9e7d8;box-shadow:0 0 12px #a9e7d8}
+.stage{display:flex;position:relative;flex-direction:column;align-items:center;justify-content:center;isolation:isolate;min-width:0;padding:4px 0 12px}
+.stageHalo{position:absolute;inset:2% 8% 10%;z-index:-1;border-radius:50%;background:radial-gradient(ellipse,#9266c94a,transparent 66%);pointer-events:none}
+.emblem{width:100%;height:auto;filter:drop-shadow(0 20px 32px #0005)}
+.dock{display:flex;gap:clamp(5px,1.1vw,13px);padding:clamp(10px,1.4vw,16px);align-items:center;max-width:100%;border:1px solid #ffffff32;border-radius:20px;background:#c5b2fc16;box-shadow:0 15px 32px #100c2a50;backdrop-filter:blur(14px);margin-top:-8px}
+.dock .icon{width:clamp(30px,3.55vw,48px);height:auto;flex-shrink:1;min-width:0}
+.icon{border-radius:22%;object-fit:contain;box-shadow:0 6px 18px #211b5530;display:block}
+.apps,.connections{padding:clamp(56px,7.4vw,105px) 0;background:var(--bg);color:var(--fg)}
+.kicker{color:var(--accent-ink,var(--muted));font-weight:730;font-size:.74rem;text-transform:uppercase;letter-spacing:.15em;margin:0 0 12px}
+.page h2{font-size:clamp(2rem,4.2vw,3.5rem);max-width:20ch}
+.intro{max-width:67ch;line-height:1.7;font-size:1.08rem;color:var(--muted);margin:17px 0 0}
+.appGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;list-style:none;padding:0;margin:30px 0 0}
+.appCard{min-width:0;padding:24px;display:flex;flex-direction:column;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-sm)}
+.appCard:last-child{grid-column:span 2;background:linear-gradient(120deg,var(--surface),var(--surface-2))}
+.appCard h3,.connectionCopy h3{font-family:Manrope,Inter,SetuDevanagari,SetuGeorgian,system-ui,sans-serif;font-size:1.3rem;letter-spacing:-.025em;margin:17px 0 8px;line-height:1.3}
+.appCard p,.connectionCopy p{line-height:1.65;color:var(--muted);margin:0;font-size:.95rem}
+.connections{background:var(--surface-2);border-top:1px solid var(--border)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:32px}
+.team,.flow{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;min-width:0}
+.connectionArt,.bridgeArt{height:204px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse,#f7f1ff,#e1d8f7);overflow:hidden}
+.connectionArt img{width:auto;height:90%;max-width:90%;object-fit:contain}
+.bridgeArt{background:radial-gradient(ellipse,#f0f5ff,#d6e2f6);gap:18px}
+.bridgeArt img{object-fit:contain;max-width:27%}.bridgeArt img:first-child{border-radius:15px;box-shadow:0 6px 18px #211b5530}
+.bridge{color:#566789;font-size:1.12rem;letter-spacing:.08em;white-space:nowrap}
+.bridge b{font-size:1.5rem;color:#5c20ba}
+.connectionCopy{padding:25px}.connectionCopy h3{margin-top:0;font-size:1.55rem}
+.link{color:var(--link-ink);font-weight:720;display:inline-flex;align-items:center;gap:8px;line-height:1.4;min-height:44px;margin-top:12px}.link:hover{text-decoration:underline}
+.notice{border-inline-start:3px solid #8054c8;padding-left:12px;color:var(--muted);font-size:.85rem;line-height:1.65;margin:21px 0 0;max-width:90ch}
+.final{background:#1b1836;color:#fff;padding:clamp(62px,7vw,96px) 0;text-align:center}
+.final h2{max-width:none}.final p{max-width:55ch;color:#d8cce9;line-height:1.7;margin:18px auto 0;font-size:1.08rem}.final .actions{justify-content:center}
+:global([data-theme=dark]) .connectionArt{background:radial-gradient(ellipse,#46366c,#292044)}
+:global([data-theme=dark]) .bridgeArt{background:radial-gradient(ellipse,#37435f,#202944)}
+:global([data-theme=dark]) .bridge{color:#a3b7dd}:global([data-theme=dark]) .bridge b{color:#d1baff}
+.page:lang(ka) h1,.page:lang(ka) h2,.page:lang(hi) h1,.page:lang(hi) h2{letter-spacing:-.02em}
+@media(max-width:970px){.appGrid{grid-template-columns:repeat(3,minmax(0,1fr))}.appCard:last-child{grid-column:span 3}.heroGrid{min-height:480px}}
+@media(max-width:720px){.heroGrid{grid-template-columns:1fr;padding:38px 0 44px;min-height:0;gap:18px}.stage{max-width:540px;width:100%;margin:auto}.dock .icon{width:clamp(29px,8.4vw,48px)}.appGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.appCard:last-child{grid-column:span 2}.appCard{padding:18px}.appCard .icon{width:52px;height:52px}.two{grid-template-columns:1fr}.connectionArt,.bridgeArt{height:170px}.hero h1{font-size:clamp(2.5rem,9vw,4.2rem)}}
+@media(max-width:365px){.actions{flex-direction:column}.appCard{padding:14px}.appCard h3{font-size:1.17rem}.appCard p{font-size:.88rem}.dock{gap:5px;padding:8px}}

@@ -6,16 +6,17 @@ import s from './home.module.css';
 const scenes = [
  { name: 'SETU Groups', src: '/story/setu-universe-office-track-v3-1672.webp', brand: true },
  { name: 'SETU Flow', src: '/hero/flow-markets.webp' },
+ { name: 'SETU Workspace', src: '/ecosystem/workspace/emblem.webp' },
  { name: 'SETU Track', src: '/ecosystem/track-workspace-v3.webp' },
  { name: 'Finaveli', src: '/ecosystem/finaveli.webp' },
  { name: 'SETU Trade · Roohted', src: '/hero/trade-roohted.webp' },
 ];
 
 const local = {
- en: { play: 'Play motion', pause: 'Pause motion', captions: ['The SETU ecosystem', 'Market activity and follow-ups', 'Project time and approvals', 'From workspace to invoice PDF', 'Packaging artwork and export planning'] },
- hi: { play: 'एनिमेशन चलाएँ', pause: 'एनिमेशन रोकें', captions: ['SETU का उत्पाद परिवार', 'बाज़ार की गतिविधियाँ और फ़ॉलो-अप', 'प्रोजेक्ट का समय और स्वीकृतियाँ', 'वर्कस्पेस से चालान PDF तक', 'पैकेजिंग डिज़ाइन और निर्यात योजना'] },
- ka: { play: 'ანიმაციის ჩართვა', pause: 'ანიმაციის შეჩერება', captions: ['SETU-ს ეკოსისტემა', 'ბაზრის აქტივობა და შემდგომი ნაბიჯები', 'პროექტზე დახარჯული დრო და დამტკიცება', 'სამუშაო სივრციდან ინვოისის PDF-მდე', 'შეფუთვის დიზაინი და ექსპორტის დაგეგმვა'] },
- ru: { play: 'Включить анимацию', pause: 'Приостановить анимацию', captions: ['Экосистема SETU', 'Активность на рынках и последующие действия', 'Учёт времени по проектам и согласование', 'От рабочего пространства до счёта в PDF', 'Дизайн упаковки и планирование экспорта'] },
+ en: { play: 'Play motion', pause: 'Pause motion', captions: ['The SETU ecosystem', 'Market activity and follow-ups', 'One place to work together', 'Project time and approvals', 'From workspace to invoice PDF', 'Packaging artwork and export planning'] },
+ hi: { play: 'एनिमेशन चलाएँ', pause: 'एनिमेशन रोकें', captions: ['SETU का उत्पाद परिवार', 'बाज़ार की गतिविधियाँ और फ़ॉलो-अप', 'मिलकर काम करने की एक जगह', 'प्रोजेक्ट का समय और स्वीकृतियाँ', 'वर्कस्पेस से चालान PDF तक', 'पैकेजिंग डिज़ाइन और निर्यात योजना'] },
+ ka: { play: 'ანიმაციის ჩართვა', pause: 'ანიმაციის შეჩერება', captions: ['SETU-ს ეკოსისტემა', 'ბაზრის აქტივობა და შემდგომი ნაბიჯები', 'ერთი სივრცე ერთად მუშაობისთვის', 'პროექტზე დახარჯული დრო და დამტკიცება', 'სამუშაო სივრციდან ინვოისის PDF-მდე', 'შეფუთვის დიზაინი და ექსპორტის დაგეგმვა'] },
+ ru: { play: 'Включить анимацию', pause: 'Приостановить анимацию', captions: ['Экосистема SETU', 'Активность на рынках и последующие действия', 'Одно пространство для совместной работы', 'Учёт времени по проектам и согласование', 'От рабочего пространства до счёта в PDF', 'Дизайн упаковки и планирование экспорта'] },
 };
 
 export default function HeroMotion({ locale }) {

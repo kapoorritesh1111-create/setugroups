@@ -2,7 +2,7 @@ import {i18n, languageAlternates} from '../i18n-config';
 import {groups} from '../data/interior.mjs';
 
 const routes = [
- '', '/products', '/products/setu-flow', '/products/setu-track', '/products/finaveli',
+ '', '/products', '/products/setu-flow', '/products/setu-workspace', '/products/setu-track', '/products/finaveli',
  '/solutions', '/expertise', '/expertise/enterprise-transformation', '/expertise/cloud-atlassian',
  '/expertise/applied-ai-automation', '/expertise/product-engineering', '/expertise/program-delivery',
  '/industries', '/industries/packaging-manufacturing', '/industries/global-trade',

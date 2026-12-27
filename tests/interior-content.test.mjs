@@ -9,7 +9,7 @@ const routePaths = [
 ];
 
 test('interior route content is complete in all four languages', () => {
-  assert.equal(routePaths.length, 24);
+  assert.equal(routePaths.length, 25);
   for (const path of routePaths) {
     const page = getPage(path);
     assert(page, path);
@@ -39,7 +39,7 @@ test('Finaveli calls out web access, offline backup, languages and isolated clie
 
 test('every translated editorial string has valid Georgian and Russian copy', () => {
   const pairs = new Map();
-  const brands = new Set(['SETU Flow', 'SETU Track', 'Finaveli', 'SETU Guru']);
+  const brands = new Set(['SETU Flow', 'SETU Track', 'Finaveli', 'SETU Guru', 'SETU Workspace']);
 
   function collect(node) {
     if (Array.isArray(node)) {
@@ -52,7 +52,7 @@ test('every translated editorial string has valid Georgian and Russian copy', ()
   }
   collect(labels);
   for (const route of routePaths) collect(getPage(route));
-  assert.equal(pairs.size, 180);
+  assert.equal(pairs.size, 185);
   for (const [source, pair] of pairs) {
     if (brands.has(source)) continue;
     assert.match(tr('ka', pair), /\p{Script=Georgian}/u, source);

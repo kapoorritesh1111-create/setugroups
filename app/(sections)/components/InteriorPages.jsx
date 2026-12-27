@@ -155,7 +155,7 @@ export function CatalogPage({ locale, name }) {
           <h2 className={styles.srOnly} id="catalog-title">{tr(locale, index.title)}</h2>
           <div className={styles.catalog}>
             {Object.entries(groups[name]).map(([slug, entry]) => (
-              <article key={slug} className={`${styles.card} ${slug === 'setu-flow' ? styles.featured : ''}`}>
+              <article key={slug} className={`${styles.card} ${['setu-flow', 'setu-workspace'].includes(slug) ? styles.featured : ''} ${slug === 'setu-workspace' ? styles.workspaceCard : ''}`}>
                 <Link href={`/${locale}${path}/${slug}`} className={styles.cardLink}>
                   <div className={styles.cardContent}>
                     {entry.eyebrow && <p className={styles.cardMeta}>{tr(locale, entry.eyebrow)}</p>}

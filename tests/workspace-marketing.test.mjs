@@ -1,0 +1,47 @@
+import { readFileSync, existsSync } from 'node:fs';
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { products, tr } from '../data/interior.mjs';
+
+const route='/products/setu-workspace';
+const page=readFileSync(new URL('../app/[locale]/products/setu-workspace/page.jsx',import.meta.url),'utf8');
+const read=(relative)=>readFileSync(new URL(relative,import.meta.url),'utf8');
+test('Workspace catalog entry is localized, placed after Flow, and uses approved brand paths',()=>{
+  assert.deepEqual(Object.keys(products).slice(0,2),['setu-flow','setu-workspace']);
+  const row=products['setu-workspace'];
+  for (const locale of ['en','hi','ka','ru']) {
+    for (const field of ['title','description','heading','eyebrow','alt']) assert.ok(tr(locale,row[field]));
+  }
+  for(const asset of [row.mark,row.image])assert.ok(existsSync(new URL('../public'+asset,import.meta.url)));
+  assert.equal(row.external,'https://mail.setuflowcrm.com/');
+});
+test('marketing route contains all seven module assets and no promise of live transcription',()=>{
+  for (const module of ['mail','calendar','meet','drive','people','chat','guru']) {
+    assert.ok(page.includes("'"+module+"'"));
+    assert.ok(existsSync(new URL('../public/ecosystem/workspace/'+module+'.png',import.meta.url)));
+  }
+  assert.doesNotMatch(page,/transcrib|recorded|unlimited/iu);
+  assert.ok(page.includes('https://www.setuflowcrm.com/features/setu-workspace'));
+  assert.ok(read('../app/sitemap.js').includes(route));
+  assert.ok(read('../app/[locale]/workspace/page.jsx').includes(route));
+  assert.ok(read('../app/(sections)/components/Footer.jsx').includes(route));
+});
+test('digital card points to SETU Groups Workspace, retains identity, and refreshes only its cache',()=>{
+  const card=read('../public/card/ritesh.html');
+  assert.ok(card.includes('https://www.setugroups.com/products/setu-workspace'));
+  assert.ok(card.includes('assets/workspace-hd.png'));
+  assert.ok(card.includes('https://www.setugroups.com/card/ritesh.html'));
+  assert.ok(card.includes('Ritesh_Kapoor.vcf'));
+  assert.ok(card.includes('assets/card-qr.png'));
+  assert.ok(card.includes('https://tech.setugroups.com/'));
+  assert.ok(card.includes('https://www.setuflowcrm.com/'));
+  const cardProducts=[...card.matchAll(/<a class="product(?: flagship)?"[^>]*>.*?<b>(.*?)<\/b>/g)].map(([,title])=>title);
+  assert.deepEqual(cardProducts,['SETU Tech','SETU Flow','Finaveli','SETU Workspace','SETU Trade','SETU Track']);
+
+  const worker=read('../public/card/sw.js');
+  assert.ok(worker.includes("CACHE='setu-ritesh-card-v2'"));
+  assert.ok(worker.includes('assets/workspace-hd.png'));
+  const manifest=JSON.parse(read('../public/card/manifest.webmanifest'));
+  assert.equal(manifest.id,'/card/ritesh.html');
+  assert.equal(manifest.scope,'./');
+});
