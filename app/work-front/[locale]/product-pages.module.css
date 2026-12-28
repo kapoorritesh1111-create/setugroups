@@ -127,3 +127,44 @@
 .coraIdentityRow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .coraIdentityRow .coraCharacter{width:clamp(100px,12vw,158px);height:auto;aspect-ratio:1;object-fit:contain}
 @media(max-width:560px){.coraIdentityRow .coraCharacter{width:105px}}
+
+/* Editorial product pages: smaller heads, plain surfaces and real sample UI. */
+.hero{background:var(--surface-2);color:var(--fg);padding:32px 0 40px;border-bottom:1px solid var(--border)}
+.hero h1{font-size:clamp(2.15rem,4.1vw,3.6rem);line-height:1.12;max-width:25ch}
+.hero>div>p:not(.kicker){font-size:1.04rem;line-height:1.65;color:var(--muted);margin-top:14px}
+.hero .kicker{font-size:.75rem;letter-spacing:.03em;color:var(--link-ink)}
+.hero .breadcrumb{font-size:.74rem;color:var(--muted);margin-bottom:20px}
+.hero .primary,.hero[data-page="cora"] .primary{background:#5c2bb8;color:white;box-shadow:0 3px 7px #4f1ca320;border-radius:8px}
+.hero .secondary{background:var(--surface);color:var(--fg);border-color:var(--border);border-radius:8px}
+.hero[data-page="cora"]{background:var(--surface-2);color:var(--fg);border-bottom:1px solid var(--border)}
+.hero[data-page="cora"]>div>p:not(.kicker),.hero[data-page="cora"] .breadcrumb{color:var(--muted)}
+.hero[data-page="cora"] .kicker{color:var(--link-ink)}
+:global([data-theme=dark]) .hero{background:var(--surface-2);border-color:var(--border);color:var(--fg)}
+:global([data-theme=dark]) .hero>div>p:not(.kicker),:global([data-theme=dark]) .hero .breadcrumb{color:var(--muted)}
+.page h2{font-size:clamp(1.65rem,2.7vw,2.35rem);line-height:1.22}
+.section,.sectionAlt,.ctaBand{padding:clamp(40px,4.6vw,68px) 0}
+.mailShowcase{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:32px;align-items:center;margin-bottom:38px}
+.mailShowcase h2{margin-top:12px}.mailShowcase .badge{margin-top:16px}
+.mailShowcase figure{margin:0}
+.mailShowcase a{display:block;border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.mailShowcase figure img{display:block;width:100%;height:auto}
+.mailShowcase figcaption{margin-top:9px;color:var(--muted);font-size:.78rem;line-height:1.4;text-align:center}
+.features{gap:0 28px;border-top:1px solid var(--border)}
+.feature{display:grid;grid-template-columns:44px minmax(0,1fr);gap:13px;align-items:start;border:0;border-bottom:1px solid var(--border);border-radius:0;box-shadow:none;background:none;padding:18px 0}
+.feature .icon{width:44px;height:44px;border-radius:11px}
+.feature>div:last-child{padding:0}.feature h2{font-size:1.27rem;margin-top:5px}
+.feature p{font-size:.91rem;margin-top:7px}
+.coraTile{background:var(--surface-2);padding:20px;border-radius:12px}
+.coraTile h2{font-size:1.4rem}
+.coraShowcase{align-items:center}
+.coraShowcase .coraCharacter{width:100px}
+.contactLayout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(25px,5vw,65px)}
+.contactPrimary{background:var(--surface-2);border-radius:12px;border:1px solid var(--border);padding:clamp(22px,3vw,38px)}
+.contactPrimary p,.contactSecondary p{font-size:.97rem;line-height:1.65;color:var(--muted);margin:13px 0}
+.contactPrimary .soloNote{padding:0;border:0;background:none;color:var(--fg);font-size:.9rem}
+.contactSecondary{display:grid;gap:22px}
+.contactSecondary article{padding:12px 0;border-top:1px solid var(--border)}
+.contactSecondary .textLink{margin-right:16px}
+@media(max-width:760px){.mailShowcase,.contactLayout{grid-template-columns:minmax(0,1fr)}.mailShowcase{gap:19px;margin-bottom:24px}.features{grid-template-columns:minmax(0,1fr)}}
+.mailShowcase picture{display:block;width:100%;line-height:0}
+@media(max-width:560px){.mailShowcase figure{max-width:370px;margin-inline:auto}}

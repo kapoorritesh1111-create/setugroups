@@ -71,6 +71,8 @@ test('dedicated hosts serve the four real product paths without changing corpora
  assert.equal(isGeorgianPublicAsset('/ecosystem/workspace/cora.svg'),true);
  assert.equal(isGeorgianPublicAsset('/ecosystem/workspace/cora-pilot-sample.png'),true);
  assert.equal(isGeorgianPublicAsset('/ecosystem/workspace/cora-spark-3d.webp'),true);
+ assert.equal(isGeorgianPublicAsset('/ecosystem/workspace/mail-pilot-sample.png'),true);
+ assert.equal(isGeorgianPublicAsset('/ecosystem/workspace/mail-mobile-sample.png'),true);
  assert.equal(isGeorgianPublicAsset('/ecosystem/workspace/cora-private.png'),false);
  assert.equal(isGeorgianPublicAsset('/ecosystem/workspace/cora-debug.svg'),false);
 });

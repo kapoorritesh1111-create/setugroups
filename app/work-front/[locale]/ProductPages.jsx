@@ -34,11 +34,14 @@ function Features({locale}){
  const t=siteCopy(locale),m=marketingCopy(locale),story=storyCopy(locale),cora=coraCopy(locale);
  return <>
  <Header locale={locale} page="features" title={story.featuresTitle} body={story.featuresIntro}><CTA>{m.primary}</CTA><CTA href={'/'+locale+'/pricing'} secondary>{t.seePlans}</CTA></Header>
- <section className={styles.section}><div className={styles.wrap}><div className={styles.features}>
-  {t.featureDetails.map(([name,desc],i)=><article key={name} className={styles.feature}>
-   <div className={styles.featureVisual} data-app={iconNames[i]}><Image unoptimized src={`/ecosystem/workspace/${iconNames[i]}.png`} width={92} height={92} alt="" className={styles.icon}/></div>
+ <section className={styles.section}><div className={styles.wrap}><div className={styles.mailShowcase}>
+  <div><Image unoptimized src="/ecosystem/workspace/mail.png" width={54} height={54} alt="" className={styles.icon}/><Heading title={t.featureDetails[0][0]} body={t.featureDetails[0][1]}/><span className={styles.badge}>{m.apps[0][3]}</span></div>
+  <figure><a href="/ecosystem/workspace/mail-pilot-sample.png" target="_blank" rel="noreferrer"><picture><source media="(max-width: 560px)" srcSet="/ecosystem/workspace/mail-mobile-sample.png" width={390} height={510}/><Image unoptimized src="/ecosystem/workspace/mail-pilot-sample.png" width={1180} height={690} alt={story.mailCaption}/></picture></a><figcaption>{story.mailCaption}</figcaption></figure>
+ </div><div className={styles.features}>
+  {t.featureDetails.slice(1).map(([name,desc],index)=>{const i=index+1;return <article key={name} className={styles.feature}>
+   <Image unoptimized src={`/ecosystem/workspace/${iconNames[i]}.png`} width={48} height={48} alt="" className={styles.icon}/>
    <div><span className={styles.badge}>{m.apps[i][3]}</span><h2>{name}</h2><p>{desc}</p></div>
-  </article>)}
+  </article>})}
   </div><div className={styles.coraTile}><Image unoptimized src="/ecosystem/workspace/cora.svg" width={84} height={84} alt=""/><div><h2>{cora.title}</h2><p>{cora.body}</p><a className={styles.textLink} href={'/'+locale+'/cora'}>{t.meetCora} <Arrow/></a></div></div>
   </div></section>
  <section className={styles.sectionAlt}><div className={styles.wrap}><CrmAddon copy={t}/></div></section>
@@ -89,9 +92,12 @@ function Contact({locale}){
  const ctas=[[standaloneRequest,t.contactApply],[signIn,t.contactExisting],[groups+'/'+locale+'/contact',t.contactCompany]];
  return <>
  <Header locale={locale} page="contact" title={story.contactTitle} body={story.contactIntro}><CTA>{m.primary}</CTA><CTA href={'/'+locale+'/pricing'} secondary>{t.seePlans}</CTA></Header>
- <section className={styles.section}><div className={styles.wrap}><p className={styles.soloNote}>{story.soloNote}</p><div className={styles.providers}>
-  {t.contactCards.map(([name,desc],i)=><article key={name} className={i===0?styles.contactFeatured:''}><h2>{name}</h2><p>{desc}</p><CTA href={ctas[i][0]}>{ctas[i][1]}</CTA>{i===1&&<a className={styles.textLink} href={connected}>{t.crmExisting} <Arrow/></a>}</article>)}
- </div></div></section>
+ <section className={styles.section}><div className={styles.wrap}>
+  <div className={styles.contactLayout}>
+   <div className={styles.contactPrimary}><h2>{t.contactCards[0][0]}</h2><p>{t.contactCards[0][1]}</p><p className={styles.soloNote}>{story.soloNote}</p><CTA href={ctas[0][0]}>{ctas[0][1]}</CTA></div>
+   <div className={styles.contactSecondary}>{t.contactCards.slice(1).map(([name,desc],idx)=>{const i=idx+1;return <article key={name}><h3>{name}</h3><p>{desc}</p><a className={styles.textLink} href={ctas[i][0]}>{ctas[i][1]} <Arrow/></a>{i===1&&<a className={styles.textLink} href={connected}>{t.crmExisting} <Arrow/></a>}</article>})}</div>
+  </div>
+ </div></section>
  <FAQ locale={locale}/>
  </>;
 }

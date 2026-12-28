@@ -109,10 +109,11 @@ test('inclusive story for individuals, freelancers, small teams and businesses i
   assert.ok(t.audiences.every(a=>a.length===5));
   assert.ok(t.soloFaq.length===2&&t.soloNote.length>0);
  }
- assert.match(storyCopies.en.heroBody,/Start with yourself/);
+ assert.match(storyCopies.en.heroBody,/for yourself, freelance work or your team/);
  assert.match(storyCopies.en.soloFaq[1],/no separate free plan announced/);
  assert.match(src,/story\.audiences\.map/);
- assert.match(src,/story\.visualLabel/);
+ assert.match(src,/story\.mailCaption/);
+ assert.match(src,/mail-pilot-sample\.png/);
  assert.match(src,/starterMarkets\.map/);
  assert.match(src,/story\.setup\.map/);
  assert.match(src,/id="use-cases"/);
@@ -132,6 +133,7 @@ test('Cora preview shows actual synthetic pilot UI and bounded guidance in every
  assert.match(coraCopies.en.steps[2][1],/never sends a message or changes your workspace/);
  assert.match(src,/cora-pilot-sample\.png/);
  assert.match(src,/cora\.caption/);
+ assert.match(src,/cora\.details\.map/);
  const page=read('../app/work-front/[locale]/ProductPages.jsx');
  assert.match(page,/cora-pilot-sample\.png/);
  assert.match(page,/cora\.caption/);
@@ -150,4 +152,17 @@ test('Connected Spark accents the Cora story without replacing the actual pilot 
  const page=read('../app/work-front/[locale]/ProductPages.jsx');
  assert.match(page,/cora-spark-3d\.webp/);
  assert.match(page,/cora-pilot-sample\.png/);
+});
+
+test('actual mailbox sample is the prominent product visual; no provider branding',()=>{
+ const asset=readFileSync(new URL('../public/ecosystem/workspace/mail-pilot-sample.png',import.meta.url));
+ assert.ok(asset.length>10000);
+ assert.match(src,/mail-pilot-sample\.png/);
+ assert.match(src,/mail-mobile-sample\.png/);
+ assert.match(src,/story\.mailCaption/);
+ assert.doesNotMatch(src,/OpenAI/);
+ for(const [locale,t] of Object.entries(coraCopies)){
+  assert.ok(t.body.includes('Crew Operations & Routing Assistant'),locale);
+  assert.doesNotMatch(t.body,/OpenAI/);
+ }
 });
