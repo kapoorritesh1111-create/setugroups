@@ -34,3 +34,5 @@
 }
 @media(max-width:780px){.footer .bar{flex-direction:column;gap:12px}}
 @media(max-width:365px){.header .bar{gap:6px}.header .brand{font-size:.96rem;gap:5px}.header .brand img{width:30px;height:30px}.signin{padding:8px 9px;font-size:.81rem}}
+
+.nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:6px;color:var(--link-ink)}

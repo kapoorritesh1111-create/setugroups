@@ -5,9 +5,10 @@ import ThemeToggle from '../../(sections)/components/ThemeToggle';
 import styles from './layout.module.css';
 
 export default function StandaloneHeader({locale,brand,nav,labels}){
- const [open,setOpen]=useState(false);
+ const [open,setOpen]=useState(false), [page,setPage]=useState('');
  const header=useRef(null), trigger=useRef(null);
- const links=['workspace','why','cora','early-access'];
+ const links=['features','pricing','cora','contact'];
+ useEffect(()=>{const current=window.location.pathname.split('/').filter(Boolean)[1];setPage(links.includes(current)?current:'');},[]);
  useEffect(()=>{
   const outside=(event)=>{if(open&&!header.current?.contains(event.target))setOpen(false);};
   const escape=(event)=>{if(event.key==='Escape'&&open&&!event.defaultPrevented){
@@ -22,11 +23,6 @@ export default function StandaloneHeader({locale,brand,nav,labels}){
   viewport.addEventListener('change',resize);
   return ()=>{document.removeEventListener('pointerdown',outside);document.removeEventListener('keydown',escape,true);viewport.removeEventListener('change',resize);};
  },[open]);
- function selectSection(id){
-  if(!open)return;
-  setOpen(false);
-  requestAnimationFrame(()=>document.getElementById(id)?.focus({preventScroll:true}));
- }
  return <header ref={header} className={styles.header}>
   <a className={styles.skip} href="#main-content">{labels.skip}</a>
   <div className={styles.bar}>
@@ -35,13 +31,13 @@ export default function StandaloneHeader({locale,brand,nav,labels}){
     {open?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>:<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>}
    </button>
    <div id="crewglobe-navigation" data-open={open} className={styles.panel}>
-    <nav className={styles.nav} aria-label={labels.navigation}>{links.map((id,i)=><a key={id} href={'#'+id} onClick={()=>selectSection(id)}>{nav[i]}</a>)}</nav>
+    <nav className={styles.nav} aria-label={labels.navigation}>{links.map((id,i)=><a key={id} href={'/'+locale+'/'+id} aria-current={page===id?'page':undefined} onClick={()=>setOpen(false)}>{nav[i]}</a>)}</nav>
     <div className={styles.tools}>
-     <LanguageMenu locale={locale} path={'/'+locale} label={labels.language}/>
+     <LanguageMenu locale={locale} path={'/'+locale+(page?'/'+page:'')} label={labels.language}/>
      <ThemeToggle label={labels.theme}/>
     </div>
    </div>
-   <a className={styles.signin} href="https://mail.setugroups.com/client-login">{labels.signIn}</a>
+   <a className={styles.signin} href="https://app.crewglobe.ge/client-login">{labels.signIn}</a>
   </div>
  </header>;
 }

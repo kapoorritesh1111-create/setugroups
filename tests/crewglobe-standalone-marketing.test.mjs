@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {readFileSync} from 'node:fs';
 import {marketing,marketingCopy} from '../app/work-front/[locale]/marketing-copy.mjs';
-import {standaloneAccessRequestHref} from '../lib/crewglobe-brand.mjs';
+import {standaloneAccessRequestHref,standaloneRequest} from '../lib/crewglobe-brand.mjs';
 const read=(p)=>readFileSync(new URL(p,import.meta.url),'utf8');
 const src=read('../app/work-front/[locale]/StandaloneMarketing.jsx');
 test('same complete localized sections and honest pilot labels in all four locales',()=>{
@@ -27,9 +27,10 @@ test('only the exact independently verified intake can replace fallback contact'
  for(const invalid of ['https://app.crewglobe.com/work-request','https://app.crewglobe.ge/work-request?next=evil','https://app.crewglobe.ge/work-request/','http://app.crewglobe.ge/work-request','https://www.setuflowcrm.com/work-request','https://evil.example/','javascript:alert(1)']){
   assert.equal(standaloneAccessRequestHref('ka',invalid),'https://www.setugroups.com/ka/contact');
  }
- assert.match(src,/NEXT_PUBLIC_CREWGLOBE_STANDALONE_INTAKE_URL/);
+ assert.equal(standaloneRequest,'https://app.crewglobe.ge/work-request');
+ assert.match(src,/const intake=standaloneRequest/);
  assert.match(src,/href=\{intake\}/);
- assert.match(src,/https:\/\/mail\.setugroups\.com\/client-login/);
+ assert.match(src,/https:\/\/app\.crewglobe\.ge\/client-login/);
  assert.match(src,/https:\/\/mail\.setuflowcrm\.com\/client-login/);
 });
 test('independent landing pages have static correct SEO origin and existing anchors',()=>{
@@ -43,7 +44,7 @@ test('independent landing pages have static correct SEO origin and existing anch
  const header=read('../app/work-front/[locale]/StandaloneHeader.jsx');
  assert.match(layout,/<StandaloneHeader /);
  assert.equal((header.match(/by SETU Groups/g)||[]).length,1);
- for(const id of ['workspace','why','cora','early-access'])assert.ok(header.includes(`'${id}'`));
+ for(const id of ['features','pricing','cora','contact'])assert.ok(header.includes(`'${id}'`));
 });
 
 test('dedicated compact header and notice preserve accessible controls and policy',()=>{
@@ -53,7 +54,7 @@ test('dedicated compact header and notice preserve accessible controls and polic
  const css=read('../app/work-front/[locale]/standalone-notice.module.css');
  assert.match(header,/aria-controls="crewglobe-navigation" aria-expanded=\{open\}/);
  assert.match(header,/trigger\.current\?\.focus\(\)/);
- assert.match(header,/https:\/\/mail\.setugroups\.com\/client-login/);
+ assert.match(header,/https:\/\/app\.crewglobe\.ge\/client-login/);
  assert.match(layout,/<StandaloneNotice /);assert.match(layout,/<StandaloneBrowserPolicy /);
  assert.match(notice,/cookieCopy,NOTICE_KEY,noticeSeen,noticeExpiry/);
  assert.match(notice,/localStorage\.removeItem\(NOTICE_KEY\)/);
@@ -65,4 +66,30 @@ test('dedicated compact header and notice preserve accessible controls and polic
  assert.doesNotMatch(css,/position:\s*fixed/);
  const parent=read('../app/(sections)/components/CookieNotice.jsx');
  assert.match(parent,/return <aside className=\{s\.banner\}/);
+});
+
+import {siteCopies} from '../app/work-front/[locale]/site-copy.mjs';
+import {foundingOffer,starterMarkets,rateLabel} from '../app/work-front/[locale]/pricing-data.mjs';
+test('approved Starter rates and localized multi-page pricing are exact',()=>{
+ assert.deepEqual(foundingOffer,{percent:25,months:6});
+ assert.deepEqual(starterMarkets.map(({currency,regular,launch})=>[currency,regular,launch]),[['GEL',12,9],['EUR',4,3],['INR',200,150],['AED',16,12]]);
+ assert.ok(starterMarkets.every(m=>m.launch===m.regular*.75));
+ assert.deepEqual(starterMarkets.map(m=>rateLabel(m,'launch')),['GEL 9','€3','₹150','AED 12']);
+ for(const [locale,t] of Object.entries(siteCopies)){
+  assert.deepEqual(Object.keys(t).sort(),Object.keys(siteCopies.en).sort(),locale);
+  assert.equal(t.planNames.length,3);assert.equal(t.planBullets.length,3);assert.equal(t.marketNames.length,4);
+  assert.equal(t.planCta.length,3);assert.equal(t.featureDetails.length,6);
+  assert.equal(t.tableHeaders.length,4);
+ }
+ assert.match(siteCopies.en.offerTerms,/First six paid months only; regular price applies after/);
+ const page=read('../app/work-front/[locale]/ProductPages.jsx');
+ assert.match(src,/site\.foundingBig/);
+ assert.match(src,/href=\{pageLink\('pricing'\)\}/);
+ assert.match(page,/href=standaloneRequest/);
+ assert.match(page,/StarterPrice copy=\{t\}/);
+ assert.match(page,/t\.planCta\[i\]/);
+ assert.match(page,/No commitment|t\.tableRows/);
+ assert.match(page,/src="\/ecosystem\/workspace\/cora.svg"/);
+ assert.doesNotMatch(src,/'guru'|name="guru"/);
+ assert.equal(read('../public/ecosystem/workspace/cora.svg').includes('<svg'),true);
 });

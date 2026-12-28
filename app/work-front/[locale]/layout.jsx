@@ -6,7 +6,7 @@ import { StandaloneNotice, StandaloneBrowserPolicy } from './StandaloneNotice';
 import chrome from '../../(sections)/components/site-chrome.mjs';
 import styles from './layout.module.css';
 import { crewglobe } from '../../../lib/crewglobe-brand.mjs';
-import {marketingCopy} from './marketing-copy.mjs';
+import {siteCopy} from './site-copy.mjs';
 
 const labels = {
  en:['Apps','Connected workflows','Early access','Sign in','A SETU Groups product','Privacy','Terms','Contact'],
@@ -18,7 +18,7 @@ export async function generateStaticParams() { return i18n.locales.map(locale=>(
 export default async function WorkLayout({ children, params }) {
  const { locale } = await params;
  if (!i18n.locales.includes(locale)) notFound();
- const t = labels[locale], c = chrome[locale], nav=marketingCopy(locale).nav;
+ const t = labels[locale], c = chrome[locale], nav=siteCopy(locale).nav;
  const groups = 'https://www.setugroups.com/'+locale;
  return <html lang={locale} suppressHydrationWarning>
   <head><script dangerouslySetInnerHTML={{__html:"(function(){var root=document.documentElement;try{var saved=localStorage.getItem('theme');root.dataset.theme=saved==='dark'||(saved!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}catch(_){}})();"}}/></head>
@@ -29,7 +29,7 @@ export default async function WorkLayout({ children, params }) {
    <footer className={styles.footer}>
     <div className={styles.bar}>
      <span>© {new Date().getFullYear()} · {t[4]}.</span>
-     <nav aria-label={c.navigation}><a href={groups}>{'SETU Groups'}</a><a href={groups+'/contact'}>{t[7]}</a><a href={groups+'/privacy'}>{t[5]}</a><a href={groups+'/terms'}>{t[6]}</a></nav>
+     <nav aria-label={c.navigation}><a href={groups}>{'SETU Groups'}</a><a href={'/'+locale+'/features'}>{nav[0]}</a><a href={'/'+locale+'/pricing'}>{nav[1]}</a><a href={'/'+locale+'/cora'}>{nav[2]}</a><a href={'/'+locale+'/contact'}>{nav[3]}</a><a href={groups+'/privacy'}>{t[5]}</a><a href={groups+'/terms'}>{t[6]}</a></nav>
     </div>
     <StandaloneBrowserPolicy locale={locale}/>
    </footer>

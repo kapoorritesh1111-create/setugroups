@@ -1,0 +1,97 @@
+import Image from 'next/image';
+import {notFound} from 'next/navigation';
+import {standaloneRequest} from '../../../lib/crewglobe-brand.mjs';
+import {workPages} from '../../../lib/work-route.mjs';
+import {marketingCopy} from './marketing-copy.mjs';
+import {siteCopy} from './site-copy.mjs';
+import {starterMarkets,rateLabel} from './pricing-data.mjs';
+import StarterPrice from './StarterPrice';
+import styles from './product-pages.module.css';
+const signIn='https://app.crewglobe.ge/client-login';
+const connected='https://mail.setuflowcrm.com/client-login';
+const groups='https://www.setugroups.com';
+const iconNames=['mail','calendar','meet','drive','people','chat'];
+function Arrow(){return <span aria-hidden="true">↗</span>;}
+function CTA({href=standaloneRequest,children,secondary=false}){return <a className={secondary?styles.secondary:styles.primary} href={href}>{children}<Arrow/></a>;}
+function Header({locale,page,title,body,eyebrow,children}){
+ const t=siteCopy(locale);
+ return <div className={styles.hero} data-page={page}><div className={styles.wrap}>
+  <nav className={styles.breadcrumb} aria-label={t.home}><a href={'/'+locale}>{t.home}</a><span aria-hidden="true">/</span><span aria-current="page">{t.nav[workPages.indexOf(page)]}</span></nav>
+  <p className={styles.kicker}>{eyebrow||t.nav[workPages.indexOf(page)]}</p><h1>{title}</h1><p>{body}</p>{children&&<div className={styles.actions}>{children}</div>}
+ </div></div>;
+}
+function Heading({title,body}){return <><h2>{title}</h2>{body&&<p className={styles.intro}>{body}</p>}</>;}
+function CrmAddon({copy:t}){
+ return <aside className={styles.crm}>
+  <span className={styles.flowMark}><Image unoptimized src="/ecosystem/flow-mark.svg" width={76} height={76} alt="SETU Flow"/></span>
+  <div><h2>{t.crmTitle}</h2><p>{t.crmBody}</p><div className={styles.actions}><CTA>{t.crmCta}</CTA><a className={styles.textLink} href={connected}>{t.crmExisting} <Arrow/></a></div></div>
+ </aside>;
+}
+function FAQ({locale}){const t=marketingCopy(locale);return <section className={styles.section} id="faq"><div className={styles.wrap}><Heading title={t.faqTitle}/><div className={styles.faqs}>{t.faqs.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>;}
+function Features({locale}){
+ const t=siteCopy(locale),m=marketingCopy(locale);
+ return <>
+ <Header locale={locale} page="features" title={t.featuresTitle} body={t.featuresIntro}><CTA>{m.primary}</CTA><CTA href={'/'+locale+'/pricing'} secondary>{t.seePlans}</CTA></Header>
+ <section className={styles.section}><div className={styles.wrap}><div className={styles.features}>
+  {t.featureDetails.map(([name,desc],i)=><article key={name} className={styles.feature}>
+   <Image unoptimized src={`/ecosystem/workspace/${iconNames[i]}.png`} width={60} height={60} alt="" className={styles.icon}/>
+   <div><span className={styles.badge}>{m.apps[i][3]}</span><h2>{name}</h2><p>{desc}</p></div>
+  </article>)}
+  </div><div className={styles.coraTile}><Image unoptimized src="/ecosystem/workspace/cora.svg" width={84} height={84} alt=""/><div><h2>{t.coraTitle}</h2><p>{t.coraIntro}</p><a className={styles.textLink} href={'/'+locale+'/cora'}>{t.meetCora} <Arrow/></a></div></div>
+  </div></section>
+ <section className={styles.sectionAlt}><div className={styles.wrap}><CrmAddon copy={t}/></div></section>
+ <FAQ locale={locale}/>
+ </>;
+}
+function Pricing({locale}){
+ const t=siteCopy(locale),m=marketingCopy(locale);
+ return <>
+ <Header locale={locale} page="pricing" title={t.priceTitle} body={t.priceIntro} eyebrow={t.founding}><CTA>{m.primary}</CTA></Header>
+ <section className={styles.section}><div className={styles.wrap}>
+  <div className={styles.offerBar}><div><p className={styles.kicker}>{t.founding}</p><h2>{t.foundingBig}</h2></div><span className={styles.offerPill}>{t.save}</span></div>
+  <div className={styles.plans}>
+   {t.planNames.map((name,i)=><article key={name} className={`${styles.plan} ${i===0?styles.featured:''}`}>
+    <span className={styles.planTag}>{t.planTags[i]}</span><h2>{name}</h2><p>{t.planDesc[i]}</p>
+    {i===0?<StarterPrice copy={t}/>:<div className={styles.quote}><strong>{t.quote}</strong></div>}
+    <ul>{t.planBullets[i].map(item=><li key={item}><span aria-hidden="true">✓</span>{item}</li>)}</ul><CTA>{t.planCta[i]}</CTA>
+   </article>)}
+  </div>
+  <p className={styles.disclaimer}>{t.offerTerms}</p>
+  <div className={styles.marketGrid}>{starterMarkets.map((market,i)=><article key={market.key}><h3>{t.marketNames[i]}</h3><p className={styles.launchPeriod}>{t.launchPeriod}</p><strong>{rateLabel(market,'launch')}</strong><p>{t.perUser}</p><p className={styles.renewal}>{t.regularAfter}: <b>{rateLabel(market,'regular')}</b></p></article>)}</div>
+  <p className={styles.disclaimer}>{t.marketNote}</p>
+ </div></section>
+ <section className={styles.sectionAlt}><div className={styles.wrap}><Heading title={t.compareTitle} body={t.compareIntro}/>
+  <div className={styles.tableScroll} tabIndex={0} role="region" aria-label={t.compareTitle}><table className={styles.table}><thead><tr>{t.tableHeaders.map(col=><th key={col} scope="col">{col}</th>)}</tr></thead><tbody>{t.tableRows.map(([label,...cells])=><tr key={label}><th scope="row">{label}</th>{cells.map((cell,i)=><td key={i}>{cell}</td>)}</tr>)}</tbody></table></div>
+  <CrmAddon copy={t}/>
+ </div></section>
+ <section className={styles.section}><div className={styles.wrap}><Heading title={t.marketTitle} body={t.marketIntro}/><div className={styles.providers}>{t.marketProviders.map(([name,desc,url])=><article key={name}><h3>{name}</h3><p>{desc}</p><a href={url} className={styles.textLink}>{t.compareProvider} <Arrow/></a></article>)}</div></div></section>
+ <FAQ locale={locale}/>
+ </>;
+}
+function Cora({locale}){
+ const t=siteCopy(locale),m=marketingCopy(locale);
+ return <>
+ <Header locale={locale} page="cora" title={t.coraTitle} body={t.coraIntro} eyebrow={m.coraKicker}><CTA>{t.coraCta}</CTA></Header>
+ <section className={styles.section}><div className={styles.wrap}>
+  <div className={styles.coraLead}><Image unoptimized src="/ecosystem/workspace/cora.svg" width={168} height={168} alt="Cora"/><div><Heading title={m.coraTitle} body={m.coraBody}/><p className={styles.safety}>{t.coraSafety}</p></div></div>
+  <div className={styles.providers}>{t.coraDetail.map(([name,desc],i)=><article key={name}><span className={styles.step}>{'0'+(i+1)}</span><h3>{name}</h3><p>{desc}</p></article>)}</div>
+ </div></section>
+ <section className={styles.ctaBand}><div className={styles.wrap}><Heading title={t.foundingBig} body={t.foundingShort}/><div className={styles.actions}><CTA>{m.primary}</CTA><CTA href={'/'+locale+'/pricing'} secondary>{t.seePlans}</CTA></div></div></section>
+ </>;
+}
+function Contact({locale}){
+ const t=siteCopy(locale),m=marketingCopy(locale);
+ const ctas=[[standaloneRequest,t.contactApply],[signIn,t.contactExisting],[groups+'/'+locale+'/contact',t.contactCompany]];
+ return <>
+ <Header locale={locale} page="contact" title={t.contactTitle} body={t.contactIntro}><CTA>{m.primary}</CTA><CTA href={'/'+locale+'/pricing'} secondary>{t.seePlans}</CTA></Header>
+ <section className={styles.section}><div className={styles.wrap}><div className={styles.providers}>
+  {t.contactCards.map(([name,desc],i)=><article key={name} className={i===0?styles.contactFeatured:''}><h2>{name}</h2><p>{desc}</p><CTA href={ctas[i][0]}>{ctas[i][1]}</CTA>{i===1&&<a className={styles.textLink} href={connected}>{t.crmExisting} <Arrow/></a>}</article>)}
+ </div></div></section>
+ <FAQ locale={locale}/>
+ </>;
+}
+export default async function ProductPages({params}){
+ const {locale,page}=await params;
+ if(!workPages.includes(page))notFound();
+ return <div className={styles.page}>{page==='pricing'?<Pricing locale={locale}/>:page==='features'?<Features locale={locale}/>:page==='cora'?<Cora locale={locale}/>:<Contact locale={locale}/>}</div>;
+}

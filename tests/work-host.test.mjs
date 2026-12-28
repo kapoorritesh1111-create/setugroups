@@ -21,7 +21,7 @@ test('www and optional old alias canonicalize to CrewGlobe without impacting cor
   assert.deepEqual(route(host,'/robots.txt'),{action:'redirect',host:'crewglobe.com',path:'/robots.txt'});
  }
  for(const host of ['www.setugroups.com','setugroups.com','crewglobe.com.example','localhost:3000'])assert.equal(route(host,'/ka'),null);
- assert.deepEqual(route('crewglobe.com','/ka/contact'),{action:'redirect',host:'www.setugroups.com',path:'/ka/contact'});
+ assert.deepEqual(route('crewglobe.com','/ka/contact'),{action:'rewrite',path:'/work-front/ka/contact'});
  assert.deepEqual(route('crewglobe.com','/privacy'),{action:'redirect',host:'www.setugroups.com',path:'/ka/privacy'});
  assert.equal(route('www.setugroups.com','/work-front/ka'),null);
 });
@@ -55,4 +55,19 @@ test('Georgian marketing allows only exact public assets and Next static bundles
   assert.equal(route('crewglobe.ge',path),null);
  }
  for(const path of ['/api/contact','/_next/image','/_next/static/%2e%2e/api/contact','/_next/data/foo.json','/ecosystem/workspace/unknown.zip','/card/ritesh.html'])assert.equal(isGeorgianPublicAsset(path),false);
+});
+
+test('dedicated hosts serve the four real product paths without changing corporate routes',()=>{
+ for(const locale of ['en','hi','ka','ru'])for(const page of ['features','pricing','cora','contact']){
+  const path='/'+locale+'/'+page;
+  assert.deepEqual(route('crewglobe.ge',path),{action:'rewrite',path:'/work-front/'+locale+'/ge/'+page,stripQuery:true});
+  assert.deepEqual(route('www.crewglobe.ge',path),{action:'redirect',host:'crewglobe.ge',path,stripQuery:true});
+  assert.deepEqual(route('crewglobe.com',path),{action:'rewrite',path:'/work-front'+path});
+  assert.deepEqual(route('www.crewglobe.com',path),{action:'redirect',host:'crewglobe.com',path});
+  assert.equal(route('www.setugroups.com',path),null);
+ }
+ assert.deepEqual(route('crewglobe.ge','/pricing'),{action:'redirect',host:'crewglobe.ge',path:'/ka/pricing',stripQuery:true});
+ for(const path of ['/en/pricing/x','/en/cora/../contact','/en/api/pricing','/work-front/en/ge/pricing'])assert.deepEqual(route('crewglobe.ge',path),{action:'redirect',host:'crewglobe.ge',path:'/ka',stripQuery:true});
+ assert.equal(isGeorgianPublicAsset('/ecosystem/workspace/cora.svg'),true);
+ assert.equal(isGeorgianPublicAsset('/ecosystem/workspace/cora-debug.svg'),false);
 });
