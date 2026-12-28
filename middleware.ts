@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { i18n } from './i18n-config';
 import { languageCookie, selectLocale } from './lib/select-locale.mjs';
-import { isGeorgianHost, workRoute } from './lib/work-route.mjs';
+import { isGeorgianHost, isGeorgianPublicAsset, workRoute } from './lib/work-route.mjs';
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -11,6 +11,7 @@ export function middleware(request: NextRequest) {
   if(geMarketing && !['GET','HEAD'].includes(request.method)) {
     return new NextResponse(null,{status:405,headers:{Allow:'GET, HEAD','Cache-Control':'no-store'}});
   }
+  if (geMarketing && isGeorgianPublicAsset(pathname)) return;
   // A rewrite can be evaluated again on the internal Next server.
   // These public pages already have canonical Work URLs and no protected data.
   if (!geMarketing && (pathname === '/work-front' || pathname.startsWith('/work-front/'))) return;
@@ -24,7 +25,10 @@ export function middleware(request: NextRequest) {
   if (route) {
     const url = request.nextUrl.clone();
     url.pathname = route.path;
-    if (route.action === 'rewrite') return NextResponse.rewrite(url);
+    if (route.action === 'rewrite') {
+      if (route.stripQuery) url.search = '';
+      return NextResponse.rewrite(url);
+    }
     // Only allow the two fixed domains above; do not forward arbitrary Host input.
     const target = new URL(route.path, 'https://' + route.host);
     if (!route.stripQuery) target.search = request.nextUrl.search;

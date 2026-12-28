@@ -31,7 +31,7 @@ test('marketing route contains all seven module assets and no promise of live tr
 });
 test('digital card points to SETU Groups Workspace, retains identity, and refreshes only its cache',()=>{
   const card=read('../public/card/ritesh.html');
-  assert.ok(card.includes('https://crewglobe.com/'));
+  assert.ok(card.includes('https://crewglobe.ge/'));
   assert.ok(card.includes('assets/workspace-hd.png'));
   assert.ok(card.includes('https://www.setugroups.com/card/ritesh.html'));
   assert.ok(card.includes('Ritesh_Kapoor.vcf'));
@@ -42,7 +42,7 @@ test('digital card points to SETU Groups Workspace, retains identity, and refres
   assert.deepEqual(cardProducts,['SETU Tech','SETU Flow','Finaveli','CrewGlobe','SETU Trade','SETU Track']);
 
   const worker=read('../public/card/sw.js');
-  assert.ok(worker.includes("CACHE='setu-ritesh-card-v3'"));
+  assert.ok(worker.includes("CACHE='setu-ritesh-card-v4'"));
   assert.ok(worker.includes('assets/workspace-hd.png'));
   const manifest=JSON.parse(read('../public/card/manifest.webmanifest'));
   assert.equal(manifest.id,'/card/ritesh.html');

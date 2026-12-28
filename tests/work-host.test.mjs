@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {workRoute} from '../lib/work-route.mjs';
+import {workRoute,isGeorgianPublicAsset} from '../lib/work-route.mjs';
 import {accessRequestHref,crewglobe} from '../lib/crewglobe-brand.mjs';
 const route=(host,path,locale='ka')=>workRoute(host,path,locale,['en','hi','ka','ru']);
 test('dedicated CrewGlobe apex preserves the localized homepage and legacy paths',()=>{
@@ -33,14 +33,26 @@ test('request access only switches to the exact verified standalone intake',()=>
  assert.equal(accessRequestHref('xx'),'https://www.setugroups.com/en/contact');
 });
 
-test('Georgia aliases default to Georgian, retain only public marketing paths and drop queries',()=>{
- for(const host of ['crewglobe.ge','www.crewglobe.ge']){
-  assert.deepEqual(route(host,'/','en'),{action:'redirect',host:'crewglobe.com',path:'/ka',stripQuery:true});
-  assert.deepEqual(route(host,'/en'),{action:'redirect',host:'crewglobe.com',path:'/en',stripQuery:true});
-  assert.deepEqual(route(host,'/ru/privacy'),{action:'redirect',host:'crewglobe.com',path:'/ru/privacy',stripQuery:true});
-  assert.deepEqual(route(host,'/robots.txt'),{action:'redirect',host:'crewglobe.com',path:'/robots.txt',stripQuery:true});
-  for(const path of ['/api/contact','/workspace-register/token','/reset-password','/en/login','/work-front/en','/card/ritesh.html'])
-   assert.deepEqual(route(host,path),{action:'redirect',host:'crewglobe.com',path:'/ka',stripQuery:true});
+test('Georgian apex serves marketing locally; www canonicalizes to the available apex',()=>{
+ for(const locale of ['en','hi','ka','ru']){
+  assert.deepEqual(route('crewglobe.ge','/'+locale,'en'),{action:'rewrite',path:'/work-front/'+locale+'/ge',stripQuery:true});
+  assert.deepEqual(route('www.crewglobe.ge','/'+locale,'en'),{action:'redirect',host:'crewglobe.ge',path:'/'+locale,stripQuery:true});
  }
+ for(const host of ['crewglobe.ge','www.crewglobe.ge']){
+  assert.deepEqual(route(host,'/','en'),{action:'redirect',host:'crewglobe.ge',path:'/ka',stripQuery:true});
+  assert.deepEqual(route(host,'/ru/privacy'),{action:'redirect',host:'www.setugroups.com',path:'/ru/privacy',stripQuery:true});
+  assert.deepEqual(route(host,'/en/products/setu-workspace'),{action:'redirect',host:'crewglobe.ge',path:'/en',stripQuery:true});
+  for(const path of ['/api/contact','/workspace-register/token','/reset-password','/en/login','/work-front/en','/card/ritesh.html'])
+   assert.deepEqual(route(host,path),{action:'redirect',host:'crewglobe.ge',path:'/ka',stripQuery:true});
+ }
+ assert.deepEqual(route('crewglobe.ge','/robots.txt'),{action:'rewrite',path:'/work-front/ge-robots.txt',stripQuery:true});
+ assert.deepEqual(route('crewglobe.ge','/favicon.ico'),{action:'rewrite',path:crewglobe.favicon,stripQuery:true});
  assert.equal(route('crewglobe.ge.example','/'),null);
+});
+test('Georgian marketing allows only exact public assets and Next static bundles',()=>{
+ for(const path of [crewglobe.mark,crewglobe.emblem,crewglobe.favicon,'/ecosystem/workspace/mail.png','/_next/static/css/a1.css','/_next/static/chunks/main.js','/_next/static/chunks/app/work-front/%5Blocale%5D/layout.js']){
+  assert.equal(isGeorgianPublicAsset(path),true);
+  assert.equal(route('crewglobe.ge',path),null);
+ }
+ for(const path of ['/api/contact','/_next/image','/_next/static/%2e%2e/api/contact','/_next/data/foo.json','/ecosystem/workspace/unknown.zip','/card/ritesh.html'])assert.equal(isGeorgianPublicAsset(path),false);
 });

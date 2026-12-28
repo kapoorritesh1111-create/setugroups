@@ -1,4 +1,4 @@
-const CACHE='setu-ritesh-card-v3';
+const CACHE='setu-ritesh-card-v4';
 const FILES=['ritesh.html','manifest.webmanifest','Ritesh_Kapoor.vcf','assets/ritesh.png','assets/setu-groups.png','assets/tech-mark.webp','assets/flow-mark.webp','assets/trade-mark.webp','assets/track-blue.webp','assets/workspace-hd.png','assets/finaveli-hd.webp','assets/card-qr.png','assets/app-192.png','assets/app-512.png','assets/apple-touch-icon.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new URL(f,self.registration.scope).href))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('setu-ritesh-card-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
