@@ -11,3 +11,7 @@ export function rateLabel(market,which){
  const value=market[which];
  return market.currency==='EUR'?'€'+value:market.currency==='INR'?'₹'+value:market.currency+' '+value;
 }
+export function marketFromSearch(search){
+ const key=new URLSearchParams(search).get('market');
+ return starterMarkets.some(entry=>entry.key===key)?key:'ge';
+}

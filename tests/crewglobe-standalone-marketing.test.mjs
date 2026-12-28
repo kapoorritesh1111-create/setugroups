@@ -69,7 +69,7 @@ test('dedicated compact header and notice preserve accessible controls and polic
 });
 
 import {siteCopies} from '../app/work-front/[locale]/site-copy.mjs';
-import {foundingOffer,starterMarkets,rateLabel} from '../app/work-front/[locale]/pricing-data.mjs';
+import {foundingOffer,starterMarkets,rateLabel,marketFromSearch} from '../app/work-front/[locale]/pricing-data.mjs';
 test('approved Starter rates and localized multi-page pricing are exact',()=>{
  assert.deepEqual(foundingOffer,{percent:25,months:6});
  assert.deepEqual(starterMarkets.map(({currency,regular,launch})=>[currency,regular,launch]),[['GEL',12,9],['EUR',4,3],['INR',200,150],['AED',16,12]]);
@@ -92,4 +92,10 @@ test('approved Starter rates and localized multi-page pricing are exact',()=>{
  assert.match(page,/src="\/ecosystem\/workspace\/cora.svg"/);
  assert.doesNotMatch(src,/'guru'|name="guru"/);
  assert.equal(read('../public/ecosystem/workspace/cora.svg').includes('<svg'),true);
+});
+
+test('pricing restores an allowlisted market from the URL without changing default or rates',()=>{
+ for(const key of ['ge','eu','in','ae']) assert.equal(marketFromSearch('?market='+key),key);
+ for(const query of ['', '?market=bad', '?market=', '?market=EU', '?market=javascript%3Aalert%281%29']) assert.equal(marketFromSearch(query),'ge');
+ assert.equal(marketFromSearch('?source=homepage&market=eu'),'eu');
 });
