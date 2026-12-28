@@ -39,7 +39,7 @@ test('Finaveli calls out web access, offline backup, languages and isolated clie
 
 test('every translated editorial string has valid Georgian and Russian copy', () => {
   const pairs = new Map();
-  const brands = new Set(['SETU Flow', 'SETU Track', 'Finaveli', 'SETU Guru', 'SETU Workspace']);
+  const brands = new Set(['SETU Flow', 'SETU Track', 'Finaveli', 'SETU Guru', 'CrewGlobe']);
 
   function collect(node) {
     if (Array.isArray(node)) {

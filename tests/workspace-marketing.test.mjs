@@ -2,6 +2,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { products, tr } from '../data/interior.mjs';
+import {crewglobe} from '../lib/crewglobe-brand.mjs';
 
 const route='/products/setu-workspace';
 const page=readFileSync(new URL('../app/[locale]/products/setu-workspace/page.jsx',import.meta.url),'utf8');
@@ -12,7 +13,9 @@ test('Workspace catalog entry is localized, placed after Flow, and uses approved
   for (const locale of ['en','hi','ka','ru']) {
     for (const field of ['title','description','heading','eyebrow','alt']) assert.ok(tr(locale,row[field]));
   }
-  for(const asset of [row.mark,row.image])assert.ok(existsSync(new URL('../public'+asset,import.meta.url)));
+  assert.equal(row.width,crewglobe.emblemWidth);
+  assert.equal(row.height,crewglobe.emblemHeight);
+  for(const asset of [row.mark,row.image,crewglobe.favicon])assert.ok(existsSync(new URL('../public'+asset,import.meta.url)));
   assert.equal(row.external,'https://mail.setuflowcrm.com/');
 });
 test('marketing route contains all seven module assets and no promise of live transcription',()=>{
@@ -28,7 +31,7 @@ test('marketing route contains all seven module assets and no promise of live tr
 });
 test('digital card points to SETU Groups Workspace, retains identity, and refreshes only its cache',()=>{
   const card=read('../public/card/ritesh.html');
-  assert.ok(card.includes('https://www.setugroups.com/products/setu-workspace'));
+  assert.ok(card.includes('https://crewglobe.com/'));
   assert.ok(card.includes('assets/workspace-hd.png'));
   assert.ok(card.includes('https://www.setugroups.com/card/ritesh.html'));
   assert.ok(card.includes('Ritesh_Kapoor.vcf'));
@@ -36,10 +39,10 @@ test('digital card points to SETU Groups Workspace, retains identity, and refres
   assert.ok(card.includes('https://tech.setugroups.com/'));
   assert.ok(card.includes('https://www.setuflowcrm.com/'));
   const cardProducts=[...card.matchAll(/<a class="product(?: flagship)?"[^>]*>.*?<b>(.*?)<\/b>/g)].map(([,title])=>title);
-  assert.deepEqual(cardProducts,['SETU Tech','SETU Flow','Finaveli','SETU Workspace','SETU Trade','SETU Track']);
+  assert.deepEqual(cardProducts,['SETU Tech','SETU Flow','Finaveli','CrewGlobe','SETU Trade','SETU Track']);
 
   const worker=read('../public/card/sw.js');
-  assert.ok(worker.includes("CACHE='setu-ritesh-card-v2'"));
+  assert.ok(worker.includes("CACHE='setu-ritesh-card-v3'"));
   assert.ok(worker.includes('assets/workspace-hd.png'));
   const manifest=JSON.parse(read('../public/card/manifest.webmanifest'));
   assert.equal(manifest.id,'/card/ritesh.html');

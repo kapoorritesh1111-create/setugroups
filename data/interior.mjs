@@ -1,4 +1,5 @@
 import { interiorLocales } from './interior-locales.mjs';
+import { crewglobe } from '../lib/crewglobe-brand.mjs';
 
 export function tr(locale, pair) {
   if (!pair) return undefined;
@@ -56,15 +57,15 @@ export const products = {
     related: ['/industries/packaging-manufacturing', '/industries/global-trade', '/innovation'],
   },
   'setu-workspace': {
-    title: ['SETU Workspace', 'SETU Workspace'],
-    mark: '/ecosystem/workspace/workspace-icon.webp',
+    title: ['CrewGlobe', 'CrewGlobe'],
+    mark: crewglobe.mark,
     eyebrow: ['Communication & Collaboration', 'संचार और सहयोग'],
     heading: ['One place to work together.', 'मिलकर काम करने की एक जगह।'],
-    description: ['Bring business email, calendars, meetings, files, contacts, team chat and assistive AI together, with a connected experience for SETU Flow users.', 'व्यावसायिक ईमेल, कैलेंडर, मीटिंग, फ़ाइलें, संपर्क, टीम चैट और सहायक AI को एक साथ लाएँ, SETU Flow उपयोगकर्ताओं के लिए जुड़े अनुभव के साथ।'],
-    image: '/ecosystem/workspace/emblem.webp',
-    width: 1200,
-    height: 800,
-    alt: ['SETU Workspace three-dimensional brand emblem', 'SETU Workspace का त्रिआयामी ब्रांड चिह्न'],
+    description: ['Bring business email, calendars, meetings, files and contacts together. Chat and AI assistance are being introduced in the standalone pilot, with connected workflows available in SETU Flow.', 'व्यावसायिक ईमेल, कैलेंडर, मीटिंग, फ़ाइलें और संपर्क एक साथ लाएँ। स्वतंत्र पायलट में चैट और AI सहायता शुरू की जा रही है; SETU Flow में जुड़े कार्यप्रवाह उपलब्ध हैं।'],
+    image: crewglobe.emblem,
+    width: crewglobe.emblemWidth,
+    height: crewglobe.emblemHeight,
+    alt: ['CrewGlobe three-dimensional brand emblem', 'CrewGlobe का त्रिआयामी ब्रांड चिह्न'],
     external: 'https://mail.setuflowcrm.com/',
     related: ['/products/setu-flow', '/innovation'],
   },

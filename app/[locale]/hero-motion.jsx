@@ -2,11 +2,12 @@
 
 import { useEffect, useState } from 'react';
 import s from './home.module.css';
+import { crewglobe } from '../../lib/crewglobe-brand.mjs';
 
 const scenes = [
  { name: 'SETU Groups', src: '/story/setu-universe-office-track-v3-1672.webp', brand: true },
  { name: 'SETU Flow', src: '/hero/flow-markets.webp' },
- { name: 'SETU Workspace', src: '/ecosystem/workspace/emblem.webp' },
+ { name: 'CrewGlobe', src: crewglobe.emblem, width:crewglobe.emblemWidth, height:crewglobe.emblemHeight },
  { name: 'SETU Track', src: '/ecosystem/track-workspace-v3.webp' },
  { name: 'Finaveli', src: '/ecosystem/finaveli.webp' },
  { name: 'SETU Trade · Roohted', src: '/hero/trade-roohted.webp' },
@@ -46,7 +47,7 @@ export default function HeroMotion({ locale }) {
   <div className={s.heroMotionStage} aria-hidden="true">
    {scenes.map((scene, i) => <div key={scene.src} className={s.heroMotionScene} data-active={i === active} data-brand={!!scene.brand}>
     {/* Images are decorative; the localized homepage copy remains the accessible equivalent. */}
-    <img src={scene.src} width={scene.brand ? 1672 : 1240} height={scene.brand ? 941 : 760} alt="" fetchPriority={i === 0 ? 'high' : 'low'} loading="eager" decoding="async" />
+    <img src={scene.src} width={scene.width ?? (scene.brand ? 1672 : 1240)} height={scene.height ?? (scene.brand ? 941 : 760)} alt="" fetchPriority={i === 0 ? 'high' : 'low'} loading="eager" decoding="async" />
    </div>)}
   </div>
   <div className={s.heroMotionFooter}>

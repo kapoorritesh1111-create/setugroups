@@ -2,8 +2,8 @@
 export const interiorLocales = {
   "Communication & Collaboration": ["კომუნიკაცია და თანამშრომლობა", "Коммуникация и совместная работа"],
   "One place to work together.": ["ერთი სივრცე ერთად მუშაობისთვის.", "Одно пространство для совместной работы."],
-  "Bring business email, calendars, meetings, files, contacts, team chat and assistive AI together, with a connected experience for SETU Flow users.": ["გააერთიანეთ საქმიანი ელფოსტა, კალენდრები, შეხვედრები, ფაილები, კონტაქტები, გუნდური ჩატი და AI ასისტენტი SETU Flow-ს მომხმარებლებისთვის ინტეგრირებულ გარემოში.", "Объедините деловую почту, календари, встречи, файлы, контакты, командный чат и ИИ-помощника в единой среде с интеграцией для пользователей SETU Flow."],
-  "SETU Workspace three-dimensional brand emblem": ["SETU Workspace-ის სამგანზომილებიანი ბრენდის სიმბოლო", "Трёхмерная эмблема SETU Workspace"],
+  "Bring business email, calendars, meetings, files and contacts together. Chat and AI assistance are being introduced in the standalone pilot, with connected workflows available in SETU Flow.": ["გააერთიანეთ საქმიანი ელფოსტა, კალენდრები, შეხვედრები, ფაილები და კონტაქტები. დამოუკიდებელი პილოტის ფარგლებში ინერგება ჩატი და AI დახმარება; ინტეგრირებული სამუშაო პროცესები ხელმისაწვდომია SETU Flow-ში.", "Объедините деловую почту, календари, встречи, файлы и контакты. Чат и ИИ-помощник внедряются в рамках пилота для отдельных команд; интегрированные процессы доступны в SETU Flow."],
+  "CrewGlobe three-dimensional brand emblem": ["CrewGlobe-ის სამგანზომილებიანი ბრენდის სიმბოლო", "Трёхмерная эмблема CrewGlobe"],
   "Enterprise Transformation": [
     "საწარმოს ტრანსფორმაცია",
     "Трансформация предприятий"

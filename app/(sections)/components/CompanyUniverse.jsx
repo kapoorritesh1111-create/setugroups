@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { crewglobe } from '../../../lib/crewglobe-brand.mjs';
 import styles from '../styles/interior.module.css';
 
 const copy = {
@@ -63,7 +64,7 @@ export default function CompanyUniverse({ locale }) {
       <p className={styles.universeRelated}>
         {t.more}: <Link href={`/${locale}/industries/global-trade`}>SETU Trade</Link>
         {' · '}<Link href={`/${locale}/products/setu-track`}>SETU Track</Link>
-        {' · '}<Link href={`/${locale}/products/setu-workspace`}>SETU Workspace</Link>
+        {' · '}<Link href={`${crewglobe.origin}/${locale}`}>CrewGlobe</Link>
       </p>
     </section>
   );

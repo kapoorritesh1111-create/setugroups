@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { crewglobe } from '../../../lib/crewglobe-brand.mjs';
 import { languageAlternates, localeTag } from '../../../i18n-config';
 import { getPage, groups, indexes, labels, standalone, tr } from '../../../data/interior.mjs';
 import styles from '../styles/interior.module.css';
@@ -156,7 +157,7 @@ export function CatalogPage({ locale, name }) {
           <div className={styles.catalog}>
             {Object.entries(groups[name]).map(([slug, entry]) => (
               <article key={slug} className={`${styles.card} ${['setu-flow', 'setu-workspace'].includes(slug) ? styles.featured : ''} ${slug === 'setu-workspace' ? styles.workspaceCard : ''}`}>
-                <Link href={`/${locale}${path}/${slug}`} className={styles.cardLink}>
+                <Link href={slug==='setu-workspace'?`${crewglobe.origin}/${locale}`:`/${locale}${path}/${slug}`} className={styles.cardLink}>
                   <div className={styles.cardContent}>
                     {entry.eyebrow && <p className={styles.cardMeta}>{tr(locale, entry.eyebrow)}</p>}
                     <h3 className={styles.cardName}>{entry.mark && <img className={styles.cardProductMark} src={entry.mark} alt="" width="28" height="28" />}{tr(locale, entry.title)}</h3>

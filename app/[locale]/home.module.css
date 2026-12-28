@@ -103,7 +103,7 @@
 @media(max-width:730px){.heroMotion{width:min(100%,520px);margin:0 auto}.heroMotionStage{aspect-ratio:1.52}.heroMotionScene{padding:7px}.heroMotionFooter{min-height:62px}}
 @media(prefers-reduced-motion:reduce){.heroMotionScene,.heroMotionScene[data-active=true]{transform:none;transition:none}}
 
-/* SETU Workspace: approved emblem on its own violet brand field. */
+/* CrewGlobe: approved emblem on its own violet brand field. */
 .productCard[data-product=workspace]{grid-column:1/-1;display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.35fr);align-items:center}
 .productCard[data-product=workspace] .productArt{margin-block:34px;aspect-ratio:2.02;background:radial-gradient(ellipse at 50% 44%,#f6f0ff,#e5dcfa 64%,#d4c4ef);box-shadow:none}
 .productCard[data-product=workspace] .productArt img{padding:5%;object-fit:contain}
