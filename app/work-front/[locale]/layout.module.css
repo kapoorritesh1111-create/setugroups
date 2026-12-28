@@ -1,21 +1,36 @@
-.header{background:var(--surface);color:var(--fg);border-bottom:1px solid var(--border)}
-.bar{width:min(100% - clamp(24px,7vw,96px),1240px);margin-inline:auto;display:flex;gap:clamp(12px,2.8vw,40px);align-items:center;justify-content:space-between;padding:12px 0}
-.brand{display:flex;align-items:center;gap:8px;font-size:1.2rem;font-weight:800;white-space:nowrap;letter-spacing:-.04em}
-.brand img{border-radius:12px}
-.nav,.tools{display:flex;align-items:center;gap:clamp(9px,2vw,23px)}
+.header{position:relative;z-index:15;background:var(--surface);color:var(--fg);border-bottom:1px solid var(--border)}
+.bar{width:min(100% - clamp(24px,7vw,96px),1240px);margin-inline:auto;display:flex;gap:clamp(12px,2.1vw,32px);align-items:center;justify-content:space-between;padding:10px 0}
+.header .bar{min-height:64px}
+.brand{display:flex;align-items:center;gap:8px;font-size:1.2rem;font-weight:800;white-space:nowrap;letter-spacing:-.04em;margin-inline-end:4px}
+.brand img{border-radius:12px;flex-shrink:0}
+.wordmark{display:flex;flex-direction:column;line-height:1.08;gap:3px}.wordmark small{font-size:.58rem;letter-spacing:.02em;font-weight:600;color:var(--muted)}
+.nav,.tools,.panel{display:flex;align-items:center;gap:clamp(9px,2vw,23px)}
+.panel{flex:1;justify-content:flex-end;min-width:0;gap:clamp(14px,3vw,40px)}
 .nav a{font-weight:650;font-size:.93rem;line-height:1.35}
 .nav a:hover,.footer a:hover{text-decoration:underline}
-.signin{background:#5c20ba;color:#fff;padding:10px 14px;border-radius:8px;min-height:44px;display:flex;align-items:center;text-align:center;font-weight:700;font-size:.88rem}
+.signin{background:#5c20ba;color:#fff;padding:8px 14px;border-radius:8px;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:.88rem;white-space:nowrap;flex-shrink:0}
 .signin:hover{background:#472098}
-.tools{gap:8px}
-.skip{position:absolute;left:-999em;z-index:20}.skip:focus{left:12px;top:10px;padding:10px;background:var(--surface);color:var(--fg)}
-.footer{background:var(--surface);border-top:1px solid var(--border);color:var(--muted);font-size:.82rem}.footer .bar{align-items:flex-start;padding:28px 0}.footer nav{display:flex;flex-wrap:wrap;gap:12px 18px}
-@media(max-width:780px){.bar{flex-wrap:wrap;gap:8px}.nav{width:100%;order:3;justify-content:space-between}.tools{margin-left:auto;gap:5px}.nav a{font-size:.82rem;min-height:44px;display:flex;align-items:center}.footer .bar{flex-direction:column;gap:12px}}
-@media(max-width:420px){.brand{font-size:1rem;gap:6px}.brand img{width:30px;height:30px}.signin{padding:8px;font-size:.78rem}.tools{gap:3px}.bar{width:calc(100% - 24px)}}
-
-.wordmark{display:flex;flex-direction:column;line-height:1.08;gap:3px}.wordmark small{font-size:.58rem;letter-spacing:.02em;font-weight:600;color:var(--muted)}
-/* Shared controls were originally designed for the dark corporate header.
-   Match the independent light/dark Work header rather than using pale text on white. */
+.tools{gap:8px;flex-shrink:0}
 .tools button,.tools summary{color:var(--fg)}
 .tools button:hover,.tools summary:hover,.tools details[open]>summary{color:var(--fg);background:var(--surface-2)}
-@media(max-width:365px){.bar{gap:5px}.brand{font-size:.94rem;gap:5px}.brand img{width:28px;height:28px}.tools{gap:2px}.tools button{min-width:32px}.tools summary{padding-inline:3px;gap:3px}.signin{padding:7px 9px}.nav{gap:7px}.nav a{overflow-wrap:anywhere}}
+.menuToggle{display:none;width:44px;height:44px;padding:8px;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:8px;color:var(--fg);background:var(--surface);cursor:pointer;flex-shrink:0}
+.menuToggle:hover,.menuToggle[aria-expanded=true]{background:var(--surface-2)}
+.skip{position:absolute;left:-999em;z-index:20}.skip:focus{left:12px;top:10px;padding:10px;background:var(--surface);color:var(--fg)}
+.footer{background:var(--surface);border-top:1px solid var(--border);color:var(--muted);font-size:.82rem}.footer .bar{align-items:flex-start;padding:28px 0}.footer nav{display:flex;flex-wrap:wrap;gap:12px 18px}
+@media(max-width:1020px){
+ .header .bar{width:calc(100% - 24px);gap:8px;justify-content:flex-start;padding:9px 0}
+ .header .brand{margin-inline-end:auto;font-size:1.04rem;gap:6px}
+ .header .brand img{width:34px;height:34px}
+ .menuToggle{display:inline-flex}
+ .signin{font-size:.85rem;padding:8px 12px}
+ .panel{display:none;position:absolute;inset:100% 0 auto;flex-direction:column;align-items:stretch;justify-content:flex-start;max-height:calc(100dvh - 64px);overflow:auto;padding:6px max(12px,calc((100% - 600px)/2)) 16px;background:var(--surface);border-block:1px solid var(--border);box-shadow:0 14px 25px #11182719;gap:10px;z-index:15}
+ .panel[data-open=true]{display:flex}
+ .nav{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+ .nav a{display:flex;align-items:center;min-height:44px;border-bottom:1px solid var(--border);padding:10px 8px;font-size:.95rem;overflow-wrap:anywhere}
+ .tools{margin-inline-start:8px;gap:10px;align-self:flex-start;align-items:center}
+ /* Put the language list into the flow and keep it accessible on short screens. */
+ .tools details[open]>ul{position:static;transform:none;margin-top:8px;box-shadow:none;min-width:0;width:max-content;max-width:100%}
+ .tools:has(details[open]){align-items:flex-start}
+}
+@media(max-width:780px){.footer .bar{flex-direction:column;gap:12px}}
+@media(max-width:365px){.header .bar{gap:6px}.header .brand{font-size:.96rem;gap:5px}.header .brand img{width:30px;height:30px}.signin{padding:8px 9px;font-size:.81rem}}

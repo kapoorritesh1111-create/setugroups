@@ -1,9 +1,6 @@
-import WorkMarketingPage, { generateMetadata as marketingMetadata } from '../../[locale]/products/setu-workspace/page';
-import { crewglobe } from '../../../lib/crewglobe-brand.mjs';
-export async function generateMetadata(props) {
- const metadata = await marketingMetadata(props);
- return {...metadata, icons:{icon:crewglobe.origin+crewglobe.favicon}};
+import StandaloneMarketing,{standaloneMetadata} from './StandaloneMarketing';
+export async function generateMetadata({params}){
+ const {locale}=await params;
+ return standaloneMetadata(locale,'https://crewglobe.com');
 }
-export default function Page({ params }) {
- return <WorkMarketingPage params={params} dedicated/>;
-}
+export default function Page({params}){return <StandaloneMarketing params={params} origin="https://crewglobe.com"/>;}

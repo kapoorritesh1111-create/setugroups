@@ -52,7 +52,7 @@ test('digital card points to SETU Groups Workspace, retains identity, and refres
 test('dedicated CrewGlobe site uses one brand lockup, while corporate product page retains its hero brand',()=>{
   assert.match(page,/\{!dedicated&&<div className=\{styles\.brand\}>/);
   assert.match(page,/<h1>\{tr\(locale,entry\.heading\)\}<\/h1>/);
-  const header=read('../app/work-front/[locale]/layout.jsx');
+  const header=read('../app/work-front/[locale]/StandaloneHeader.jsx');
   assert.match(header,/<a className=\{styles\.brand\}/);
   const css=read('../app/[locale]/products/setu-workspace/workspace.module.css');
   assert.match(css,/\.heroCopy>h1:first-child\{margin-top:0\}/);
