@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
+import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {marketing,marketingCopy} from '../app/work-front/[locale]/marketing-copy.mjs';
 import {standaloneAccessRequestHref,standaloneRequest} from '../lib/crewglobe-brand.mjs';
@@ -98,4 +99,55 @@ test('pricing restores an allowlisted market from the URL without changing defau
  for(const key of ['ge','eu','in','ae']) assert.equal(marketFromSearch('?market='+key),key);
  for(const query of ['', '?market=bad', '?market=', '?market=EU', '?market=javascript%3Aalert%281%29']) assert.equal(marketFromSearch(query),'ge');
  assert.equal(marketFromSearch('?source=homepage&market=eu'),'eu');
+});
+
+import {storyCopies} from '../app/work-front/[locale]/story-copy.mjs';
+test('inclusive story for individuals, freelancers, small teams and businesses is localized',()=>{
+ for(const [locale,t] of Object.entries(storyCopies)){
+  assert.deepEqual(Object.keys(t).sort(),Object.keys(storyCopies.en).sort(),locale);
+  assert.equal(t.audiences.length,4);assert.equal(t.setup.length,3);
+  assert.ok(t.audiences.every(a=>a.length===5));
+  assert.ok(t.soloFaq.length===2&&t.soloNote.length>0);
+ }
+ assert.match(storyCopies.en.heroBody,/Start with yourself/);
+ assert.match(storyCopies.en.soloFaq[1],/no separate free plan announced/);
+ assert.match(src,/story\.audiences\.map/);
+ assert.match(src,/story\.visualLabel/);
+ assert.match(src,/starterMarkets\.map/);
+ assert.match(src,/story\.setup\.map/);
+ assert.match(src,/id="use-cases"/);
+ assert.match(src,/id="getting-started"/);
+});
+
+import {coraCopies} from '../app/work-front/[locale]/cora-copy.mjs';
+test('Cora preview shows actual synthetic pilot UI and bounded guidance in every locale',()=>{
+ for(const [locale,t] of Object.entries(coraCopies)){
+  assert.deepEqual(Object.keys(t).sort(),Object.keys(coraCopies.en).sort(),locale);
+  assert.equal(t.steps.length,3);assert.equal(t.details.length,3);
+  assert.ok(t.caption.length>0);
+ }
+ assert.match(coraCopies.en.note,/where enabled/);
+ assert.match(coraCopies.en.note,/requires your consent/);
+ assert.match(coraCopies.en.note,/does not read your inbox, files, chats or CRM/);
+ assert.match(coraCopies.en.steps[2][1],/never sends a message or changes your workspace/);
+ assert.match(src,/cora-pilot-sample\.png/);
+ assert.match(src,/cora\.caption/);
+ const page=read('../app/work-front/[locale]/ProductPages.jsx');
+ assert.match(page,/cora-pilot-sample\.png/);
+ assert.match(page,/cora\.caption/);
+ assert.ok(readFileSync(new URL('../public/ecosystem/workspace/cora-pilot-sample.png',import.meta.url)).length>10000);
+});
+
+test('Connected Spark accents the Cora story without replacing the actual pilot interface',()=>{
+ const hero=readFileSync(new URL('../public/ecosystem/workspace/cora-spark-3d.webp',import.meta.url));
+ assert.equal(hero.toString('ascii',0,4),'RIFF');
+ assert.equal(hero.toString('ascii',8,12),'WEBP');
+ const icon=readFileSync(new URL('../public/ecosystem/workspace/cora.svg',import.meta.url));
+ assert.equal(createHash('sha256').update(icon).digest('hex'),'9e435d390c5de8938af5c4cc79cb7affaabe000c750fc45a5aac68057c8c897c');
+ assert.match(src,/cora-spark-3d\.webp/);
+ assert.match(src,/cora-pilot-sample\.png/);
+ assert.match(src,/AppIcon name="cora"/);
+ const page=read('../app/work-front/[locale]/ProductPages.jsx');
+ assert.match(page,/cora-spark-3d\.webp/);
+ assert.match(page,/cora-pilot-sample\.png/);
 });

@@ -4,6 +4,8 @@ import {standaloneRequest} from '../../../lib/crewglobe-brand.mjs';
 import {workPages} from '../../../lib/work-route.mjs';
 import {marketingCopy} from './marketing-copy.mjs';
 import {siteCopy} from './site-copy.mjs';
+import {storyCopy} from './story-copy.mjs';
+import {coraCopy} from './cora-copy.mjs';
 import {starterMarkets,rateLabel} from './pricing-data.mjs';
 import StarterPrice from './StarterPrice';
 import styles from './product-pages.module.css';
@@ -27,26 +29,26 @@ function CrmAddon({copy:t}){
   <div><h2>{t.crmTitle}</h2><p>{t.crmBody}</p><div className={styles.actions}><CTA>{t.crmCta}</CTA><a className={styles.textLink} href={connected}>{t.crmExisting} <Arrow/></a></div></div>
  </aside>;
 }
-function FAQ({locale}){const t=marketingCopy(locale);return <section className={styles.section} id="faq"><div className={styles.wrap}><Heading title={t.faqTitle}/><div className={styles.faqs}>{t.faqs.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>;}
+function FAQ({locale}){const t=marketingCopy(locale),story=storyCopy(locale);return <section className={styles.section} id="faq"><div className={styles.wrap}><Heading title={t.faqTitle}/><div className={styles.faqs}>{[story.soloFaq,...t.faqs].map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>;}
 function Features({locale}){
- const t=siteCopy(locale),m=marketingCopy(locale);
+ const t=siteCopy(locale),m=marketingCopy(locale),story=storyCopy(locale),cora=coraCopy(locale);
  return <>
- <Header locale={locale} page="features" title={t.featuresTitle} body={t.featuresIntro}><CTA>{m.primary}</CTA><CTA href={'/'+locale+'/pricing'} secondary>{t.seePlans}</CTA></Header>
+ <Header locale={locale} page="features" title={story.featuresTitle} body={story.featuresIntro}><CTA>{m.primary}</CTA><CTA href={'/'+locale+'/pricing'} secondary>{t.seePlans}</CTA></Header>
  <section className={styles.section}><div className={styles.wrap}><div className={styles.features}>
   {t.featureDetails.map(([name,desc],i)=><article key={name} className={styles.feature}>
-   <Image unoptimized src={`/ecosystem/workspace/${iconNames[i]}.png`} width={60} height={60} alt="" className={styles.icon}/>
+   <div className={styles.featureVisual} data-app={iconNames[i]}><Image unoptimized src={`/ecosystem/workspace/${iconNames[i]}.png`} width={92} height={92} alt="" className={styles.icon}/></div>
    <div><span className={styles.badge}>{m.apps[i][3]}</span><h2>{name}</h2><p>{desc}</p></div>
   </article>)}
-  </div><div className={styles.coraTile}><Image unoptimized src="/ecosystem/workspace/cora.svg" width={84} height={84} alt=""/><div><h2>{t.coraTitle}</h2><p>{t.coraIntro}</p><a className={styles.textLink} href={'/'+locale+'/cora'}>{t.meetCora} <Arrow/></a></div></div>
+  </div><div className={styles.coraTile}><Image unoptimized src="/ecosystem/workspace/cora.svg" width={84} height={84} alt=""/><div><h2>{cora.title}</h2><p>{cora.body}</p><a className={styles.textLink} href={'/'+locale+'/cora'}>{t.meetCora} <Arrow/></a></div></div>
   </div></section>
  <section className={styles.sectionAlt}><div className={styles.wrap}><CrmAddon copy={t}/></div></section>
  <FAQ locale={locale}/>
  </>;
 }
 function Pricing({locale}){
- const t=siteCopy(locale),m=marketingCopy(locale);
+ const t=siteCopy(locale),m=marketingCopy(locale),story=storyCopy(locale);
  return <>
- <Header locale={locale} page="pricing" title={t.priceTitle} body={t.priceIntro} eyebrow={t.founding}><CTA>{m.primary}</CTA></Header>
+ <Header locale={locale} page="pricing" title={story.priceTitle} body={story.priceIntro} eyebrow={t.founding}><CTA>{m.primary}</CTA></Header>
  <section className={styles.section}><div className={styles.wrap}>
   <div className={styles.offerBar}><div><p className={styles.kicker}>{t.founding}</p><h2>{t.foundingBig}</h2></div><span className={styles.offerPill}>{t.save}</span></div>
   <div className={styles.plans}>
@@ -56,7 +58,7 @@ function Pricing({locale}){
     <ul>{t.planBullets[i].map(item=><li key={item}><span aria-hidden="true">✓</span>{item}</li>)}</ul><CTA>{t.planCta[i]}</CTA>
    </article>)}
   </div>
-  <p className={styles.disclaimer}>{t.offerTerms}</p>
+  <p className={styles.disclaimer}>{t.offerTerms}</p><p className={styles.soloNote}>{story.soloNote}</p>
   <div className={styles.marketGrid}>{starterMarkets.map((market,i)=><article key={market.key}><h3>{t.marketNames[i]}</h3><p className={styles.launchPeriod}>{t.launchPeriod}</p><strong>{rateLabel(market,'launch')}</strong><p>{t.perUser}</p><p className={styles.renewal}>{t.regularAfter}: <b>{rateLabel(market,'regular')}</b></p></article>)}</div>
   <p className={styles.disclaimer}>{t.marketNote}</p>
  </div></section>
@@ -69,22 +71,25 @@ function Pricing({locale}){
  </>;
 }
 function Cora({locale}){
- const t=siteCopy(locale),m=marketingCopy(locale);
+ const t=siteCopy(locale),m=marketingCopy(locale),cora=coraCopy(locale);
  return <>
- <Header locale={locale} page="cora" title={t.coraTitle} body={t.coraIntro} eyebrow={m.coraKicker}><CTA>{t.coraCta}</CTA></Header>
+ <Header locale={locale} page="cora" title={cora.title} body={cora.body} eyebrow={cora.kicker}><CTA>{t.coraCta}</CTA></Header>
  <section className={styles.section}><div className={styles.wrap}>
-  <div className={styles.coraLead}><Image unoptimized src="/ecosystem/workspace/cora.svg" width={168} height={168} alt="Cora"/><div><Heading title={m.coraTitle} body={m.coraBody}/><p className={styles.safety}>{t.coraSafety}</p></div></div>
-  <div className={styles.providers}>{t.coraDetail.map(([name,desc],i)=><article key={name}><span className={styles.step}>{'0'+(i+1)}</span><h3>{name}</h3><p>{desc}</p></article>)}</div>
+  <div className={styles.coraShowcase}>
+   <div><div className={styles.coraIdentityRow}><Image unoptimized src="/ecosystem/workspace/cora-spark-3d.webp" width={512} height={512} alt="" className={styles.coraCharacter}/><Image unoptimized src="/ecosystem/workspace/cora.svg" width={48} height={48} alt="Cora"/></div><Heading title={cora.detailTitle}/><p className={styles.safety}>{cora.note}</p><ol className={styles.coraWorkflow}>{cora.steps.map(([title,desc],i)=><li key={title}><span aria-hidden="true">{i+1}</span><div><h3>{title}</h3><p>{desc}</p></div></li>)}</ol></div>
+   <figure><a href="/ecosystem/workspace/cora-pilot-sample.png" target="_blank" rel="noreferrer"><Image unoptimized src="/ecosystem/workspace/cora-pilot-sample.png" width={1050} height={840} alt={cora.caption}/></a><figcaption>{cora.caption}</figcaption></figure>
+  </div>
+  <div className={styles.coraDetailList}>{cora.details.map(([name,desc])=><article key={name}><h3>{name}</h3><p>{desc}</p></article>)}</div>
  </div></section>
  <section className={styles.ctaBand}><div className={styles.wrap}><Heading title={t.foundingBig} body={t.foundingShort}/><div className={styles.actions}><CTA>{m.primary}</CTA><CTA href={'/'+locale+'/pricing'} secondary>{t.seePlans}</CTA></div></div></section>
  </>;
 }
 function Contact({locale}){
- const t=siteCopy(locale),m=marketingCopy(locale);
+ const t=siteCopy(locale),m=marketingCopy(locale),story=storyCopy(locale);
  const ctas=[[standaloneRequest,t.contactApply],[signIn,t.contactExisting],[groups+'/'+locale+'/contact',t.contactCompany]];
  return <>
- <Header locale={locale} page="contact" title={t.contactTitle} body={t.contactIntro}><CTA>{m.primary}</CTA><CTA href={'/'+locale+'/pricing'} secondary>{t.seePlans}</CTA></Header>
- <section className={styles.section}><div className={styles.wrap}><div className={styles.providers}>
+ <Header locale={locale} page="contact" title={story.contactTitle} body={story.contactIntro}><CTA>{m.primary}</CTA><CTA href={'/'+locale+'/pricing'} secondary>{t.seePlans}</CTA></Header>
+ <section className={styles.section}><div className={styles.wrap}><p className={styles.soloNote}>{story.soloNote}</p><div className={styles.providers}>
   {t.contactCards.map(([name,desc],i)=><article key={name} className={i===0?styles.contactFeatured:''}><h2>{name}</h2><p>{desc}</p><CTA href={ctas[i][0]}>{ctas[i][1]}</CTA>{i===1&&<a className={styles.textLink} href={connected}>{t.crmExisting} <Arrow/></a>}</article>)}
  </div></div></section>
  <FAQ locale={locale}/>

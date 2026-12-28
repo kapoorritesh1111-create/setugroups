@@ -69,5 +69,8 @@ test('dedicated hosts serve the four real product paths without changing corpora
  assert.deepEqual(route('crewglobe.ge','/pricing'),{action:'redirect',host:'crewglobe.ge',path:'/ka/pricing',stripQuery:true});
  for(const path of ['/en/pricing/x','/en/cora/../contact','/en/api/pricing','/work-front/en/ge/pricing'])assert.deepEqual(route('crewglobe.ge',path),{action:'redirect',host:'crewglobe.ge',path:'/ka',stripQuery:true});
  assert.equal(isGeorgianPublicAsset('/ecosystem/workspace/cora.svg'),true);
+ assert.equal(isGeorgianPublicAsset('/ecosystem/workspace/cora-pilot-sample.png'),true);
+ assert.equal(isGeorgianPublicAsset('/ecosystem/workspace/cora-spark-3d.webp'),true);
+ assert.equal(isGeorgianPublicAsset('/ecosystem/workspace/cora-private.png'),false);
  assert.equal(isGeorgianPublicAsset('/ecosystem/workspace/cora-debug.svg'),false);
 });
