@@ -12,7 +12,7 @@ export default function StandaloneHeader({locale,brand,nav,labels}){
   const outside=(event)=>{if(open&&!header.current?.contains(event.target))setOpen(false);};
   const escape=(event)=>{if(event.key==='Escape'&&open&&!event.defaultPrevented){
    // Language menu has its own Escape behavior; close it before the main menu.
-   if(event.target instanceof Element&&event.target.closest('details[open]'))return;
+   if(event.target instanceof window.Element&&event.target.closest('details[open]'))return;
    setOpen(false);trigger.current?.focus();
   }};
   const viewport=window.matchMedia('(max-width: 1020px)');

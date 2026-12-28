@@ -27,7 +27,7 @@ export function StandaloneNotice({locale}){
  }
  if(!open)return null;
  return <aside className={s.notice} aria-label={copy.title}>
-  <div className={s.noticeInner}><p>{t.short}</p><div className={s.actions}><a href="#browser-storage" onClick={()=>window.dispatchEvent(new Event(openPolicy))}>{copy.link}</a><button type="button" onClick={dismiss}>{copy.dismiss}</button></div></div>
+  <div className={s.noticeInner}><p>{t.short}</p><div className={s.actions}><a href="#browser-storage" onClick={()=>window.dispatchEvent(new window.Event(openPolicy))}>{copy.link}</a><button type="button" onClick={dismiss}>{copy.dismiss}</button></div></div>
  </aside>;
 }
 export function StandaloneBrowserPolicy({locale}){
@@ -49,7 +49,7 @@ export function StandaloneBrowserPolicy({locale}){
    <h3>{copy.choicesTitle}</h3><p>{copy.choices} <a href={`https://www.setugroups.com/${locale}/contact`}>SETU Groups LLC</a></p>
    <button type="button" onClick={()=>{
     try{localStorage.removeItem(NOTICE_KEY);}catch{ /* readable without storage */ }
-    window.dispatchEvent(new Event(resetNotice));setStatus(copy.resetDone);
+    window.dispatchEvent(new window.Event(resetNotice));setStatus(copy.resetDone);
    }}>{t.reopen}</button><span role="status">{status}</span>
   </div>
  </details>;
