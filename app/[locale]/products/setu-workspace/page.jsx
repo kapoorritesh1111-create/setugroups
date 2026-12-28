@@ -132,7 +132,7 @@ export default async function Page({ params, dedicated=false }) {
         </nav>}
         <div className={styles.heroGrid}>
           <div className={styles.heroCopy}>
-            <div className={styles.brand}><Image unoptimized src={entry.mark} width={45} height={45} alt="" priority/><span>CrewGlobe<small className={styles.endorsement}>by SETU Groups</small></span></div>
+            {!dedicated&&<div className={styles.brand}><Image unoptimized src={entry.mark} width={45} height={45} alt="" priority/><span>CrewGlobe<small className={styles.endorsement}>by SETU Groups</small></span></div>}
             <h1>{tr(locale,entry.heading)}</h1>
             <p>{tr(locale,entry.description)}</p>
             <div className={styles.actions}><Button external href={appURL}>{t.open}</Button><Button external href={contact} secondary>{t.demo}</Button></div>
