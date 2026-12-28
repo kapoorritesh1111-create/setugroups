@@ -6,8 +6,9 @@ import {marketingCopy} from './marketing-copy.mjs';
 import {siteCopy} from './site-copy.mjs';
 import {storyCopy} from './story-copy.mjs';
 import {coraCopy} from './cora-copy.mjs';
-import {starterMarkets,rateLabel} from './pricing-data.mjs';
+import {displayMarkets,displayRate} from './pricing-data.mjs';
 import StarterPrice from './StarterPrice';
+import {currencyCopy} from './currency-copy.mjs';
 import styles from './product-pages.module.css';
 const signIn='https://app.crewglobe.ge/client-login';
 const connected='https://mail.setuflowcrm.com/client-login';
@@ -48,8 +49,8 @@ function Features({locale}){
  <FAQ locale={locale}/>
  </>;
 }
-function Pricing({locale}){
- const t=siteCopy(locale),m=marketingCopy(locale),story=storyCopy(locale);
+function Pricing({locale,georgian}){
+ const t=siteCopy(locale),m=marketingCopy(locale),story=storyCopy(locale),markets=displayMarkets(georgian),currency=currencyCopy[locale]??currencyCopy.en;
  return <>
  <Header locale={locale} page="pricing" title={story.priceTitle} body={story.priceIntro} eyebrow={t.founding}><CTA>{m.primary}</CTA></Header>
  <section className={styles.section}><div className={styles.wrap}>
@@ -57,13 +58,13 @@ function Pricing({locale}){
   <div className={styles.plans}>
    {t.planNames.map((name,i)=><article key={name} className={`${styles.plan} ${i===0?styles.featured:''}`}>
     <span className={styles.planTag}>{t.planTags[i]}</span><h2>{name}</h2><p>{t.planDesc[i]}</p>
-    {i===0?<StarterPrice copy={t}/>:<div className={styles.quote}><strong>{t.quote}</strong></div>}
+    {i===0?<StarterPrice copy={t} georgian={georgian}/>:<div className={styles.quote}><strong>{t.quote}</strong></div>}
     <ul>{t.planBullets[i].map(item=><li key={item}><span aria-hidden="true">✓</span>{item}</li>)}</ul><CTA>{t.planCta[i]}</CTA>
    </article>)}
   </div>
   <p className={styles.disclaimer}>{t.offerTerms}</p><p className={styles.soloNote}>{story.soloNote}</p>
-  <div className={styles.marketGrid}>{starterMarkets.map((market,i)=><article key={market.key}><h3>{t.marketNames[i]}</h3><p className={styles.launchPeriod}>{t.launchPeriod}</p><strong>{rateLabel(market,'launch')}</strong><p>{t.perUser}</p><p className={styles.renewal}>{t.regularAfter}: <b>{rateLabel(market,'regular')}</b></p></article>)}</div>
-  <p className={styles.disclaimer}>{t.marketNote}</p>
+  {!georgian&&<div className={styles.marketGrid}>{markets.map((market,i)=><article key={market.key}><h3>{t.marketNames[i]}</h3><p className={styles.launchPeriod}>{t.launchPeriod}</p><strong>{displayRate(market,'launch')}</strong><p>{t.perUser}</p><p className={styles.renewal}>{t.regularAfter}: <b>{displayRate(market,'regular')}</b></p></article>)}</div>}
+  <p className={styles.disclaimer}>{georgian?currency.geoNote:currency.usdNote}</p>
  </div></section>
  <section className={styles.sectionAlt}><div className={styles.wrap}><Heading title={t.compareTitle} body={t.compareIntro}/>
   <div className={styles.tableScroll} tabIndex={0} role="region" aria-label={t.compareTitle}><table className={styles.table}><thead><tr>{t.tableHeaders.map(col=><th key={col} scope="col">{col}</th>)}</tr></thead><tbody>{t.tableRows.map(([label,...cells])=><tr key={label}><th scope="row">{label}</th>{cells.map((cell,i)=><td key={i}>{cell}</td>)}</tr>)}</tbody></table></div>
@@ -101,8 +102,8 @@ function Contact({locale}){
  <FAQ locale={locale}/>
  </>;
 }
-export default async function ProductPages({params}){
+export default async function ProductPages({params,georgian=false}){
  const {locale,page}=await params;
  if(!workPages.includes(page))notFound();
- return <div className={styles.page}>{page==='pricing'?<Pricing locale={locale}/>:page==='features'?<Features locale={locale}/>:page==='cora'?<Cora locale={locale}/>:<Contact locale={locale}/>}</div>;
+ return <div className={styles.page}>{page==='pricing'?<Pricing locale={locale} georgian={georgian}/>:page==='features'?<Features locale={locale}/>:page==='cora'?<Cora locale={locale}/>:<Contact locale={locale}/>}</div>;
 }

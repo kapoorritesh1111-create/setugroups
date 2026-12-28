@@ -4,7 +4,8 @@ import { marketingCopy } from './marketing-copy.mjs';
 import {siteCopy} from './site-copy.mjs';
 import {storyCopy} from './story-copy.mjs';
 import {coraCopy} from './cora-copy.mjs';
-import {starterMarkets,rateLabel} from './pricing-data.mjs';
+import {displayMarkets,displayRate} from './pricing-data.mjs';
+import {currencyCopy} from './currency-copy.mjs';
 import {workPages} from '../../../lib/work-route.mjs';
 import styles from './standalone-marketing.module.css';
 
@@ -33,6 +34,7 @@ export function standaloneMetadata(locale,origin,page) {
 }
 export default async function StandaloneMarketing({params,origin}){
  const {locale}=await params, t=marketingCopy(locale),site=siteCopy(locale),story=storyCopy(locale),cora=coraCopy(locale);
+ const georgian=origin==='https://crewglobe.ge', markets=displayMarkets(georgian), currency=currencyCopy[locale]??currencyCopy.en;
  const intake=standaloneRequest;
  const pageLink=(page)=>'/'+locale+'/'+page;
  return <div className={styles.page}>
@@ -58,8 +60,9 @@ export default async function StandaloneMarketing({params,origin}){
  </section>
  <section className={styles.launchStrip} aria-label={site.founding}><div className={styles.wrap}>
   <div className={styles.launchLead}><strong>{site.founding}</strong><p>{story.launchShort}</p></div>
-  <div className={styles.launchMarkets}>{starterMarkets.map((market,i)=><div key={market.key}><span>{site.marketNames[i]}</span><b>{rateLabel(market,'launch')}</b><small>{site.perUser}</small></div>)}</div>
+  <div className={`${styles.launchMarkets} ${georgian?styles.localLaunchMarkets:''}`}>{markets.map((market,i)=><div key={market.key}><span>{site.marketNames[i]}</span><b>{displayRate(market,'launch')}</b><small>{site.perUser}</small></div>)}</div>
   <a href={pageLink('pricing')} className={styles.launchLink}>{site.seePlans} <Arrow/></a>
+ {!georgian&&<small className={styles.currencyNote}>{currency.usdNote}</small>}
  </div></section>
  <section id="workspace" tabIndex={-1} className={styles.section}><span id="apps" aria-hidden="true"/>
   <div className={`${styles.wrap} ${styles.workspaceOverview}`}>

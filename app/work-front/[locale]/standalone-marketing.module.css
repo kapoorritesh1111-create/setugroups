@@ -106,3 +106,6 @@
 .signin>p{max-width:100%;overflow-wrap:anywhere}
 @media(max-width:560px){.hero .actions{align-items:stretch}.hero .actions>.primary,.hero .actions>.secondary{height:100%}}
 .productFrame picture{display:block;width:100%;line-height:0}
+
+.localLaunchMarkets{grid-template-columns:minmax(0,1fr)}
+.currencyNote{grid-column:1/-1;color:var(--muted);font-size:.75rem;line-height:1.45}

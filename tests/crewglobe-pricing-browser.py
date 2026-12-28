@@ -12,7 +12,7 @@ from playwright.sync_api import sync_playwright
 
 BASE = os.environ.get("CREWGLOBE_TEST_BASE", "http://127.0.0.1:3233")
 FORM = "https://app.crewglobe.ge/work-request"
-MARKETING_HOST = "crewglobe.ge"
+MARKETING_HOST = "crewglobe.com"
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *args, **kwargs):
         return None
@@ -46,22 +46,38 @@ with sync_playwright() as p:
         page.goto(f"http://{MARKETING_HOST}/{locale}/pricing", wait_until="networkidle")
         market = page.locator("#billing-market")
         prices = page.locator('[aria-live="polite"]')
-        assert market.input_value() == "ge"
-        market.select_option("eu")
-        assert page.url.endswith("?market=eu")
+        assert market.input_value() == "eu"
+        market.select_option("in")
+        assert page.url.endswith("?market=in")
         page.locator('main a[href="'+FORM+'"]').nth(1).click()
         page.wait_for_url(FORM)
         page.go_back(wait_until="networkidle")
-        assert market.input_value() == "eu"
-        assert prices.get_by_text("€3", exact=True).is_visible()
-        assert prices.get_by_text("€4", exact=True).is_visible()
+        assert market.input_value() == "in"
+        assert prices.get_by_text("≈ $1.60", exact=True).is_visible()
+        assert prices.get_by_text("≈ $2.14", exact=True).is_visible()
         page.reload(wait_until="networkidle")
-        assert market.input_value() == "eu"
-        assert prices.get_by_text("€3", exact=True).is_visible()
+        assert market.input_value() == "in"
+        assert prices.get_by_text("≈ $1.60", exact=True).is_visible()
         # Unknown market cannot be used for a price.
         page.goto(f"http://{MARKETING_HOST}/{locale}/pricing?market=unknown", wait_until="networkidle")
-        assert market.input_value() == "ge"
-        assert prices.get_by_text("GEL 9", exact=True).is_visible()
+        assert market.input_value() == "eu"
+        assert prices.get_by_text("≈ $3.21", exact=True).is_visible()
         page.close()
         print(f"PASS {locale}: apply/Back, reload, invalid market", flush=True)
+    MARKETING_HOST = "crewglobe.ge"
+    for locale in ("en", "ka", "hi", "ru"):
+        page = browser.new_page(viewport={"width": 390, "height": 844})
+        page.route("**/*", relay)
+        for suffix in ("", "/features", "/pricing", "/cora", "/contact"):
+            page.goto(f"http://{MARKETING_HOST}/{locale}{suffix}", wait_until="networkidle")
+            content = page.locator("main").inner_text()
+            assert not any(term in content.lower() for term in ("pilot", "in development", "პილოტ", "पायलट", "पилот", "пилот", "в разработке")), (locale,suffix,content)
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (locale,suffix)
+            if suffix in ("", "/pricing"):
+                assert "GEL 9" in content and not any(c in content for c in ("€3", "₹150", "AED 12", "≈ $")), (locale,suffix)
+            if suffix == "/pricing":
+                assert page.locator("#billing-market").count() == 0
+                assert "GEL 12" in content
+        print(f"PASS {locale}: Georgian site GEL only, all 5 pages, mobile fit", flush=True)
+        page.close()
     browser.close()

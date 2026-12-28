@@ -6,7 +6,7 @@ import {marketing,marketingCopy} from '../app/work-front/[locale]/marketing-copy
 import {standaloneAccessRequestHref,standaloneRequest} from '../lib/crewglobe-brand.mjs';
 const read=(p)=>readFileSync(new URL(p,import.meta.url),'utf8');
 const src=read('../app/work-front/[locale]/StandaloneMarketing.jsx');
-test('same complete localized sections and honest pilot labels in all four locales',()=>{
+test('same complete localized sections and customer-facing availability labels in all four locales',()=>{
  for(const [locale,t] of Object.entries(marketing)){
   assert.deepEqual(Object.keys(t).sort(),Object.keys(marketing.en).sort(),locale);
   assert.equal(t.apps.length,6); assert.equal(t.coraExamples.length,3);
@@ -114,7 +114,7 @@ test('inclusive story for individuals, freelancers, small teams and businesses i
  assert.match(src,/story\.audiences\.map/);
  assert.match(src,/story\.mailCaption/);
  assert.match(src,/mail-pilot-sample\.png/);
- assert.match(src,/starterMarkets\.map/);
+ assert.match(src,/markets\.map/);
  assert.match(src,/story\.setup\.map/);
  assert.match(src,/id="use-cases"/);
  assert.match(src,/id="getting-started"/);
@@ -165,4 +165,23 @@ test('actual mailbox sample is the prominent product visual; no provider brandin
   assert.ok(t.body.includes('Crew Operations & Routing Assistant'),locale);
   assert.doesNotMatch(t.body,/OpenAI/);
  }
+});
+
+import {displayMarkets,displayRate} from '../app/work-front/[locale]/pricing-data.mjs';
+test('host pricing uses GEL in Georgia and indicative USD elsewhere without altering approved billing',()=>{
+ assert.deepEqual(displayMarkets(true).map(m=>displayRate(m,'launch')),['GEL 9']);
+ const international=displayMarkets(false);
+ assert.deepEqual(international.map(m=>m.currency),['USD','USD','USD','USD']);
+ assert.ok(international.every(m=>m.indicative&&displayRate(m,'launch').startsWith('≈ $')&&Math.abs(m.launch-m.regular*.75)<1e-8));
+ assert.equal(marketFromSearch('?market=bad','eu'),'eu');
+ const ge=read('../app/work-front/[locale]/ge/[page]/page.jsx');assert.match(ge,/georgian\/>/);
+ const page=read('../app/work-front/[locale]/ProductPages.jsx');assert.match(page,/displayMarkets\(georgian\)/);
+});
+test('public copy avoids internal status terminology while retaining accurate availability across locales',()=>{
+ const banned=/\bpilot\b|\bin development\b|პილოტ|საპილოტ|पायलट|विकास में|пилот|в разработке/i;
+ for(const locale of ['en','ka','hi','ru']) {
+ const m=marketingCopy(locale),s=storyCopies[locale],c=coraCopies[locale],p=siteCopies[locale];
+ for(const value of [m.apps,m.faqs,s.workspaceBody,s.featuresIntro,c.kicker,c.note,c.caption,p.contactCards,p.tableRows,p.featureDetails]) assert.doesNotMatch(JSON.stringify(value),banned,locale);
+ }
+ assert.match(marketing.en.apps[0][2],/New mailbox activation is arranged separately/);
 });

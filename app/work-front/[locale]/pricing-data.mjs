@@ -11,7 +11,15 @@ export function rateLabel(market,which){
  const value=market[which];
  return market.currency==='EUR'?'€'+value:market.currency==='INR'?'₹'+value:market.currency+' '+value;
 }
-export function marketFromSearch(search){
+export function marketFromSearch(search,fallback='ge'){
  const key=new URLSearchParams(search).get('market');
- return starterMarkets.some(entry=>entry.key===key)?key:'ge';
+ return starterMarkets.some(entry=>entry.key===key)?key:fallback;
 }
+
+// Display only: the approved original prices and billing currency remain unchanged.
+// NBG official indicative rates checked 2026-12-28: https://nbg.gov.ge/en/monetary-policy/currency
+const lariPerUnit=Object.freeze({GEL:1,EUR:2.7631,INR:2.7660/100,AED:7.0411/10,USD:2.5862});
+export function displayMarkets(georgian){
+ return georgian?starterMarkets.filter(m=>m.key==='ge'):starterMarkets.map(m=>Object.freeze({...m,currency:'USD',regular:m.regular*lariPerUnit[m.currency]/lariPerUnit.USD,launch:m.launch*lariPerUnit[m.currency]/lariPerUnit.USD,indicative:true}));
+}
+export function displayRate(market,which){return market.currency==='USD'?'≈ $'+market[which].toFixed(2):rateLabel(market,which);}
