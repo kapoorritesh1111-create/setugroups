@@ -5,7 +5,9 @@ import {readFileSync} from 'node:fs';
 import {marketing,marketingCopy} from '../app/work-front/[locale]/marketing-copy.mjs';
 import {standaloneAccessRequestHref,standaloneRequest} from '../lib/crewglobe-brand.mjs';
 const read=(p)=>readFileSync(new URL(p,import.meta.url),'utf8');
-const src=read('../app/work-front/[locale]/StandaloneMarketing.jsx');
+const home=read('../app/work-front/[locale]/StandaloneMarketing.jsx');
+const tour=read('../app/work-front/[locale]/ProductTour.jsx');
+const src=home+'\n'+tour;
 test('same complete localized sections and customer-facing availability labels in all four locales',()=>{
  for(const [locale,t] of Object.entries(marketing)){
   assert.deepEqual(Object.keys(t).sort(),Object.keys(marketing.en).sort(),locale);
@@ -70,37 +72,29 @@ test('dedicated compact header and notice preserve accessible controls and polic
 });
 
 import {siteCopies} from '../app/work-front/[locale]/site-copy.mjs';
-import {foundingOffer,starterMarkets,rateLabel,marketFromSearch} from '../app/work-front/[locale]/pricing-data.mjs';
-test('approved Starter rates and localized multi-page pricing are exact',()=>{
- assert.deepEqual(foundingOffer,{percent:25,months:6});
- assert.deepEqual(starterMarkets.map(({currency,regular,launch})=>[currency,regular,launch]),[['GEL',12,9],['EUR',4,3],['INR',200,150],['AED',16,12]]);
- assert.ok(starterMarkets.every(m=>m.launch===m.regular*.75));
- assert.deepEqual(starterMarkets.map(m=>rateLabel(m,'launch')),['GEL 9','€3','₹150','AED 12']);
- for(const [locale,t] of Object.entries(siteCopies)){
-  assert.deepEqual(Object.keys(t).sort(),Object.keys(siteCopies.en).sort(),locale);
-  assert.equal(t.planNames.length,3);assert.equal(t.planBullets.length,3);assert.equal(t.marketNames.length,4);
-  assert.equal(t.planCta.length,3);assert.equal(t.featureDetails.length,6);
-  assert.equal(t.tableHeaders.length,4);
+import {foundingOffer,plans,currencies,currencyFromSearch,currencyForCountry,normalizeNbgRates,formatPrice} from '../app/work-front/[locale]/pricing-data.mjs';
+import {globalOfferCopies} from '../app/work-front/[locale]/global-offer-copy.mjs';
+test('one global USD catalog, founding offer, and seat minimums',()=>{
+ assert.equal(foundingOffer.months,6);
+ assert.deepEqual(plans.map(({regular,launch,min,storage,cora,transcript})=>[regular,launch,min,storage,cora,transcript]),[[4,3,1,5,30,30],[6,5,2,15,100,120],[10,8,5,30,250,240]]);
+ for(const [locale,t] of Object.entries(globalOfferCopies)){
+  assert.deepEqual(Object.keys(t).sort(),Object.keys(globalOfferCopies.en).sort(),locale);
+  assert.equal(t.planNames.length,3);assert.equal(t.descriptions.length,3);assert.equal(t.whySteps.length,4);
  }
- assert.match(siteCopies.en.offerTerms,/First six paid months only; regular price applies after/);
  const page=read('../app/work-front/[locale]/ProductPages.jsx');
- assert.match(src,/site\.foundingBig/);
- assert.match(src,/href=\{pageLink\('pricing'\)\}/);
- assert.match(page,/href=standaloneRequest/);
- assert.match(page,/StarterPrice copy=\{t\}/);
- assert.match(page,/t\.planCta\[i\]/);
- assert.match(page,/No commitment|t\.tableRows/);
+ assert.match(src,/offer\.foundingBig/);assert.match(page,/StarterPrice copy=\{offer\}/);assert.match(page,/function Why/);
+ assert.match(read('../app/work-front/[locale]/StarterPrice.jsx'),/i===1\?styles.featured/);
  assert.match(page,/src="\/ecosystem\/workspace\/cora.svg"/);
  assert.doesNotMatch(src,/'guru'|name="guru"/);
  assert.equal(read('../public/ecosystem/workspace/cora.svg').includes('<svg'),true);
 });
-
-test('pricing restores an allowlisted market from the URL without changing default or rates',()=>{
- for(const key of ['ge','eu','in','ae']) assert.equal(marketFromSearch('?market='+key),key);
- for(const query of ['', '?market=bad', '?market=', '?market=EU', '?market=javascript%3Aalert%281%29']) assert.equal(marketFromSearch(query),'ge');
- assert.equal(marketFromSearch('?source=homepage&market=eu'),'eu');
+test('currency selection is explicit and region maps are independent of language',()=>{
+ for(const code of currencies)assert.equal(currencyFromSearch('?currency='+code),code);
+ for(const [market,currency] of [['ge','GEL'],['eu','EUR'],['in','INR'],['ae','AED']])assert.equal(currencyFromSearch('?market='+market),currency);
+ assert.equal(currencyFromSearch('?market=in&currency=USD'),'USD');
+ assert.equal(currencyFromSearch('?currency=evil','GEL'),'GEL');
+ for(const [country,currency] of [['GE','GEL'],['IN','INR'],['AE','AED'],['FR','EUR'],['BG','EUR'],['GB','USD'],['US','USD'],['CH','USD'],[null,'USD']])assert.equal(currencyForCountry(country),currency);
 });
-
 import {storyCopies} from '../app/work-front/[locale]/story-copy.mjs';
 test('inclusive story for individuals, freelancers, small teams and businesses is localized',()=>{
  for(const [locale,t] of Object.entries(storyCopies)){
@@ -114,7 +108,7 @@ test('inclusive story for individuals, freelancers, small teams and businesses i
  assert.match(src,/story\.audiences\.map/);
  assert.match(src,/story\.mailCaption/);
  assert.match(src,/mail-pilot-sample\.png/);
- assert.match(src,/markets\.map/);
+ assert.match(src,/StarterPrice copy=\{offer\}/);
  assert.match(src,/story\.setup\.map/);
  assert.match(src,/id="use-cases"/);
  assert.match(src,/id="getting-started"/);
@@ -129,7 +123,7 @@ test('Cora preview shows actual synthetic pilot UI and bounded guidance in every
  }
  assert.match(coraCopies.en.note,/where enabled/);
  assert.match(coraCopies.en.note,/requires your consent/);
- assert.match(coraCopies.en.note,/does not read your inbox, files, chats or CRM/);
+ assert.match(coraCopies.en.note,/does not independently browse your inbox, files, chats or CRM/);
  assert.match(coraCopies.en.steps[2][1],/never sends a message or changes your workspace/);
  assert.match(src,/cora-pilot-sample\.png/);
  assert.match(src,/cora\.caption/);
@@ -167,15 +161,14 @@ test('actual mailbox sample is the prominent product visual; no provider brandin
  }
 });
 
-import {displayMarkets,displayRate} from '../app/work-front/[locale]/pricing-data.mjs';
-test('host pricing uses GEL in Georgia and indicative USD elsewhere without altering approved billing',()=>{
- assert.deepEqual(displayMarkets(true).map(m=>displayRate(m,'launch')),['GEL 9']);
- const international=displayMarkets(false);
- assert.deepEqual(international.map(m=>m.currency),['USD','USD','USD','USD']);
- assert.ok(international.every(m=>m.indicative&&displayRate(m,'launch').startsWith('≈ $')&&Math.abs(m.launch-m.regular*.75)<1e-8));
- assert.equal(marketFromSearch('?market=bad','eu'),'eu');
+test('daily FX quantities are normalized and malformed/stale data falls back to exact USD',()=>{
+ const date=new Date().toISOString().slice(0,10),validFromDate=date+'T00:00:00Z';
+ const rows=[['USD',1,2.5841],['EUR',1,2.7412],['INR',100,2.7583],['AED',10,7.0354]].map(([code,quantity,rate])=>({code,quantity,rate,validFromDate}));
+ const fx=normalizeNbgRates([{date,currencies:rows}]);assert.equal(fx.date,date);assert.equal(fx.rates.INR,2.7583/100);
+ assert.match(formatPrice(3,'GEL',fx),/7\.75/);assert.match(formatPrice(3,'INR',fx),/281\.05/);assert.match(formatPrice(3,'EUR',fx),/2\.83/);assert.match(formatPrice(3,'AED',fx),/11\.02/);
+ for(const plan of plans)assert.equal(formatPrice(plan.launch,'USD',fx),'$'+plan.launch);
+ for(const invalid of [null,[],[{date:'2020-01-01',currencies:rows}],[{date,currencies:rows.slice(1)}],[{date,currencies:[...rows,rows[0]]}],[{date,currencies:rows.map(r=>({...r,rate:-1}))}]]){assert.equal(normalizeNbgRates(invalid),null);assert.equal(formatPrice(3,'GEL',invalid),'$3');}
  const ge=read('../app/work-front/[locale]/ge/[page]/page.jsx');assert.match(ge,/georgian\/>/);
- const page=read('../app/work-front/[locale]/ProductPages.jsx');assert.match(page,/displayMarkets\(georgian\)/);
 });
 test('public copy avoids internal status terminology while retaining accurate availability across locales',()=>{
  const banned=/\bpilot\b|\bin development\b|პილოტ|საპილოტ|पायलट|विकास में|пилот|в разработке/i;
@@ -184,4 +177,10 @@ test('public copy avoids internal status terminology while retaining accurate av
  for(const value of [m.apps,m.faqs,s.workspaceBody,s.featuresIntro,c.kicker,c.note,c.caption,p.contactCards,p.tableRows,p.featureDetails]) assert.doesNotMatch(JSON.stringify(value),banned,locale);
  }
  assert.match(marketing.en.apps[0][2],/New mailbox activation is arranged separately/);
+});
+
+import {conversionCopies} from '../app/work-front/[locale]/conversion-copy.mjs';
+test('conversion copy and plan estimator are complete in all locales',()=>{
+ for(const [locale,t] of Object.entries(conversionCopies)){assert.deepEqual(Object.keys(t).sort(),Object.keys(conversionCopies.en).sort(),locale);assert.equal(t.appDescriptions.length,6);assert.equal(t.trustItems.length,3);assert.deepEqual(t.seatOptions,[1,2,5,10,25,50]);}
+ const price=read('../app/work-front/[locale]/StarterPrice.jsx');assert.match(price,/plan.launch\*seats/);assert.match(price,/plan.regular\*seats/);assert.match(price,/seats>=plan.min/);assert.match(price,/data-testid="founding-total"/);assert.match(tour,/aria-pressed=\{isMail\}/);assert.match(tour,/aria-pressed=\{!isMail\}/);
 });

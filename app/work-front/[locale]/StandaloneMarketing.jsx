@@ -4,8 +4,10 @@ import { marketingCopy } from './marketing-copy.mjs';
 import {siteCopy} from './site-copy.mjs';
 import {storyCopy} from './story-copy.mjs';
 import {coraCopy} from './cora-copy.mjs';
-import {displayMarkets,displayRate} from './pricing-data.mjs';
-import {currencyCopy} from './currency-copy.mjs';
+import {globalOfferCopy} from './global-offer-copy.mjs';
+import StarterPrice from './StarterPrice';
+import ProductTour from './ProductTour';
+import {conversionCopy} from './conversion-copy.mjs';
 import {workPages} from '../../../lib/work-route.mjs';
 import styles from './standalone-marketing.module.css';
 
@@ -22,8 +24,9 @@ function Headline({tag,title,body}){return <>{tag&&<p className={styles.kicker}>
 export function standaloneMetadata(locale,origin,page) {
  const t=marketingCopy(locale),site=siteCopy(locale),story=storyCopy(locale);
  const suffix=workPages.includes(page)?'/'+page:'';
- const title=suffix?site.nav[workPages.indexOf(page)]+' | CrewGlobe':story.title;
- const description=suffix?(page==='cora'?coraCopy(locale).body:story[({features:'featuresIntro',pricing:'priceIntro',contact:'contactIntro'})[page]]):story.description;
+ const offer=globalOfferCopy(locale);
+ const title=suffix?[...site.nav,offer.whyNav][workPages.indexOf(page)]+' | CrewGlobe':story.title;
+ const description=suffix?(page==='cora'?coraCopy(locale).body:page==='why'?offer.whyIntro:page==='pricing'?offer.intro:story[({features:'featuresIntro',contact:'contactIntro'})[page]]):story.description;
  const canonical=origin+'/'+locale+suffix;
  return {
   title,description,metadataBase:new URL(origin),
@@ -34,44 +37,37 @@ export function standaloneMetadata(locale,origin,page) {
 }
 export default async function StandaloneMarketing({params,origin}){
  const {locale}=await params, t=marketingCopy(locale),site=siteCopy(locale),story=storyCopy(locale),cora=coraCopy(locale);
- const georgian=origin==='https://crewglobe.ge', markets=displayMarkets(georgian), currency=currencyCopy[locale]??currencyCopy.en;
+ const georgian=origin==='https://crewglobe.ge', offer=globalOfferCopy(locale),conversion=conversionCopy(locale);
  const intake=standaloneRequest;
  const pageLink=(page)=>'/'+locale+'/'+page;
  return <div className={styles.page}>
  <section className={styles.hero}>
   <div className={`${styles.wrap} ${styles.heroGrid}`}>
    <div className={styles.heroCopy}>
-    <p className={styles.eyebrow}>{story.eyebrow}</p>
-    <h1>{story.hero[0]}<span>{story.hero[1]}</span></h1>
-    <p className={styles.heroIntro}>{story.heroBody}</p>
+    <p className={styles.eyebrow}>{conversion.eyebrow}</p>
+    <h1>{conversion.hero[0]}<span>{conversion.hero[1]}</span></h1>
+    <p className={styles.heroIntro}>{conversion.heroBody}</p>
     <div className={styles.actions}><Button href={intake}>{t.primary}</Button><Button href={pageLink('pricing')} secondary>{site.seePlans}</Button></div>
-    <a href={pageLink('pricing')} className={styles.heroOffer}>{site.foundingBig} <Arrow/></a>
-    <p className={styles.heroStatus}>{t.status}</p>
+    <a href={pageLink('pricing')} className={styles.heroOffer}>{offer.foundingBig} <Arrow/></a>
+    <ul className={styles.heroTrust}>{conversion.trust.map(item=><li key={item}><span aria-hidden="true">✓</span>{item}</li>)}</ul>
    </div>
-   <figure className={styles.stage}>
-    <div className={styles.productFrame}>
-     <div className={styles.productTop}><Image unoptimized src={crewglobe.mark} width={30} height={30} alt=""/><strong>CrewGlobe</strong><span>Mail</span></div>
-     <a href="/ecosystem/workspace/mail-pilot-sample.png" target="_blank" rel="noreferrer"><picture><source media="(max-width: 560px)" srcSet="/ecosystem/workspace/mail-mobile-sample.png" width={390} height={510}/><Image unoptimized src="/ecosystem/workspace/mail-pilot-sample.png" width={1180} height={690} alt={story.mailCaption} priority className={styles.mailSample}/></picture></a>
-     <div className={styles.dock} aria-hidden="true">{[...appIcons,'cora'].map((name,i)=><div key={name}><AppIcon name={name} size={28}/><span>{name==='cora'?'Cora':t.apps[i][0]}</span></div>)}</div>
-    </div>
-    <figcaption className={styles.stageCaption}>{story.mailCaption}</figcaption>
-   </figure>
+   <ProductTour copy={conversion} brand={crewglobe.mark} mailCaption={story.mailCaption} coraCaption={cora.caption} icons={[...appIcons,'cora'].map((id,i)=>({id,label:id==='cora'?'Cora':t.apps[i][0]}))}/>
   </div>
  </section>
- <section className={styles.launchStrip} aria-label={site.founding}><div className={styles.wrap}>
-  <div className={styles.launchLead}><strong>{site.founding}</strong><p>{story.launchShort}</p></div>
-  <div className={`${styles.launchMarkets} ${georgian?styles.localLaunchMarkets:''}`}>{markets.map((market,i)=><div key={market.key}><span>{site.marketNames[i]}</span><b>{displayRate(market,'launch')}</b><small>{site.perUser}</small></div>)}</div>
+ <section className={styles.launchStrip} aria-label={offer.founding}><div className={styles.wrap}>
+  <div className={styles.launchLead}><strong>{offer.founding}</strong><p>{offer.foundingBig}</p></div>
+  <div className={styles.launchPricing}><StarterPrice copy={offer} conversion={conversion} georgian={georgian} compact/></div>
   <a href={pageLink('pricing')} className={styles.launchLink}>{site.seePlans} <Arrow/></a>
- {!georgian&&<small className={styles.currencyNote}>{currency.usdNote}</small>}
  </div></section>
  <section id="workspace" tabIndex={-1} className={styles.section}><span id="apps" aria-hidden="true"/>
   <div className={`${styles.wrap} ${styles.workspaceOverview}`}>
-   <div><Headline title={story.workspaceTitle} body={story.workspaceBody}/><a className={styles.textLink} href={pageLink('features')}>{site.exploreFeatures} <Arrow/></a></div>
-   <ul className={styles.cards}>{t.apps.map(([name,title,desc,status],i)=><li key={name} className={styles.appCard}>
-    <AppIcon name={appIcons[i]} size={52}/><div className={styles.appSummary}><div><h3>{name}</h3><span className={styles.badge}>{status}</span></div><p>{desc}</p></div>
+   <div><Headline title={conversion.suiteTitle} body={conversion.suiteBody}/><div className={styles.workspaceLinks}><a className={styles.textLink} href={pageLink('features')}>{site.exploreFeatures} <Arrow/></a><a className={styles.textLink} href={pageLink('why')}>{offer.whyNav} <Arrow/></a></div></div>
+   <ul className={styles.cards}>{t.apps.map(([name],i)=><li key={name} className={styles.appCard}>
+    <AppIcon name={appIcons[i]} size={52}/><div className={styles.appSummary}><div><h3>{name}</h3></div><p>{conversion.appDescriptions[i]}</p></div>
    </li>)}</ul>
   </div>
  </section>
+ <section className={styles.daySection}><div className={styles.wrap}><div className={styles.dayHeading}><Headline title={conversion.dayTitle} body={conversion.dayBody}/><a className={styles.textLink} href={pageLink('why')}>{conversion.dayLink} <Arrow/></a></div><div className={styles.dayFlow}>{['mail','meet','drive','cora'].map((id,i)=><article key={id}><AppIcon name={id} size={45}/><span className={styles.dayNum}>{String(i+1).padStart(2,'0')}</span><h3>{offer.whySteps[i][0]}</h3><p>{offer.whySteps[i][1]}</p></article>)}</div></div></section>
  <section id="cora" tabIndex={-1} className={styles.cora}>
   <div className={styles.wrap}>
    <div className={styles.coraGrid}>
@@ -79,7 +75,7 @@ export default async function StandaloneMarketing({params,origin}){
      <div className={styles.coraHeader}><Image unoptimized src="/ecosystem/workspace/cora-spark-3d.webp" width={512} height={512} alt="" className={styles.coraCharacter}/><div className={styles.coraIdentity}><AppIcon name="cora" size={38}/><span className={styles.eyebrow}>{cora.kicker}</span></div></div>
      <h2>{cora.title}</h2><p>{cora.body}</p><ul className={styles.coraCapabilities}>{cora.details.map(([title,desc])=><li key={title}><strong>{title}</strong><span>{desc}</span></li>)}</ul><a className={styles.coraLink} href={pageLink('cora')}>{site.meetCora} <Arrow/></a>
     </div>
-    <figure className={styles.coraSample}><a href="/ecosystem/workspace/cora-pilot-sample.png" target="_blank" rel="noreferrer"><Image unoptimized src="/ecosystem/workspace/cora-pilot-sample.png" width={1050} height={840} alt={cora.caption}/></a><figcaption>{cora.caption}</figcaption></figure>
+    <figure className={styles.coraSample}><a href="/ecosystem/workspace/cora-pilot-sample.png" target="_blank" rel="noreferrer"><Image unoptimized src="/ecosystem/workspace/cora-pilot-sample.png" width={1440} height={900} alt={cora.caption} className={styles.desktopSample}/><Image unoptimized src="/ecosystem/workspace/cora-mobile-sample.png" width={390} height={844} alt={cora.caption} className={styles.mobileSample}/></a><figcaption>{cora.caption}</figcaption></figure>
    </div>
    <p className={styles.coraNote}>{cora.note}</p>
   </div>
@@ -103,9 +99,10 @@ export default async function StandaloneMarketing({params,origin}){
     <aside className={styles.connection}><div><Image unoptimized src="/ecosystem/flow-mark.svg" alt="" width={52} height={52}/></div><div><h3>{site.crmTitle}</h3><p>{site.crmBody}</p></div><a href={pageLink('features')} className={styles.textLink}>{site.crmCta} <Arrow/></a></aside>
   </div>
  </section>
+ <section className={styles.trustSection}><div className={styles.wrap}><Headline title={conversion.trustTitle} body={conversion.trustBody}/><div className={styles.trustGrid}>{conversion.trustItems.map(([title,body],i)=><article key={title}><span aria-hidden="true">{String(i+1).padStart(2,'0')}</span><h3>{title}</h3><p>{body}</p></article>)}</div></div></section>
  <section id="early-access" tabIndex={-1} className={styles.early}>
   <div className={`${styles.wrap} ${styles.earlyGrid}`}>
-   <div><h2>{story.ctaTitle}</h2><p>{site.offerTerms}</p></div>
+   <div><h2>{story.ctaTitle}</h2><p>{offer.terms}</p></div>
    <div className={styles.actions}><Button href={intake}>{site.contactApply}</Button><Button href={pageLink('pricing')} secondary>{site.seePlans}</Button></div>
   </div>
  </section>

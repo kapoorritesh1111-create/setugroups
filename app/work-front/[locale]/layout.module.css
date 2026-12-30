@@ -17,7 +17,7 @@
 .menuToggle:hover,.menuToggle[aria-expanded=true]{background:var(--surface-2)}
 .skip{position:absolute;left:-999em;z-index:20}.skip:focus{left:12px;top:10px;padding:10px;background:var(--surface);color:var(--fg)}
 .footer{background:var(--surface);border-top:1px solid var(--border);color:var(--muted);font-size:.82rem}.footer .bar{align-items:flex-start;padding:28px 0}.footer nav{display:flex;flex-wrap:wrap;gap:12px 18px}
-@media(max-width:1020px){
+@media(max-width:1150px){
  .header .bar{width:calc(100% - 24px);gap:8px;justify-content:flex-start;padding:9px 0}
  .header .brand{margin-inline-end:auto;font-size:1.04rem;gap:6px}
  .header .brand img{width:34px;height:34px}

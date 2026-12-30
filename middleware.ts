@@ -11,7 +11,7 @@ export function middleware(request: NextRequest) {
   if((geMarketing||regionalAppAccessRoute(host,pathname)) && !['GET','HEAD'].includes(request.method)) {
     return new NextResponse(null,{status:405,headers:{Allow:'GET, HEAD','Cache-Control':'no-store'}});
   }
-  if (geMarketing && isGeorgianPublicAsset(pathname)) return;
+  if (geMarketing && (isGeorgianPublicAsset(pathname)||pathname==='/api/crewglobe-fx')) return;
   // A rewrite can be evaluated again on the internal Next server.
   // These public pages already have canonical Work URLs and no protected data.
   if (!geMarketing && (pathname === '/work-front' || pathname.startsWith('/work-front/'))) return;

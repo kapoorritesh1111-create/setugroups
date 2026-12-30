@@ -8,7 +8,8 @@ import {regionalStandaloneSignIn} from '../../../lib/crewglobe-brand.mjs';
 export default function StandaloneHeader({locale,brand,nav,labels}){
  const [open,setOpen]=useState(false), [page,setPage]=useState('');
  const header=useRef(null), trigger=useRef(null);
- const links=['features','pricing','cora','contact'];
+ const links=['features','pricing','cora','contact','why'];
+ const order=[0,1,2,4,3];
  useEffect(()=>{const current=window.location.pathname.split('/').filter(Boolean)[1];setPage(links.includes(current)?current:'');},[]);
  useEffect(()=>{
   const outside=(event)=>{if(open&&!header.current?.contains(event.target))setOpen(false);};
@@ -17,7 +18,7 @@ export default function StandaloneHeader({locale,brand,nav,labels}){
    if(event.target instanceof window.Element&&event.target.closest('details[open]'))return;
    setOpen(false);trigger.current?.focus();
   }};
-  const viewport=window.matchMedia('(max-width: 1020px)');
+  const viewport=window.matchMedia('(max-width: 1150px)');
   const resize=()=>{if(!viewport.matches)setOpen(false);};
   document.addEventListener('pointerdown',outside);
   document.addEventListener('keydown',escape,true);
@@ -32,7 +33,7 @@ export default function StandaloneHeader({locale,brand,nav,labels}){
     {open?<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>:<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>}
    </button>
    <div id="crewglobe-navigation" data-open={open} className={styles.panel}>
-    <nav className={styles.nav} aria-label={labels.navigation}>{links.map((id,i)=><a key={id} href={'/'+locale+'/'+id} aria-current={page===id?'page':undefined} onClick={()=>setOpen(false)}>{nav[i]}</a>)}</nav>
+    <nav className={styles.nav} aria-label={labels.navigation}>{order.map(i=>{const id=links[i];return <a key={id} href={'/'+locale+'/'+id} aria-current={page===id?'page':undefined} onClick={()=>setOpen(false)}>{nav[i]}</a>})}</nav>
     <div className={styles.tools}>
      <LanguageMenu locale={locale} path={'/'+locale+(page?'/'+page:'')} label={labels.language}/>
      <ThemeToggle label={labels.theme}/>

@@ -50,15 +50,15 @@ test('Georgian apex serves marketing locally; www canonicalizes to the available
  assert.equal(route('crewglobe.ge.example','/'),null);
 });
 test('Georgian marketing allows only exact public assets and Next static bundles',()=>{
- for(const path of [crewglobe.mark,crewglobe.emblem,crewglobe.favicon,'/ecosystem/flow-mark.svg','/ecosystem/workspace/mail.png','/_next/static/css/a1.css','/_next/static/chunks/main.js','/_next/static/chunks/app/work-front/%5Blocale%5D/layout.js']){
+ for(const path of [crewglobe.mark,crewglobe.emblem,crewglobe.favicon,'/ecosystem/flow-mark.svg','/ecosystem/workspace/mail.png','/ecosystem/workspace/cora-mobile-sample.png','/_next/static/css/a1.css','/_next/static/chunks/main.js','/_next/static/chunks/app/work-front/%5Blocale%5D/layout.js']){
   assert.equal(isGeorgianPublicAsset(path),true);
   assert.equal(route('crewglobe.ge',path),null);
  }
  for(const path of ['/api/contact','/_next/image','/_next/static/%2e%2e/api/contact','/_next/data/foo.json','/ecosystem/workspace/unknown.zip','/card/ritesh.html'])assert.equal(isGeorgianPublicAsset(path),false);
 });
 
-test('dedicated hosts serve the four real product paths without changing corporate routes',()=>{
- for(const locale of ['en','hi','ka','ru'])for(const page of ['features','pricing','cora','contact']){
+test('dedicated hosts serve all five real product paths without changing corporate routes',()=>{
+ for(const locale of ['en','hi','ka','ru'])for(const page of ['features','pricing','cora','contact','why']){
   const path='/'+locale+'/'+page;
   assert.deepEqual(route('crewglobe.ge',path),{action:'rewrite',path:'/work-front/'+locale+'/ge/'+page,stripQuery:true});
   assert.deepEqual(route('www.crewglobe.ge',path),{action:'redirect',host:'crewglobe.ge',path,stripQuery:true});
