@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { crewglobe, standaloneRequest } from '../../../lib/crewglobe-brand.mjs';
+import { crewglobe, regionalStandaloneRequest as standaloneRequest, regionalStandaloneSignIn } from '../../../lib/crewglobe-brand.mjs';
 import { marketingCopy } from './marketing-copy.mjs';
 import {siteCopy} from './site-copy.mjs';
 import {storyCopy} from './story-copy.mjs';
@@ -9,7 +9,7 @@ import {currencyCopy} from './currency-copy.mjs';
 import {workPages} from '../../../lib/work-route.mjs';
 import styles from './standalone-marketing.module.css';
 
-const pilotLogin='https://app.crewglobe.ge/client-login';
+const pilotLogin=regionalStandaloneSignIn;
 const flowLogin='https://mail.setuflowcrm.com/client-login';
 const appIcons=['mail','calendar','meet','drive','people','chat'];
 const locales=['en','hi','ka','ru'];

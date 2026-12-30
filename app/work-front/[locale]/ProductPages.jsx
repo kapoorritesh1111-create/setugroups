@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import {notFound} from 'next/navigation';
-import {standaloneRequest} from '../../../lib/crewglobe-brand.mjs';
+import {regionalStandaloneRequest as standaloneRequest,regionalStandaloneSignIn} from '../../../lib/crewglobe-brand.mjs';
 import {workPages} from '../../../lib/work-route.mjs';
 import {marketingCopy} from './marketing-copy.mjs';
 import {siteCopy} from './site-copy.mjs';
@@ -10,7 +10,7 @@ import {displayMarkets,displayRate} from './pricing-data.mjs';
 import StarterPrice from './StarterPrice';
 import {currencyCopy} from './currency-copy.mjs';
 import styles from './product-pages.module.css';
-const signIn='https://app.crewglobe.ge/client-login';
+const signIn=regionalStandaloneSignIn;
 const connected='https://mail.setuflowcrm.com/client-login';
 const groups='https://www.setugroups.com';
 const iconNames=['mail','calendar','meet','drive','people','chat'];

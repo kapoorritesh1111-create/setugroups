@@ -3,6 +3,7 @@ import {useEffect,useRef,useState} from 'react';
 import LanguageMenu from '../../(sections)/components/LanguageMenu';
 import ThemeToggle from '../../(sections)/components/ThemeToggle';
 import styles from './layout.module.css';
+import {regionalStandaloneSignIn} from '../../../lib/crewglobe-brand.mjs';
 
 export default function StandaloneHeader({locale,brand,nav,labels}){
  const [open,setOpen]=useState(false), [page,setPage]=useState('');
@@ -37,7 +38,7 @@ export default function StandaloneHeader({locale,brand,nav,labels}){
      <ThemeToggle label={labels.theme}/>
     </div>
    </div>
-   <a className={styles.signin} href="https://app.crewglobe.ge/client-login">{labels.signIn}</a>
+   <a className={styles.signin} href={regionalStandaloneSignIn}>{labels.signIn}</a>
   </div>
  </header>;
 }

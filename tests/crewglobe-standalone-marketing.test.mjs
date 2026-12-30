@@ -31,7 +31,7 @@ test('only the exact independently verified intake can replace fallback contact'
  assert.equal(standaloneRequest,'https://app.crewglobe.ge/work-request');
  assert.match(src,/const intake=standaloneRequest/);
  assert.match(src,/href=\{intake\}/);
- assert.match(src,/https:\/\/app\.crewglobe\.ge\/client-login/);
+ assert.match(src,/const pilotLogin=regionalStandaloneSignIn/);
  assert.match(src,/https:\/\/mail\.setuflowcrm\.com\/client-login/);
 });
 test('independent landing pages have static correct SEO origin and existing anchors',()=>{
@@ -55,7 +55,7 @@ test('dedicated compact header and notice preserve accessible controls and polic
  const css=read('../app/work-front/[locale]/standalone-notice.module.css');
  assert.match(header,/aria-controls="crewglobe-navigation" aria-expanded=\{open\}/);
  assert.match(header,/trigger\.current\?\.focus\(\)/);
- assert.match(header,/https:\/\/app\.crewglobe\.ge\/client-login/);
+ assert.match(header,/href=\{regionalStandaloneSignIn\}/);
  assert.match(layout,/<StandaloneNotice /);assert.match(layout,/<StandaloneBrowserPolicy /);
  assert.match(notice,/cookieCopy,NOTICE_KEY,noticeSeen,noticeExpiry/);
  assert.match(notice,/localStorage\.removeItem\(NOTICE_KEY\)/);

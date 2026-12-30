@@ -2,13 +2,13 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { i18n } from './i18n-config';
 import { languageCookie, selectLocale } from './lib/select-locale.mjs';
-import { isGeorgianHost, isGeorgianPublicAsset, workRoute } from './lib/work-route.mjs';
+import { isGeorgianHost, isGeorgianPublicAsset, regionalAppAccessRoute, workRoute } from './lib/work-route.mjs';
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const host=request.headers.get('host') || request.nextUrl.host;
   const geMarketing=isGeorgianHost(host);
-  if(geMarketing && !['GET','HEAD'].includes(request.method)) {
+  if((geMarketing||regionalAppAccessRoute(host,pathname)) && !['GET','HEAD'].includes(request.method)) {
     return new NextResponse(null,{status:405,headers:{Allow:'GET, HEAD','Cache-Control':'no-store'}});
   }
   if (geMarketing && isGeorgianPublicAsset(pathname)) return;
@@ -29,7 +29,7 @@ export function middleware(request: NextRequest) {
       if (route.stripQuery) url.search = '';
       return NextResponse.rewrite(url);
     }
-    // Only allow the two fixed domains above; do not forward arbitrary Host input.
+    // Only allow fixed domains from the route policy, never arbitrary Host input.
     const target = new URL(route.path, 'https://' + route.host);
     if (!route.stripQuery) target.search = request.nextUrl.search;
     const response = NextResponse.redirect(target);
